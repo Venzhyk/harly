@@ -11573,11 +11573,11 @@
     },
     "webhooks": {
       "events": {
-        "applicationCreated": "Заявку подано",
-        "applicationStageChanged": "Заявку переміщено на інший етап",
-        "applicationStatusChanged": "Статус заявки змінено",
+        "applicationCreated": "Відгук подано",
+        "applicationStageChanged": "Відгук переміщено на інший етап",
+        "applicationStatusChanged": "Статус відгуку змінено",
         "applicationHired": "Кандидата найнято",
-        "applicationRejected": "Заявку відхилено",
+        "applicationRejected": "Відгук відхилено",
         "candidateCreated": "Кандидата створено",
         "candidateUpdated": "Дані кандидата оновлено",
         "candidateReferred": "Кандидата рекомендовано",
@@ -12507,7 +12507,7 @@
       },
       "documentRequested": {
         "title": "{count, plural, one {Запитано документ} other {Запитано # документів}}",
-        "body": "{count, plural, one {Завантажте документ: {title}.} other {Завантажте документи для свого відгуку: {count}.}}"
+        "body": "{count, plural, one {Завантажте документ: {title}.} few {Завантажте {count} документи для свого відгуку.} many {Завантажте {count} документів для свого відгуку.} other {Завантажте {count} документа для свого відгуку.}}"
       },
       "documentRequestExpired": {
         "title": "Термін запиту на документ минув",
@@ -12683,7 +12683,7 @@
         "body": "Ми повідомимо вас, щойно з’явиться оновлення."
       },
       "applicationRejected": {
-        "title": "Ваш відгук на вакансію «{jobTitle}» не обрано",
+        "title": "На вакансію «{jobTitle}» обрали іншого кандидата",
         "body": "Дякуємо за ваш інтерес. Запрошуємо вас відгукуватися на інші вакансії."
       },
       "applicationHired": {
