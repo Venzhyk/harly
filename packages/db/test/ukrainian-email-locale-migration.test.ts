@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-const migrationPath = join(process.cwd(), "migrations", "0172_early_alex_wilder.sql");
+const migrationPath = join(process.cwd(), "migrations", "0174_overjoyed_banshee.sql");
 const journalPath = join(process.cwd(), "migrations", "meta", "_journal.json");
 
 test("Ukrainian recipient email locale migration updates both checks without backfill", async () => {
@@ -15,6 +15,6 @@ test("Ukrainian recipient email locale migration updates both checks without bac
   assert.equal((sql.match(/'uk'/g) ?? []).length, 2);
   assert.doesNotMatch(sql, /\b(UPDATE|INSERT|DELETE)\b/i);
   const latest = journal.entries.at(-1);
-  assert.equal(latest?.idx, 172);
-  assert.equal(latest?.tag, "0172_early_alex_wilder");
+  assert.equal(latest?.idx, 174);
+  assert.equal(latest?.tag, "0174_overjoyed_banshee");
 });
