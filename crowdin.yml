@@ -6,6 +6,7 @@ files:
         es-ES: es
         nl: nl-NL
         pt-BR: pt-BR
+        uk-UA: uk
   - source: /packages/emails/messages/en.json
     translation: /packages/emails/messages/%two_letters_code%.json
     languages_mapping:
@@ -13,3 +14,4 @@ files:
         es-ES: es
         nl: nl-NL
         pt-BR: pt-BR
+        uk-UA: uk

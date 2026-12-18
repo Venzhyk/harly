@@ -48,6 +48,7 @@ const OG_LOCALE: Record<Locale, string> = {
   de: "de_DE",
   fr: "fr_FR",
   "nl-NL": "nl_NL",
+  uk: "uk_UA",
 };
 
 export async function publicBoardMetadata(

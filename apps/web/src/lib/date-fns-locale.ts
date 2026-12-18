@@ -1,5 +1,5 @@
 import type { Locale } from "date-fns";
-import { de, enUS, es, fr, nl, ptBR } from "date-fns/locale";
+import { de, enUS, es, fr, nl, ptBR, uk } from "date-fns/locale";
 
 const dateFnsLocales: Partial<Record<string, Locale>> = {
   en: enUS,
@@ -8,6 +8,7 @@ const dateFnsLocales: Partial<Record<string, Locale>> = {
   de,
   fr,
   "nl-NL": nl,
+  uk,
 };
 
 /** Maps an app locale (next-intl) to the matching date-fns locale. Falls back to English. */

@@ -35,7 +35,7 @@ describe('project catalogs', () => {
   it('match the English catalog and contain valid ICU messages', async () => {
     const { readFileSync } = await import('node:fs');
     const { resolve } = await import('node:path');
-    const locales = ['en', 'es', 'pt-BR', 'de', 'fr', 'nl-NL'];
+    const locales = ['en', 'es', 'pt-BR', 'de', 'fr', 'nl-NL', 'uk'];
     const catalogs = Object.fromEntries(locales.map((locale) => [locale, JSON.parse(readFileSync(resolve(process.cwd(), 'messages', `${locale}.json`), 'utf8'))]));
     const { en, ...targets } = catalogs;
     expect(validateCatalogs(en, targets)).toEqual([]);

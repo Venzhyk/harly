@@ -3,7 +3,7 @@ import React from "react";
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { render } from "@react-email/render";
-import { emailLocales, resolveEmailLocale } from "../src/i18n";
+import { emailLocales, emailTranslator, resolveEmailLocale } from "../src/i18n";
 import { ResetPasswordEmail, getResetPasswordSubject, resetPasswordSubject } from "../src/templates/ResetPassword";
 import { InterviewCanceled, interviewCanceledSubject } from "../src/templates/InterviewCanceled";
 import { OfferExtended, offerExtendedSubject } from "../src/templates/OfferExtended";
@@ -24,8 +24,12 @@ import { CustomTemplateEmail } from "../src/templates/CustomTemplateEmail";
 
 test("recipient locale uses a supported exact tag or English", () => {
   assert.equal(resolveEmailLocale("PT-br"), "pt-BR");
+  assert.equal(resolveEmailLocale("uk"), "uk");
   assert.equal(resolveEmailLocale("pt-PT"), "en");
   assert.equal(resolveEmailLocale(undefined), "en");
+  assert.equal(emailTranslator("uk")("reset.heading"), "Reset your password");
+  assert.equal(emailTranslator(null)("reset.heading"), "Reset your password");
+  assert.equal(emailTranslator("unsupported")("reset.heading"), "Reset your password");
   assert.equal(getResetPasswordSubject(), resetPasswordSubject);
   assert.equal(getVerifyEmailSubject(), verifyEmailSubject);
 });

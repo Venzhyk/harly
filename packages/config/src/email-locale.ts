@@ -5,6 +5,7 @@ export const supportedEmailLocales = [
   "de",
   "fr",
   "nl-NL",
+  "uk",
 ] as const;
 
 export type EmailLocale = (typeof supportedEmailLocales)[number];

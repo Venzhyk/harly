@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { validateCatalogs } from './validate';
 
-const locales = ['en', 'es', 'pt-BR', 'de', 'fr', 'nl-NL'] as const;
+const locales = ['en', 'es', 'pt-BR', 'de', 'fr', 'nl-NL', 'uk'] as const;
 try {
   const directories = ['messages', '../../packages/emails/messages'];
   const errors = directories.flatMap((directory) => {
