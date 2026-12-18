@@ -12,7 +12,7 @@ import {
   type LegalSettingsData,
 } from "@/features/workspaces/legal-settings-actions";
 import {
-  getTemplate,
+  decodeLegalTemplateTokens,
   type Jurisdiction,
 } from "@/features/workspaces/legal-templates";
 import { renderMarkdown, toHtml } from "@/features/legal/render-markdown";
@@ -147,10 +147,12 @@ export function LegalSettings({
       toast.error(t("selectJurisdictionFirst"));
       return;
     }
-    const template = getTemplate(jurisdiction as Jurisdiction);
+    const template = t.raw(
+      `templateContent.${jurisdiction}`,
+    ) as Record<LegalPageKey, string>;
     const filled: Record<string, string> = {};
     for (const [key, raw] of Object.entries(template)) {
-      let text = raw
+      let text = decodeLegalTemplateTokens(raw)
         .replaceAll("{{DATE}}", new Date().toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric" }))
         .replaceAll("{{ENTITY_NAME}}", entityName || t("placeholders.companyName"))
         .replaceAll("{{ENTITY_ADDRESS}}", entityAddress || t("placeholders.companyAddress"))
@@ -471,6 +473,9 @@ export function LegalSettings({
             </Button>
           </div>
         </div>
+        <p className="px-6 text-xs text-muted-foreground">
+          {t("templateTranslationNotice")}
+        </p>
 
         <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as LegalPageKey)}>
           <div className="px-6 pt-3">
