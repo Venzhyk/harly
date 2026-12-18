@@ -1065,7 +1065,8 @@
       "consentTitle": "Confirmar intenção de assinar",
       "consent": "Confirmo que esta é minha assinatura e concordo em assinar esta proposta eletronicamente.",
       "signing": "Assinando…",
-      "sign": "Assinar proposta"
+      "sign": "Assinar proposta",
+      "fieldsLoadFailed": "We could not load the signing fields. Refresh and try again."
     }
   },
   "accessTwoFactor": {
@@ -3187,7 +3188,9 @@
         "terms": "Termos",
         "privacy": "Privacidade",
         "contactSender": "Falar com o remetente",
-        "poweredBy": "Assinatura com tecnologia Harly"
+        "poweredBy": "Assinatura com tecnologia Harly",
+        "serviceUnavailableTitle": "Signing service unavailable",
+        "serviceUnavailableBody": "We could not load this signing request. Please try again or contact the sender."
       },
       "page": {
         "metadataTitle": "Revisar e assinar"

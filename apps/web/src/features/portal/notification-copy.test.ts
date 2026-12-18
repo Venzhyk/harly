@@ -32,6 +32,8 @@ describe("portal notification copy", () => {
     );
     // Locales without the key fall back to English through the merged catalog.
     expect(localizePortalNotification(row, translate("es"), "es").title).toContain("Ingeniera");
+    expect(localizePortalNotification(row, translate("uk"), "uk").title).toBe("Відгук на вакансію «Ingeniera» не пройшов відбір");
+    expect(localizePortalNotification(row, translate("uk"), "uk").body).toBe("Дякуємо за інтерес. Ви можете подати відгук на інші вакансії.");
   });
 
   it("keeps the stored English text for rows written before localization", () => {

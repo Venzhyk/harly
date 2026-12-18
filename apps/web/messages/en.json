@@ -1065,7 +1065,8 @@
       "consentTitle": "Confirm signing intent",
       "consent": "I confirm this is my signature and agree to sign this offer electronically.",
       "signing": "Signing…",
-      "sign": "Sign offer"
+      "sign": "Sign offer",
+      "fieldsLoadFailed": "We could not load the signing fields. Refresh and try again."
     }
   },
   "accessTwoFactor": {
@@ -3187,7 +3188,9 @@
         "terms": "Terms",
         "privacy": "Privacy",
         "contactSender": "Contact sender",
-        "poweredBy": "Signing powered by Harly"
+        "poweredBy": "Signing powered by Harly",
+        "serviceUnavailableTitle": "Signing service unavailable",
+        "serviceUnavailableBody": "We could not load this signing request. Please try again or contact the sender."
       },
       "page": {
         "metadataTitle": "Review and sign"

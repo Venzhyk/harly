@@ -1065,7 +1065,8 @@
       "consentTitle": "Unterzeichnungsabsicht bestätigen",
       "consent": "Ich bestätige, dass dies meine Unterschrift ist, und stimme zu, dieses Angebot elektronisch zu unterschreiben.",
       "signing": "Wird unterschrieben…",
-      "sign": "Angebot unterschreiben"
+      "sign": "Angebot unterschreiben",
+      "fieldsLoadFailed": "We could not load the signing fields. Refresh and try again."
     }
   },
   "accessTwoFactor": {
@@ -3187,7 +3188,9 @@
         "terms": "Nutzungsbedingungen",
         "privacy": "Datenschutz",
         "contactSender": "Absender kontaktieren",
-        "poweredBy": "Unterschreiben mit Harly"
+        "poweredBy": "Unterschreiben mit Harly",
+        "serviceUnavailableTitle": "Signing service unavailable",
+        "serviceUnavailableBody": "We could not load this signing request. Please try again or contact the sender."
       },
       "page": {
         "metadataTitle": "Prüfen und unterschreiben"

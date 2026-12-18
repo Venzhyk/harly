@@ -1065,7 +1065,8 @@
       "consentTitle": "Confirmer votre intention de signer",
       "consent": "Je confirme qu’il s’agit de ma signature et j’accepte de signer cette offre électroniquement.",
       "signing": "Signature en cours…",
-      "sign": "Signer l’offre"
+      "sign": "Signer l’offre",
+      "fieldsLoadFailed": "We could not load the signing fields. Refresh and try again."
     }
   },
   "accessTwoFactor": {
@@ -3187,7 +3188,9 @@
         "terms": "Conditions",
         "privacy": "Confidentialité",
         "contactSender": "Contacter l’expéditeur",
-        "poweredBy": "Signature fournie par Harly"
+        "poweredBy": "Signature fournie par Harly",
+        "serviceUnavailableTitle": "Signing service unavailable",
+        "serviceUnavailableBody": "We could not load this signing request. Please try again or contact the sender."
       },
       "page": {
         "metadataTitle": "Relire et signer"

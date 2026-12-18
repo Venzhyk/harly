@@ -50,6 +50,7 @@ import {
   SignatureInvitation,
   signatureInvitationSubject,
   SignatureNotice,
+  resolveEmailLocale as resolveTemplateEmailLocale,
 } from "@harly/emails";
 import { buildNativeNotice, formatNoticeDate, type NativeNoticePayload } from "@/lib/esign/native/notice-content";
 
@@ -965,6 +966,7 @@ async function deliverNativeSignatureInvitation(row: OutboxRow, database: typeof
     signerOrder?: number;
     signerCount?: number;
     reminder?: boolean;
+    recipientLocale?: string | null;
   } | null;
   if (!payload?.token || !payload.recipientEmail || !payload.documentName) {
     await markFailed(row.id, "Invalid native signature invitation payload.", database);
@@ -975,21 +977,23 @@ async function deliverNativeSignatureInvitation(row: OutboxRow, database: typeof
   const branding = await getWorkspaceEmailBranding(row.workspaceId);
   const brand = nativeBrandingProps(branding);
   const reminder = payload.reminder === true;
+  const recipientLocale = resolveTemplateEmailLocale(payload.recipientLocale);
   const delivered = await sendRecorded(
     row,
     database,
     {
       to: payload.recipientEmail,
       subject: reminder
-        ? signatureInvitationSubject({ companyName: brand.companyName, documentName: payload.documentName, reminder: true })
-        : payload.subject || signatureInvitationSubject({ companyName: brand.companyName, documentName: payload.documentName }),
+        ? signatureInvitationSubject({ companyName: brand.companyName, documentName: payload.documentName, reminder: true, locale: recipientLocale })
+        : payload.subject || signatureInvitationSubject({ companyName: brand.companyName, documentName: payload.documentName, locale: recipientLocale }),
       react: createElement(SignatureInvitation, {
         ...brand,
+        locale: recipientLocale,
         recipientName: payload.recipientName ?? "there",
         documentName: payload.documentName,
         requestedBy: payload.senderName,
         message: reminder ? undefined : payload.message,
-        expiresOn: payload.expiresAt ? formatNoticeDate(payload.expiresAt) || payload.expiresAt : "the date shown on the signing page",
+        expiresOn: payload.expiresAt ? formatNoticeDate(payload.expiresAt, recipientLocale) || payload.expiresAt : "the date shown on the signing page",
         signerPosition: payload.signerOrder && payload.signerCount ? { order: payload.signerOrder, total: payload.signerCount } : undefined,
         signUrl: link,
         reminder,
@@ -1011,6 +1015,7 @@ async function deliverNativeSignatureNotice(row: OutboxRow, database: typeof db 
   }
   const branding = await getWorkspaceEmailBranding(row.workspaceId);
   const brand = nativeBrandingProps(branding);
+  payload.recipientLocale = resolveTemplateEmailLocale(payload.recipientLocale);
   const content = buildNativeNotice(payload, brand.companyName);
   let cta: { label: string; url: string } | undefined;
   if (content.cta) {
@@ -1033,6 +1038,7 @@ async function deliverNativeSignatureNotice(row: OutboxRow, database: typeof db 
       subject: content.subject,
       react: createElement(SignatureNotice, {
         ...brand,
+        locale: payload.recipientLocale,
         recipientName: payload.recipientName ?? "there",
         heading: content.heading,
         paragraphs: content.paragraphs,

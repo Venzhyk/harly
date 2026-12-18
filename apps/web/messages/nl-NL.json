@@ -1065,7 +1065,8 @@
       "consentTitle": "Ondertekening bevestigen",
       "consent": "Ik bevestig dat dit mijn handtekening is en ga ermee akkoord dit aanbod elektronisch te ondertekenen.",
       "signing": "Ondertekenen…",
-      "sign": "Aanbod ondertekenen"
+      "sign": "Aanbod ondertekenen",
+      "fieldsLoadFailed": "We could not load the signing fields. Refresh and try again."
     }
   },
   "accessTwoFactor": {
@@ -3187,7 +3188,9 @@
         "terms": "Voorwaarden",
         "privacy": "Privacy",
         "contactSender": "Afzender contacteren",
-        "poweredBy": "Ondertekenen mogelijk gemaakt door Harly"
+        "poweredBy": "Ondertekenen mogelijk gemaakt door Harly",
+        "serviceUnavailableTitle": "Signing service unavailable",
+        "serviceUnavailableBody": "We could not load this signing request. Please try again or contact the sender."
       },
       "page": {
         "metadataTitle": "Bekijken en ondertekenen"

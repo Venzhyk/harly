@@ -13,6 +13,9 @@ operators. How to cut a release is in [RELEASING.md](RELEASING.md). The
 
 ## [Unreleased]
 
+### Changed
+- Localize candidate signing states and native e-sign notices for Ukrainian recipients; preserve recipient locale snapshots for retries.
+
 ### Added
 
 - Ukrainian (`uk`) is available as a locale with English fallback while its UI and email catalogs await translation and review. Email language remains an explicit recipient preference.

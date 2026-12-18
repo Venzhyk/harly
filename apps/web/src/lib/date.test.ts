@@ -9,6 +9,7 @@ describe("localized date formatting", () => {
     const value = new Date("2026-05-03T12:00:00Z");
     expect(formatRelative(value, "es")).toBe(new Intl.RelativeTimeFormat("es", { numeric: "auto" }).format(-2, "day"));
     expect(formatRelative(value, "nl-NL")).toBe(new Intl.RelativeTimeFormat("nl-NL", { numeric: "auto" }).format(-2, "day"));
+    expect(formatRelative(value, "uk")).toBe(new Intl.RelativeTimeFormat("uk", { numeric: "auto" }).format(-2, "day"));
   });
   it("uses a locale-aware short date and retains the English default", () => {
     vi.useFakeTimers();

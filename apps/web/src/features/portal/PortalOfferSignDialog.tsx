@@ -39,6 +39,7 @@ export function PortalOfferSignDialog({
   const [vectorSignature, setVectorSignature] = useState<VectorSignatureData | null>(null);
   const [consent, setConsent] = useState(false);
   const [fields, setFields] = useState<FillableField[] | null>(null);
+  const [fieldsFailed, setFieldsFailed] = useState(false);
   const [textValues, setTextValues] = useState<Record<string, string>>({});
   const [isPending, startTransition] = useTransition();
 
@@ -52,12 +53,13 @@ export function PortalOfferSignDialog({
     setSignature("");
     setConsent(false);
     setFields(null);
+    setFieldsFailed(false);
     setTextValues({});
     if (open) {
       void fetch(`/api/portal/offers/${offerId}/fields`, { cache: "no-store" })
-        .then((res) => res.json())
+        .then(async (res) => { if (!res.ok) throw new Error("fields"); return res.json(); })
         .then((data) => setFields(Array.isArray(data.fields) ? data.fields : []))
-        .catch(() => setFields([]));
+        .catch(() => { setFieldsFailed(true); setFields([]); });
     }
   }
 
@@ -95,6 +97,7 @@ export function PortalOfferSignDialog({
         </DialogHeader>
         <div className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px]">
           <div data-signature-scroll className="min-h-0 overflow-y-auto border-b border-border bg-muted/20 p-6 lg:border-b-0 lg:border-r">
+            {fieldsFailed ? <p role="alert" className="p-4 text-sm text-destructive">{t("fieldsLoadFailed")}</p> : null}
             <PdfFieldFiller
               fileUrl={`/api/portal/offers/${offerId}/letter`}
               fields={fields ?? []}

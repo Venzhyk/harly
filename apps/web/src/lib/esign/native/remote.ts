@@ -33,7 +33,7 @@ import { storage } from "@/lib/storage";
 import { assertNativeSignablePdf } from "./bake";
 import { isSignableNativeFieldsSnapshot } from "./fields";
 import { workingDocumentKey } from "./working-pdf";
-import { buildInvitationPayload } from "./notices";
+import { buildInvitationPayload, resolveNativeRecipientLocale } from "./notices";
 import { DAY_MS, linkLifetimeDays } from "./link-lifetime";
 
 export { linkLifetimeDays, MIN_EXPIRATION_DAYS, MAX_EXPIRATION_DAYS } from "./link-lifetime";
@@ -377,6 +377,7 @@ export async function createNativeSigningLink(input: {
         ...buildInvitationPayload({
           rawToken,
           recipientEmail: recipients[0].email,
+          recipientLocale: await resolveNativeRecipientLocale(tx, input.workspaceId, recipients[0].email),
           recipientName: recipients[0].name,
           documentName: document.name,
           subject: input.subject?.trim() || null,
@@ -547,6 +548,7 @@ async function queueReminder(
     payload: buildInvitationPayload({
       rawToken,
       recipientEmail: candidate.recipientEmail,
+      recipientLocale: await resolveNativeRecipientLocale(tx, candidate.workspaceId, candidate.recipientEmail),
       recipientName: candidate.recipientName,
       documentName: candidate.documentName,
       subject: candidate.subject,
