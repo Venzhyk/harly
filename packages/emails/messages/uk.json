@@ -1,238 +1,238 @@
 {
   "common": {
-    "fallback": "Button not working? Copy and paste this link into your browser:",
-    "sentBy": "Sent by {name}",
-    "poweredBy": "Powered by",
-    "greeting": "Hi {name},",
-    "ignore": "Didn't request this? You can safely ignore it.",
-    "signIn": "Sign in",
-    "logo": "{name} logo",
-    "unsubscribe": "Unsubscribe from bulk and automated emails"
+    "fallback": "Кнопка не працює? Скопіюйте це посилання та вставте його у браузер:",
+    "sentBy": "Відправник: {name}",
+    "poweredBy": "Працює на платформі",
+    "greeting": "Вітаємо, {name},",
+    "ignore": "Не надсилали запит? Можете просто проігнорувати цей лист.",
+    "signIn": "Увійти",
+    "logo": "Логотип {name}",
+    "unsubscribe": "Відписатися від масових та автоматичних листів"
   },
   "reset": {
-    "subject": "Reset your password",
-    "preview": "Reset your Harly password — this link expires in 1 hour.",
-    "heading": "Reset your password",
-    "body": "Someone requested a password reset for your Harly account. Use the button below to choose a new password.",
-    "button": "Change password",
-    "notice": "If you didn't request this, please ignore this email. Your password won't change until you access the link above and create a new one."
+    "subject": "Скиньте пароль",
+    "preview": "Скиньте пароль до облікового запису Harly — посилання дійсне 1 годину.",
+    "heading": "Скиньте пароль",
+    "body": "Хтось надіслав запит на скидання пароля до вашого облікового запису Harly. Натисніть кнопку нижче, щоб створити новий пароль.",
+    "button": "Змінити пароль",
+    "notice": "Якщо ви не надсилали запит, проігноруйте цей лист. Пароль не зміниться, доки ви не перейдете за посиланням вище та не створите новий."
   },
   "verify": {
-    "subject": "Verify your email",
-    "preview": "One click and you're in — verify your Harly email.",
-    "heading": "Verify your email",
-    "greeting": "Hi {name},",
-    "body": "Click the button below to confirm your address and finish setting up your account. This link expires in 24 hours.",
-    "button": "Verify email",
-    "notice": "Didn't sign up for Harly? You can safely ignore this email."
+    "subject": "Підтвердьте електронну пошту",
+    "preview": "Один клік — і готово: підтвердьте свою електронну адресу в Harly.",
+    "heading": "Підтвердьте електронну пошту",
+    "greeting": "Вітаємо, {name},",
+    "body": "Натисніть кнопку нижче, щоб підтвердити адресу й завершити налаштування облікового запису. Посилання дійсне 24 години.",
+    "button": "Підтвердити адресу",
+    "notice": "Не реєструвалися в Harly? Можете просто проігнорувати цей лист."
   },
   "portalMagic": {
-    "subject": "Your sign-in link",
-    "preview": "Your sign-in link is ready — expires in 15 minutes.",
-    "heading": "Sign in to your portal",
-    "body": "Click below to sign in. This link works once and expires in 15 minutes."
+    "subject": "Посилання для входу",
+    "preview": "Ваше посилання для входу готове — воно дійсне 15 хвилин.",
+    "heading": "Увійдіть на портал",
+    "body": "Натисніть нижче, щоб увійти. Посилання можна використати один раз, і воно дійсне 15 хвилин."
   },
   "staffMagic": {
-    "subject": "Sign in to Harly",
-    "preview": "Your sign-in link is ready.",
-    "body": "Click below to sign in. If you did not request this, you can safely ignore this email."
+    "subject": "Вхід у Harly",
+    "preview": "Ваше посилання для входу готове.",
+    "body": "Натисніть нижче, щоб увійти. Якщо ви не надсилали запит, можете просто проігнорувати цей лист."
   },
   "portalReset": {
-    "subject": "Reset your portal password",
-    "preview": "Reset your portal password — the link expires in 1 hour.",
-    "heading": "Reset your password",
-    "body": "Click below to choose a new password. This link works once and expires in 1 hour.",
-    "button": "Reset password",
-    "notice": "Didn't request this? You can safely ignore it. Your password has not changed."
+    "subject": "Скиньте пароль до порталу",
+    "preview": "Скиньте пароль до порталу — посилання дійсне 1 годину.",
+    "heading": "Скиньте пароль",
+    "body": "Натисніть нижче, щоб створити новий пароль. Посилання можна використати один раз, і воно дійсне 1 годину.",
+    "button": "Скинути пароль",
+    "notice": "Не надсилали запит? Можете просто проігнорувати цей лист. Ваш пароль не змінено."
   },
   "welcome": {
-    "subject": "Welcome to Harly",
-    "preview": "Welcome to {workspace}, {name}. Let's get started.",
-    "heading": "Welcome, {name}",
-    "body": "Your {workspace} workspace is ready. Post your first job, publish it to your career page, and start tracking candidates — all in one place.",
-    "button": "Open dashboard"
+    "subject": "Ласкаво просимо до Harly",
+    "preview": "Вітаємо у просторі {workspace}, {name}. Почнімо роботу.",
+    "heading": "Вітаємо, {name}",
+    "body": "Ваш робочий простір {workspace} готовий. Створіть першу вакансію, опублікуйте її на сторінці кар’єри й почніть відстежувати кандидатів — усе в одному місці.",
+    "button": "Відкрити панель"
   },
   "invitation": {
-    "subject": "{inviter} invited you to {workspace}",
-    "preview": "{inviter} added you to {workspace} on Harly.",
-    "heading": "You're invited to {workspace}",
-    "body": "<strong>{inviter}</strong> has added you to <strong>{workspace}</strong> as a <strong>{role}</strong>. Click below to accept and set up your account.",
-    "button": "Accept invitation",
-    "notice": "This invitation expires in 7 days. Not expecting this? You can safely ignore it.",
+    "subject": "{inviter} запросив(-ла) вас до простору {workspace}",
+    "preview": "{inviter} додав(-ла) вас до простору {workspace} у Harly.",
+    "heading": "Вас запрошено до простору {workspace}",
+    "body": "<strong>{inviter}</strong> додав(-ла) вас до простору <strong>{workspace}</strong> з роллю <strong>{role}</strong>. Натисніть нижче, щоб прийняти запрошення та налаштувати обліковий запис.",
+    "button": "Прийняти запрошення",
+    "notice": "Запрошення дійсне 7 днів. Не очікували на нього? Можете просто проігнорувати цей лист.",
     "roles": {
-      "owner": "Owner",
-      "admin": "Admin",
-      "hiring_manager": "Hiring Manager",
-      "recruiter": "Recruiter",
-      "coordinator": "Coordinator",
-      "sourcer": "Sourcer",
-      "interviewer": "Interviewer",
-      "viewer": "Viewer",
-      "fallback": "team member"
+      "owner": "Власник",
+      "admin": "Адміністратор",
+      "hiring_manager": "Менеджер із найму",
+      "recruiter": "Рекрутер",
+      "coordinator": "Координатор",
+      "sourcer": "Фахівець із пошуку кандидатів",
+      "interviewer": "Інтерв’юер",
+      "viewer": "Спостерігач",
+      "fallback": "учасник команди"
     }
   },
   "rejection": {
-    "subject": "Your application for {job} at {company}",
-    "preview": "An update on your application for {job} at {company}.",
-    "heading": "Update on your application",
-    "body": "Thank you for applying to {job} at {company}. After careful consideration, we've decided to move forward with other candidates.",
-    "signoff": "Thanks,",
-    "button": "View application status"
+    "subject": "Ваш відгук на вакансію «{job}» у компанії {company}",
+    "preview": "Новини щодо вашого відгуку на вакансію «{job}» у компанії {company}.",
+    "heading": "Новини щодо вашого відгуку",
+    "body": "Дякуємо за відгук на вакансію «{job}» у компанії {company}. Після ретельного розгляду ми вирішили продовжити відбір інших кандидатів.",
+    "signoff": "Дякуємо,",
+    "button": "Переглянути статус відгуку"
   },
   "stageUpdate": {
-    "subject": "You're moving to {stage} — {job}",
-    "preview": "Good news — your {job} application has moved to {stage}.",
-    "heading": "You're moving forward",
-    "body": "Your application for <strong>{job}</strong> at {company} has moved to the <strong>{stage}</strong> stage.",
-    "next": "Someone from the team will reach out shortly with next steps.",
-    "button": "View application status"
+    "subject": "Ви переходите на етап «{stage}» — вакансія «{job}»",
+    "preview": "Чудова новина — ваш відгук на вакансію «{job}» перейшов на етап «{stage}».",
+    "heading": "Відбір триває",
+    "body": "Ваш відгук на вакансію <strong>{job}</strong> у компанії {company} перейшов на етап <strong>{stage}</strong>.",
+    "next": "Незабаром хтось із команди повідомить вам про наступні кроки.",
+    "button": "Переглянути статус відгуку"
   },
   "applicationCandidate": {
-    "subject": "Got your application — {job} at {company}",
-    "preview": "Your application for {job} is in. We'll be in touch.",
-    "heading": "Application received",
-    "body": "We got your application for <strong>{job}</strong>. The team will review it carefully and reach out if there's a fit.",
-    "thanks": "Thanks for taking the time — we appreciate it.",
-    "application": "Review your application",
-    "profile": "Complete your profile",
-    "jobs": "See other open roles"
+    "subject": "Ми отримали ваш відгук — вакансія «{job}» у компанії {company}",
+    "preview": "Ваш відгук на вакансію «{job}» отримано. Ми зв’яжемося з вами.",
+    "heading": "Відгук отримано",
+    "body": "Ми отримали ваш відгук на вакансію <strong>{job}</strong>. Команда уважно його розгляне й зв’яжеться з вами, якщо ваш досвід відповідає вимогам.",
+    "thanks": "Дякуємо, що знайшли час відгукнутися — ми це цінуємо.",
+    "application": "Переглянути свій відгук",
+    "profile": "Заповнити профіль",
+    "jobs": "Переглянути інші відкриті вакансії"
   },
   "applicationRecruiter": {
-    "subject": "{candidate} applied for {job}",
-    "preview": "{candidate} just applied for {job}.",
-    "heading": "New application",
-    "body": "<strong>{candidate}</strong> applied for <strong>{job}</strong>.",
-    "button": "Review application"
+    "subject": "{candidate} відгукнувся(-лася) на вакансію «{job}»",
+    "preview": "{candidate} щойно відгукнувся(-лася) на вакансію «{job}».",
+    "heading": "Новий відгук",
+    "body": "<strong>{candidate}</strong> відгукнувся(-лася) на вакансію <strong>{job}</strong>.",
+    "button": "Переглянути відгук"
   },
   "offer": {
-    "subject": "Offer from {company} — {job}",
-    "preview": "{company} wants you on the team. Here's your offer.",
-    "heading": "You have an offer",
-    "body": "We'd love to have you join {company} as <strong>{job}</strong>. Here's what we're offering:",
-    "role": "Role",
-    "compensation": "Compensation",
-    "equity": "Equity",
-    "start": "Start date",
-    "expires": "Respond by",
-    "button": "Review offer",
-    "reminderSubject": "Reminder: your offer from {company} — {job}",
-    "reminderHeading": "Your offer is waiting",
-    "reminderBody": "Your offer to join {company} as <strong>{job}</strong> is still open. Here's a reminder of what we're offering:",
-    "extendedSubject": "More time to respond: your offer from {company} — {job}",
-    "extendedHeading": "We extended your deadline",
-    "extendedBody": "We gave you more time to respond to your offer to join {company} as <strong>{job}</strong>. The updated terms are below:",
-    "outro": "Review the offer using the link above, or reply to this email with any questions. We're excited to hear from you."
+    "subject": "Пропозиція роботи від {company} — {job}",
+    "preview": "{company} хоче бачити вас у команді. Ось пропозиція роботи.",
+    "heading": "Вам надійшла пропозиція роботи",
+    "body": "Ми будемо раді бачити вас у команді {company} на посаді <strong>{job}</strong>. Ось умови пропозиції:",
+    "role": "Посада",
+    "compensation": "Оплата",
+    "equity": "Частка в компанії",
+    "start": "Дата початку роботи",
+    "expires": "Відповісти до",
+    "button": "Переглянути пропозицію",
+    "reminderSubject": "Нагадування: пропозиція роботи від {company} — {job}",
+    "reminderHeading": "На вас чекає пропозиція роботи",
+    "reminderBody": "Ваша пропозиція приєднатися до {company} на посаду <strong>{job}</strong> ще чинна. Нагадуємо про її умови:",
+    "extendedSubject": "Додатковий час для відповіді: пропозиція роботи від {company} — {job}",
+    "extendedHeading": "Ми продовжили строк відповіді",
+    "extendedBody": "Ми надали вам більше часу, щоб відповісти на пропозицію приєднатися до {company} на посаду <strong>{job}</strong>. Оновлені умови наведено нижче:",
+    "outro": "Перегляньте пропозицію за посиланням вище або відповідайте на цей лист, якщо маєте запитання. Чекаємо на вашу відповідь."
   },
   "offerWithdrawn": {
-    "subject": "Update on your offer — {job} at {company}",
-    "preview": "An update on your offer for {job} at {company}.",
-    "heading": "Offer update",
-    "body": "The offer for {job} at {company} has been withdrawn.",
-    "questions": "Questions? Reply to this email and we'll walk you through what happened."
+    "subject": "Новини щодо пропозиції роботи — {job} у компанії {company}",
+    "preview": "Новини щодо пропозиції роботи на посаду {job} у компанії {company}.",
+    "heading": "Оновлення пропозиції роботи",
+    "body": "Пропозицію роботи на посаду {job} у компанії {company} відкликано.",
+    "questions": "Маєте запитання? Відповідайте на цей лист — ми пояснимо ситуацію."
   },
   "interviewCanceled": {
-    "subject": "Interview canceled — {job} at {company}",
-    "preview": "Your {type} for {job} has been canceled.",
-    "heading": "Interview canceled",
-    "body": "Your <strong>{type}</strong> for <strong>{job}</strong> has been canceled. We’re sorry for the inconvenience.",
-    "bodyWithTime": "Your <strong>{type}</strong> for <strong>{job}</strong> scheduled for <strong>{when}</strong> has been canceled. We’re sorry for the inconvenience.",
-    "reschedule": "Reply to this email and we'll find a new time that works."
+    "subject": "Співбесіду скасовано — {job} у компанії {company}",
+    "preview": "Співбесіду ({type}) щодо вакансії {job} скасовано.",
+    "heading": "Співбесіду скасовано",
+    "body": "Співбесіду <strong>{type}</strong> щодо вакансії <strong>{job}</strong> скасовано. Перепрошуємо за незручності.",
+    "bodyWithTime": "Співбесіду <strong>{type}</strong> щодо вакансії <strong>{job}</strong>, заплановану на <strong>{when}</strong>, скасовано. Перепрошуємо за незручності.",
+    "reschedule": "Відповідайте на цей лист, і ми знайдемо зручний для вас час."
   },
   "interviewScheduled": {
-    "subject": "Interview confirmed — {job} at {company}",
-    "preview": "Your {type} is confirmed for {when}.",
-    "heading": "Interview confirmed",
-    "body": "Hi {name}, your <strong>{type}</strong> for <strong>{job}</strong> at {company} is on the calendar.",
-    "time": "When",
-    "calendar": "Add it to your calendar",
-    "outro": "Need to reschedule? Just reply to this email."
+    "subject": "Співбесіду підтверджено — {job} у компанії {company}",
+    "preview": "Співбесіду ({type}) підтверджено на {when}.",
+    "heading": "Співбесіду підтверджено",
+    "body": "Вітаємо, {name}! Співбесіду <strong>{type}</strong> щодо вакансії <strong>{job}</strong> у компанії {company} заплановано.",
+    "time": "Коли",
+    "calendar": "Додати до календаря",
+    "outro": "Потрібно перенести співбесіду? Просто відповідайте на цей лист."
   },
   "interviewRescheduled": {
-    "subject": "Interview rescheduled — {job} at {company}",
-    "preview": "Your {type} has moved to {when}.",
-    "heading": "Interview rescheduled",
-    "body": "Hi {name}, your <strong>{type}</strong> for <strong>{job}</strong> at {company} has a new time:",
-    "time": "New time",
-    "calendar": "Update your calendar",
-    "outro": "Need to adjust again? Just reply to this email."
+    "subject": "Співбесіду перенесено — {job} у компанії {company}",
+    "preview": "Співбесіду ({type}) перенесено на {when}.",
+    "heading": "Співбесіду перенесено",
+    "body": "Вітаємо, {name}! Співбесіду <strong>{type}</strong> щодо вакансії <strong>{job}</strong> у компанії {company} перенесено на новий час:",
+    "time": "Новий час",
+    "calendar": "Оновити календар",
+    "outro": "Потрібно ще раз змінити час? Просто відповідайте на цей лист."
   },
   "interviewShared": {
-    "format": "Format",
-    "where": "Where",
-    "duration": "Duration",
-    "download": "Download .ics"
+    "format": "Формат",
+    "where": "Місце",
+    "duration": "Тривалість",
+    "download": "Завантажити .ics"
   },
   "signatureInvitation": {
-    "subject": "{company} asked you to sign {document}",
-    "reminderSubject": "Reminder: {company} asked you to sign {document}",
-    "preview": "{company} is waiting for your signature on {document}.",
-    "heading": "Please review and sign",
-    "reminderHeading": "Still waiting on your signature",
-    "body": "{company} has asked you to review and sign a document.",
-    "reminderBody": "This is a friendly reminder that {company} is still waiting for your signature.",
-    "document": "Document",
-    "requestedBy": "Requested by",
-    "yourTurn": "Your turn",
-    "signerPosition": "Signer {order} of {total}",
-    "expires": "Link works until",
-    "button": "Review and sign",
-    "notice": "This link is personal to you. Do not forward it. If you were not expecting this request, you can ignore this email or reply to ask the sender."
+    "subject": "Компанія {company} просить підписати документ «{document}»",
+    "reminderSubject": "Нагадування: компанія {company} просить підписати документ «{document}»",
+    "preview": "Компанія {company} очікує на ваш підпис під документом «{document}».",
+    "heading": "Перегляньте та підпишіть документ",
+    "reminderHeading": "Ми ще очікуємо на ваш підпис",
+    "body": "Компанія {company} просить вас переглянути та підписати документ.",
+    "reminderBody": "Нагадуємо: компанія {company} досі очікує на ваш підпис.",
+    "document": "Документ",
+    "requestedBy": "Запит надіслав(-ла)",
+    "yourTurn": "Ваша черга",
+    "signerPosition": "Підписант: {order} із {total}",
+    "expires": "Посилання дійсне до",
+    "button": "Переглянути та підписати",
+    "notice": "Це персональне посилання. Не пересилайте його. Якщо ви не очікували на цей запит, можете проігнорувати лист або відповісти відправнику."
   },
   "customTemplate": {
-    "preview": "An update from {company}."
+    "preview": "Новини від компанії {company}."
   },
   "privacyRequest": {
-    "subject": "We received your data request - {company}",
-    "preview": "{company} received your request to erase your personal data.",
-    "heading": "We received your request",
-    "body": "{company} received your request to erase your personal data. A member of the team will review it and confirm once it is complete.",
-    "next": "If you did not make this request, or you have a question, reply to this email."
+    "subject": "Ми отримали ваш запит щодо даних — {company}",
+    "preview": "Компанія {company} отримала ваш запит на видалення персональних даних.",
+    "heading": "Ми отримали ваш запит",
+    "body": "Компанія {company} отримала ваш запит на видалення персональних даних. Учасник команди розгляне його та повідомить вас після виконання.",
+    "next": "Якщо ви не надсилали цей запит або маєте запитання, відповідайте на цей лист."
   },
   "interviewReminder": {
-    "subject": "Reminder: your interview for {job} at {company}",
-    "preview": "Your {type} is coming up on {when}.",
-    "heading": "Your interview is coming up",
-    "body": "Hi {name}, a reminder about your <strong>{type}</strong> for <strong>{job}</strong> at {company}.",
-    "time": "When",
-    "outro": "Need to change the time? Reply to this email or use your candidate portal."
+    "subject": "Нагадування: співбесіда щодо вакансії {job} у компанії {company}",
+    "preview": "Незабаром відбудеться співбесіда ({type}) — {when}.",
+    "heading": "Незабаром співбесіда",
+    "body": "Вітаємо, {name}! Нагадуємо про співбесіду <strong>{type}</strong> щодо вакансії <strong>{job}</strong> у компанії {company}.",
+    "time": "Коли",
+    "outro": "Потрібно змінити час? Відповідайте на цей лист або скористайтеся порталом кандидата."
   },
   "interviewTeamNotice": {
-    "candidate": "Candidate",
-    "role": "Role",
-    "when": "When",
-    "panel": "Panel",
-    "internalNotes": "Internal notes",
-    "openCandidate": "Open candidate",
-    "giveFeedback": "Give feedback",
+    "candidate": "Кандидат",
+    "role": "Посада",
+    "when": "Коли",
+    "panel": "Учасники співбесіди",
+    "internalNotes": "Внутрішні нотатки",
+    "openCandidate": "Відкрити профіль кандидата",
+    "giveFeedback": "Надати відгук",
     "scheduled": {
-      "subject": "Interview: {candidate} for {job}",
-      "preview": "You are interviewing {candidate} on {when}.",
-      "heading": "You have an interview",
-      "body": "Hi {name}, you are on the <strong>{type}</strong> with <strong>{candidate}</strong> for <strong>{job}</strong>. The calendar file is attached."
+      "subject": "Співбесіда: {candidate} на вакансію {job}",
+      "preview": "Ви проводитимете співбесіду з {candidate} о {when}.",
+      "heading": "У вас запланована співбесіда",
+      "body": "Вітаємо, {name}! Ви братимете участь у співбесіді <strong>{type}</strong> з кандидатом(-кою) <strong>{candidate}</strong> на вакансію <strong>{job}</strong>. Файл календаря додано до листа."
     },
     "rescheduled": {
-      "subject": "Interview updated: {candidate} for {job}",
-      "preview": "The interview with {candidate} changed.",
-      "heading": "Interview updated",
-      "body": "Hi {name}, the <strong>{type}</strong> with <strong>{candidate}</strong> for <strong>{job}</strong> changed. The updated calendar file is attached."
+      "subject": "Оновлення співбесіди: {candidate} на вакансію {job}",
+      "preview": "Час співбесіди з кандидатом(-кою) {candidate} змінено.",
+      "heading": "Співбесіду оновлено",
+      "body": "Вітаємо, {name}! Час співбесіди <strong>{type}</strong> з кандидатом(-кою) <strong>{candidate}</strong> на вакансію <strong>{job}</strong> змінено. Оновлений файл календаря додано до листа."
     },
     "canceled": {
-      "subject": "Interview canceled: {candidate} for {job}",
-      "preview": "The interview with {candidate} was canceled.",
-      "heading": "Interview canceled",
-      "body": "Hi {name}, the <strong>{type}</strong> with <strong>{candidate}</strong> for <strong>{job}</strong> on {when} was canceled."
+      "subject": "Співбесіду скасовано: {candidate} на вакансію {job}",
+      "preview": "Співбесіду з кандидатом(-кою) {candidate} скасовано.",
+      "heading": "Співбесіду скасовано",
+      "body": "Вітаємо, {name}! Співбесіду <strong>{type}</strong> з кандидатом(-кою) <strong>{candidate}</strong> на вакансію <strong>{job}</strong>, заплановану на {when}, скасовано."
     },
     "reminder": {
-      "subject": "Reminder: interview with {candidate}",
-      "preview": "You are interviewing {candidate} on {when}.",
-      "heading": "Interview coming up",
-      "body": "Hi {name}, a reminder that you are interviewing <strong>{candidate}</strong> for <strong>{job}</strong>."
+      "subject": "Нагадування: співбесіда з кандидатом(-кою) {candidate}",
+      "preview": "Ви проводитимете співбесіду з {candidate} о {when}.",
+      "heading": "Незабаром співбесіда",
+      "body": "Вітаємо, {name}! Нагадуємо, що ви проводитимете співбесіду з кандидатом(-кою) <strong>{candidate}</strong> на вакансію <strong>{job}</strong>."
     },
     "feedback_due": {
-      "subject": "Feedback needed: {candidate} for {job}",
-      "preview": "Your feedback on {candidate} is due.",
-      "heading": "Your feedback is due",
-      "body": "Hi {name}, please share how the <strong>{type}</strong> with <strong>{candidate}</strong> for <strong>{job}</strong> went. The team is waiting on it."
+      "subject": "Потрібен відгук: {candidate} на вакансію {job}",
+      "preview": "Час надати відгук про кандидата(-ку) {candidate}.",
+      "heading": "Час надати відгук",
+      "body": "Вітаємо, {name}! Поділіться враженнями від співбесіди <strong>{type}</strong> з кандидатом(-кою) <strong>{candidate}</strong> на вакансію <strong>{job}</strong>. Команда чекає на ваш відгук."
     }
   }
 }
