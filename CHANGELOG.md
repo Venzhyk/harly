@@ -16,7 +16,7 @@ operators. How to cut a release is in [RELEASING.md](RELEASING.md). The
 ### Changed
 - Localize candidate signing states and native e-sign notices for Ukrainian recipients; preserve recipient locale snapshots for retries.
 - Keep native e-sign email greetings and missing-deadline fallbacks in the recipient's language.
-- Localize legal page interface copy and demo disclaimers in Ukrainian; provide Ukrainian draft translations of generated legal templates that require qualified legal review before use.
+- Localize legal page interface copy and demo disclaimers in Ukrainian; provide Ukrainian draft translations of generated legal templates that require qualified legal review before use. The editor also tells users to replace the US state marker manually.
 
 ### Added
 

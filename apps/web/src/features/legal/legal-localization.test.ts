@@ -42,7 +42,15 @@ describe("legal localization catalogs", () => {
     expect(uk.features.legal.legalIndexView.title).not.toBe(en.features.legal.legalIndexView.title);
     expect(uk.features.workspaces.legalSettingsCard.templateTranslationNotice).toContain("не пройшов юридичної перевірки");
     expect(uk.features.workspaces.legalSettingsCard.templateTranslationNotice).toContain("кваліфікований юрист");
+    expect(uk.features.workspaces.legalSettingsCard.templateTranslationNotice).toContain("вручну замініть маркер штату");
     expect(uk.features.legal.demoContent.disclaimer).not.toBe(en.features.legal.demoContent.disclaimer);
+  });
+
+  it("identifies the US state as a manual template field", () => {
+    const usTerms = uk.features.workspaces.legalSettingsCard.templateContent.us.termsOfService;
+    const decodedUsTerms = decodeLegalTemplateTokens(usTerms);
+    expect(decodedUsTerms).toContain("{{STATE}}");
+    expect(renderLegalTemplate(usTerms, {})).toContain("{{STATE}}");
   });
 
   it("fills missing and empty demo pages while preserving authored content byte for byte", () => {
