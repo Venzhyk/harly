@@ -98,10 +98,10 @@
     "jobs": "Переглянути інші відкриті вакансії"
   },
   "applicationRecruiter": {
-    "subject": "{candidate} відгукнувся(-лася) на вакансію «{job}»",
-    "preview": "{candidate} щойно відгукнувся(-лася) на вакансію «{job}».",
+    "subject": "Новий відгук від {candidate} на вакансію «{job}»",
+    "preview": "Надійшов новий відгук від {candidate} на вакансію «{job}».",
     "heading": "Новий відгук",
-    "body": "<strong>{candidate}</strong> відгукнувся(-лася) на вакансію <strong>{job}</strong>.",
+    "body": "На вакансію <strong>{job}</strong> надійшов новий відгук від <strong>{candidate}</strong>.",
     "button": "Переглянути відгук"
   },
   "offer": {
@@ -206,33 +206,33 @@
     "giveFeedback": "Надати відгук",
     "scheduled": {
       "subject": "Співбесіда: {candidate} на вакансію {job}",
-      "preview": "Ви проводитимете співбесіду з {candidate} о {when}.",
+      "preview": "Ви проводитимете співбесіду за участю {candidate} о {when}.",
       "heading": "У вас запланована співбесіда",
-      "body": "Вітаємо, {name}! Ви братимете участь у співбесіді <strong>{type}</strong> з кандидатом(-кою) <strong>{candidate}</strong> на вакансію <strong>{job}</strong>. Файл календаря додано до листа."
+      "body": "Вітаємо, {name}! Ви братимете участь у співбесіді <strong>{type}</strong> за участю <strong>{candidate}</strong> на вакансію <strong>{job}</strong>. Файл календаря додано до листа."
     },
     "rescheduled": {
       "subject": "Оновлення співбесіди: {candidate} на вакансію {job}",
-      "preview": "Час співбесіди з кандидатом(-кою) {candidate} змінено.",
+      "preview": "Час співбесіди з {candidate} змінено.",
       "heading": "Співбесіду оновлено",
-      "body": "Вітаємо, {name}! Час співбесіди <strong>{type}</strong> з кандидатом(-кою) <strong>{candidate}</strong> на вакансію <strong>{job}</strong> змінено. Оновлений файл календаря додано до листа."
+      "body": "Вітаємо, {name}! Час співбесіди <strong>{type}</strong> за участю <strong>{candidate}</strong> на вакансію <strong>{job}</strong> змінено. Оновлений файл календаря додано до листа."
     },
     "canceled": {
       "subject": "Співбесіду скасовано: {candidate} на вакансію {job}",
-      "preview": "Співбесіду з кандидатом(-кою) {candidate} скасовано.",
+      "preview": "Співбесіду з {candidate} скасовано.",
       "heading": "Співбесіду скасовано",
-      "body": "Вітаємо, {name}! Співбесіду <strong>{type}</strong> з кандидатом(-кою) <strong>{candidate}</strong> на вакансію <strong>{job}</strong>, заплановану на {when}, скасовано."
+      "body": "Вітаємо, {name}! Співбесіду <strong>{type}</strong> за участю <strong>{candidate}</strong> на вакансію <strong>{job}</strong>, заплановану на {when}, скасовано."
     },
     "reminder": {
-      "subject": "Нагадування: співбесіда з кандидатом(-кою) {candidate}",
-      "preview": "Ви проводитимете співбесіду з {candidate} о {when}.",
+      "subject": "Нагадування: співбесіда з {candidate}",
+      "preview": "Ви проводитимете співбесіду за участю {candidate} о {when}.",
       "heading": "Незабаром співбесіда",
-      "body": "Вітаємо, {name}! Нагадуємо, що ви проводитимете співбесіду з кандидатом(-кою) <strong>{candidate}</strong> на вакансію <strong>{job}</strong>."
+      "body": "Вітаємо, {name}! Нагадуємо, що ви проводитимете співбесіду за участю <strong>{candidate}</strong> на вакансію <strong>{job}</strong>."
     },
     "feedback_due": {
       "subject": "Потрібен відгук: {candidate} на вакансію {job}",
       "preview": "Час надати відгук про кандидата(-ку) {candidate}.",
       "heading": "Час надати відгук",
-      "body": "Вітаємо, {name}! Поділіться враженнями від співбесіди <strong>{type}</strong> з кандидатом(-кою) <strong>{candidate}</strong> на вакансію <strong>{job}</strong>. Команда чекає на ваш відгук."
+      "body": "Вітаємо, {name}! Поділіться враженнями від співбесіди <strong>{type}</strong> за участю <strong>{candidate}</strong> на вакансію <strong>{job}</strong>. Команда чекає на ваш відгук."
     }
   }
 }
