@@ -126,7 +126,7 @@ export function EditInterviewDialog({
       );
     } catch (error) {
       if (error instanceof NonexistentLocalTimeError) {
-        setAvailabilityWarning(error.message);
+        setAvailabilityWarning(t("nonexistentTime", { timeZone: error.timeZone }));
         return;
       }
       // Silently fail
@@ -380,4 +380,3 @@ function Field({
     </div>
   );
 }
-

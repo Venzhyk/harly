@@ -2,8 +2,14 @@ import { describe, expect, it } from "vitest";
 
 import {
   BUILTIN_ROLE_PERMISSIONS,
+  BUILTIN_ROLES,
   PERMISSIONS,
   PERMISSION_GROUPS,
+  permissionGroupLabel,
+  builtinRoleDescription,
+  builtinRoleLabel,
+  permissionHint,
+  permissionLabel,
   SETTINGS_SECTION_PERMISSION,
   withLegacyRoleDefaults,
   exceedsPrivilege,
@@ -69,6 +75,36 @@ describe("workspace permissions", () => {
   it("shows both MCP permissions in the role editor", () => {
     const group = PERMISSION_GROUPS.find((g) => g.label === "AI agents (MCP)");
     expect(group?.permissions.map((p) => p.key)).toEqual(["mcp:use", "mcp:manage"]);
+  });
+
+  it("resolves built-in role permission copy through locale catalogs and preserves custom labels", () => {
+    const english = (key: string) => `en:${key}`;
+    const ukrainian = (key: string) => `uk:${key}`;
+    for (const group of PERMISSION_GROUPS) {
+      expect(permissionGroupLabel(group.label, english)).toMatch(/^en:groups\./);
+      expect(permissionGroupLabel(group.label, ukrainian)).toMatch(/^uk:groups\./);
+      for (const permission of group.permissions) {
+        expect(permissionLabel(permission.key, english)).toMatch(/^en:permissions\./);
+        expect(permissionLabel(permission.key, ukrainian)).toMatch(/^uk:permissions\./);
+        const englishHint = permissionHint(permission.key, english);
+        const ukrainianHint = permissionHint(permission.key, ukrainian);
+        if (permission.hint) {
+          expect(englishHint).toMatch(/^en:permissions\./);
+          expect(ukrainianHint).toMatch(/^uk:permissions\./);
+        } else {
+          expect(englishHint).toBeUndefined();
+          expect(ukrainianHint).toBeUndefined();
+        }
+      }
+    }
+    expect(permissionGroupLabel("Acme custom group", ukrainian)).toBe("Acme custom group");
+    expect(permissionGroupLabel("Acme custom group", english)).toBe("Acme custom group");
+    for (const role of BUILTIN_ROLES) {
+      expect(builtinRoleLabel(role, english)).toBe(`en:roles.${role}.label`);
+      expect(builtinRoleLabel(role, ukrainian)).toBe(`uk:roles.${role}.label`);
+      expect(builtinRoleDescription(role, english)).toBe(`en:roles.${role}.description`);
+      expect(builtinRoleDescription(role, ukrainian)).toBe(`uk:roles.${role}.description`);
+    }
   });
 
   it("gates the AI agents settings page on either MCP permission", () => {

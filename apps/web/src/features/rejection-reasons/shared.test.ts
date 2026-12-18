@@ -9,6 +9,7 @@ import {
   rejectionDecisionSchema,
   rejectionReasonCodeFromLabel,
   rejectionReasonLabel,
+  rejectionReasonOptionLabel,
   rejectionReasonLabelSchema,
 } from "./shared";
 
@@ -119,6 +120,32 @@ describe("labels and codes", () => {
     expect(rejectionReasonLabel("position_filled", catalog)).toBe("Position filled");
     expect(rejectionReasonLabel("custom_code", catalog)).toBe("custom_code");
     expect(rejectionReasonLabel(null)).toBeNull();
+  });
+
+  it("localizes untouched defaults and preserves a workspace-authored label", () => {
+    const labels = new Map<string, string>([
+      ["not_enough_experience", "Недостатньо досвіду"],
+      ["skills_mismatch", "Невідповідність навичок"],
+      ["salary_expectations", "Очікування щодо оплати"],
+      ["location_visa", "Місце роботи або візові вимоги"],
+      ["position_filled", "Вакансію закрито"],
+      ["withdrew_interest", "Кандидат відкликав відгук"],
+      ["other", "Інше"],
+    ]);
+    const translate = (key: string) => labels.get(key)!;
+    const defaults = DEFAULT_REJECTION_REASONS.map((reason) => ({
+      code: reason.code,
+      label: reason.label,
+    }));
+    expect(defaults.map((reason) => rejectionReasonOptionLabel(reason, translate))).toEqual(
+      [...labels.values()],
+    );
+    expect(
+      rejectionReasonOptionLabel(
+        { code: "skills_mismatch", label: "Culture add" },
+        translate,
+      ),
+    ).toBe("Culture add");
   });
 
   it("derives stable codes from labels", () => {

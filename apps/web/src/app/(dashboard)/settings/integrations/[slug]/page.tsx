@@ -31,6 +31,7 @@ import {
   getIntegration,
   getIntegrationStatuses,
   getWorkspaceContext,
+  integrationDetail,
   type IntegrationDefinition,
   type IntegrationSlug,
 } from "@/features/workspaces/integrations-registry";
@@ -138,9 +139,14 @@ export default async function IntegrationDetailPage({
   const statuses = await getIntegrationStatuses(organization.id);
   const healthKey = integrationHealthKeyForSlug(integration.slug);
   const t = await getTranslations("pages.settingsIntegrationsSlug.page");
+  const tIntegration = await getTranslations("labels.workspaces.integrations");
   const tNav = await getTranslations("shell.settingsNav");
+  const localizedIntegration = {
+    ...integration,
+    detail: integrationDetail(integration.slug, tIntegration),
+  };
 
-  const panel = await renderPanel(integration, {
+  const panel = await renderPanel(localizedIntegration, {
     organizationId: organization.id,
     canEdit,
     eventOptions,
@@ -157,7 +163,7 @@ export default async function IntegrationDetailPage({
 
       {panel ?? (
         <ComingSoon
-          integration={integration}
+          integration={localizedIntegration}
           title={t("comingSoon")}
           description={t("comingSoonDescription")}
           backLabel={tNav("integrations")}

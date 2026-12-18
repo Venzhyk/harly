@@ -20,6 +20,7 @@ operators. How to cut a release is in [RELEASING.md](RELEASING.md). The
 ### Added
 
 - Ukrainian (`uk`) is available as a locale with English fallback while its UI and email catalogs await translation and review. Email language remains an explicit recipient preference.
+- Ukrainian labels are available for built-in task statuses, rejection reasons, workspace permissions and integrations; custom workspace copy stays unchanged.
 
 ### Changed
 

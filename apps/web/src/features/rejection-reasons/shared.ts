@@ -57,13 +57,34 @@ const DEFAULT_LABELS = new Map<string, string>(
   DEFAULT_REJECTION_REASONS.map((reason) => [reason.code, reason.label]),
 );
 
+export type BuiltInRejectionReasonTranslator = (
+  key: (typeof DEFAULT_REJECTION_REASONS)[number]["code"],
+) => string;
+
+/** Custom workspace labels stay authored data; untouched built-ins use locale copy. */
+export function rejectionReasonOptionLabel(
+  option: Pick<RejectionReasonOption, "code" | "label">,
+  t: BuiltInRejectionReasonTranslator,
+): string {
+  const defaultLabel = DEFAULT_LABELS.get(option.code);
+  return defaultLabel && option.label === defaultLabel
+    ? t(option.code as (typeof DEFAULT_REJECTION_REASONS)[number]["code"])
+    : option.label;
+}
+
 /** Display label for a stored code: catalog label, else default, else the code. */
 export function rejectionReasonLabel(
   code: string | null | undefined,
   catalog?: ReadonlyMap<string, string>,
+  t?: BuiltInRejectionReasonTranslator,
 ): string | null {
   if (!code) return null;
-  return catalog?.get(code) ?? DEFAULT_LABELS.get(code) ?? code;
+  const catalogLabel = catalog?.get(code);
+  const defaultLabel = DEFAULT_LABELS.get(code);
+  if (defaultLabel && t && (!catalogLabel || catalogLabel === defaultLabel)) {
+    return t(code as (typeof DEFAULT_REJECTION_REASONS)[number]["code"]);
+  }
+  return catalogLabel ?? defaultLabel ?? code;
 }
 
 /** Stable code for a new custom reason label ("Culture add" → "culture_add"). */

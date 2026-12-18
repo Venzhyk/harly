@@ -35,7 +35,11 @@ import {
   type InviteLinkState,
 } from "@/features/workspaces/InviteTeammatesSheet";
 import { InviteLinkButton } from "@/features/workspaces/InviteLinkButton";
-import { roleLabel } from "@/features/workspaces/permissions";
+import {
+  builtinRoleLabel,
+  isBuiltinRole,
+  roleLabel,
+} from "@/features/workspaces/permissions";
 import {
   RoleEditor,
   RolesManager,
@@ -263,6 +267,7 @@ function MembersPanel({
   emailIdentity: WorkspaceEmailIdentityStatus;
 }) {
   const t = useTranslations("features.workspaces.membersSection");
+  const tPermissions = useTranslations("labels.workspaces.permissions");
   const locale = useLocale();
   const router = useRouter();
   const [overrides, setOverrides] = useState<Record<string, string>>({});
@@ -273,8 +278,10 @@ function MembersPanel({
     null,
   );
 
-  const roleName = (key: string) =>
-    assignableRoles.find((r) => r.key === key)?.name ?? roleLabel(key);
+  const roleName = (key: string) => {
+    if (isBuiltinRole(key)) return builtinRoleLabel(key, tPermissions);
+    return assignableRoles.find((r) => r.key === key)?.name ?? roleLabel(key);
+  };
   const draftFor = (m: WorkspaceMemberItem) => overrides[m.id] ?? m.role;
 
   const visible = useMemo(() => {
@@ -341,7 +348,7 @@ function MembersPanel({
               <SelectItem value="all">{t("allRoles")}</SelectItem>
               {assignableRoles.map((r) => (
                 <SelectItem key={r.key} value={r.key}>
-                  {r.name}
+                  {roleName(r.key)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -477,7 +484,7 @@ function MembersPanel({
                         <SelectContent>
                           {assignableRoles.map((r) => (
                             <SelectItem key={r.key} value={r.key}>
-                              {r.name}
+                              {roleName(r.key)}
                             </SelectItem>
                           ))}
                           {assignableRoles.some((r) => r.key === member.role) ? null : (
@@ -1254,6 +1261,7 @@ function CreateMemberForm({
   onDone: () => void;
 }) {
   const t = useTranslations("features.workspaces.membersSection");
+  const tPermissions = useTranslations("labels.workspaces.permissions");
   const router = useRouter();
   const [saving, startSave] = useTransition();
   const assignable = assignableRoles.filter((r) => r.key !== "owner");
@@ -1337,7 +1345,9 @@ function CreateMemberForm({
             <SelectContent>
               {assignable.map((r) => (
                 <SelectItem key={r.key} value={r.key}>
-                  {r.name}
+                  {isBuiltinRole(r.key)
+                    ? builtinRoleLabel(r.key, tPermissions)
+                    : r.name}
                 </SelectItem>
               ))}
             </SelectContent>

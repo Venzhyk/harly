@@ -24,7 +24,6 @@ import {
   user as authUsers,
 } from "@harly/db";
 
-import { TASK_STATUS_LABELS, type TaskStatus } from "@/features/tasks/shared";
 import { getRolePolicy } from "@/features/workspaces/permissions-server";
 import { getWorkspaceContext } from "@/features/workspaces/context";
 
@@ -319,7 +318,7 @@ export async function searchWorkspaceForActor(
   if (!query) return emptyWorkspaceSearchResults("");
   const taskStatusLabel =
     options.taskStatusLabel ??
-    ((status: string) => TASK_STATUS_LABELS[status as TaskStatus] ?? status);
+      ((status: string) => status);
 
   const limit = clampSearchLimit(options.limitPerGroup);
   const fetchLimit = limit + 1;

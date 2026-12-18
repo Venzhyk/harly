@@ -170,6 +170,47 @@ export type PermissionGroup = {
   permissions: { key: Permission; label: string; hint?: string }[];
 };
 
+export type PermissionTranslator = (key: string) => string;
+
+const PERMISSION_GROUP_LABEL_KEYS: Readonly<Record<string, string>> = {
+  Jobs: "jobs",
+  Candidates: "candidates",
+  Privacy: "privacy",
+  Collaboration: "collaboration",
+  Documents: "documents",
+  Analytics: "analytics",
+  Automations: "automations",
+  "AI agents (MCP)": "aiAgents",
+  Administration: "administration",
+};
+
+const PERMISSIONS_WITH_HINT = new Set<Permission>([
+  "jobs:delete", "jobs:approve", "candidates:reject", "candidates:delete",
+  "candidates:export", "dsar:manage", "collab:write", "tasks:write",
+  "offers:manage", "offers:approve", "offers:decide", "documents:share",
+  "reports:read", "automations:manage", "mcp:use", "mcp:manage",
+  "members:invite", "security:manage",
+]);
+
+/** Localized built-in copy for the role editor; unknown group labels stay custom data. */
+export function permissionGroupLabel(label: string, t: PermissionTranslator): string {
+  const key = PERMISSION_GROUP_LABEL_KEYS[label];
+  return key ? t(`groups.${key}`) : label;
+}
+
+export function permissionLabel(permission: Permission, t: PermissionTranslator): string {
+  return t(`permissions.${permission.replace(":", "_")}.label`);
+}
+
+export function permissionHint(
+  permission: Permission,
+  t: PermissionTranslator,
+): string | undefined {
+  return PERMISSIONS_WITH_HINT.has(permission)
+    ? t(`permissions.${permission.replace(":", "_")}.hint`)
+    : undefined;
+}
+
 /** Grouped for the role-editor matrix. */
 export const PERMISSION_GROUPS: PermissionGroup[] = [
   {
@@ -348,6 +389,15 @@ export const BUILTIN_ROLES = [
   "viewer",
 ] as const;
 export type BuiltinRole = (typeof BUILTIN_ROLES)[number];
+
+/** Localized built-in role names and summaries; workspace role names stay authored data. */
+export function builtinRoleLabel(role: BuiltinRole, t: PermissionTranslator): string {
+  return t(`roles.${role}.label`);
+}
+
+export function builtinRoleDescription(role: BuiltinRole, t: PermissionTranslator): string {
+  return t(`roles.${role}.description`);
+}
 
 /** Default permission sets for built-in roles. */
 export const BUILTIN_ROLE_PERMISSIONS: Record<BuiltinRole, Permission[]> = {

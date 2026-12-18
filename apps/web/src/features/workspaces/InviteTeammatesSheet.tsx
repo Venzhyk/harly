@@ -17,6 +17,7 @@ import {
   UserPlusIcon,
 } from "lucide-react";
 import { toast } from "@/lib/notification-island/toast";
+import { builtinRoleLabel, isBuiltinRole } from "@/features/workspaces/permissions";
 
 import {
   cancelWorkspaceInvitationAction,
@@ -96,6 +97,7 @@ export function InviteTeammatesSheet({
     "recruiter";
   const shouldRefresh = refreshOnSuccess ?? true;
   const t = useTranslations("features.workspaces.inviteTeammatesSheet");
+  const tPermissions = useTranslations("labels.workspaces.permissions");
   const router = useRouter();
 
   const [rows, setRows] = useState<InviteRow[]>([newRow(defaultRole)]);
@@ -321,7 +323,9 @@ export function InviteTeammatesSheet({
                     <SelectContent>
                       {invitableRoles.map((r) => (
                         <SelectItem key={r.key} value={r.key}>
-                          {r.name}
+                          {isBuiltinRole(r.key)
+                            ? builtinRoleLabel(r.key, tPermissions)
+                            : r.name}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -387,7 +391,9 @@ export function InviteTeammatesSheet({
                 <SelectContent>
                   {invitableRoles.map((r) => (
                     <SelectItem key={r.key} value={r.key}>
-                      {r.name}
+                      {isBuiltinRole(r.key)
+                        ? builtinRoleLabel(r.key, tPermissions)
+                        : r.name}
                     </SelectItem>
                   ))}
                 </SelectContent>

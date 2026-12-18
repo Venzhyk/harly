@@ -125,9 +125,12 @@ export type UpcomingInterviewItem = CandidateInterviewItem & {
  * a silent shift would send the candidate to the wrong time.
  */
 export class NonexistentLocalTimeError extends RangeError {
+  readonly timeZone: string;
+
   constructor(timeZone: string) {
     super(`That time does not exist in ${timeZone} (clocks change). Pick another time.`);
     this.name = "NonexistentLocalTimeError";
+    this.timeZone = timeZone;
   }
 }
 

@@ -2587,7 +2587,8 @@
       "candidateMessageHint": "Exibida no convite e no evento da agenda.",
       "notesHint": "Somente sua equipe vê estas notas. Elas nunca são enviadas ao candidato.",
       "notifyCandidate": "Avisar o candidato sobre as alterações",
-      "notifyCandidateHint": "Somente um novo horário, formato, local ou link da reunião é enviado. As outras edições ficam internas."
+      "notifyCandidateHint": "Somente um novo horário, formato, local ou link da reunião é enviado. As outras edições ficam internas.",
+      "nonexistentTime": "That time doesn't exist in {timeZone} because the clocks skip it. Pick another time."
     }
   },
   "candidateEmailPreference": {
@@ -4963,7 +4964,8 @@
         "sectionWhen": "Quando",
         "sectionPeople": "Entrevistadores",
         "sectionWhere": "Onde",
-        "sectionMessages": "Mensagens"
+        "sectionMessages": "Mensagens",
+        "nonexistentTime": "That time doesn't exist in {timeZone} because the clocks skip it. Pick another time."
       },
       "scheduleDrawer": {
         "types": {
@@ -11586,6 +11588,281 @@
           "candidateNotice": "Aviso de Privacidade do Candidato",
           "aiTransparencyNotice": "Aviso de Transparência de IA"
         }
+      },
+      "integrations": {
+        "categories": {
+          "calendar": "Calendar & scheduling",
+          "communication": "Communication",
+          "automation": "Automation",
+          "signing": "Signature",
+          "security": "Security"
+        },
+        "entries": {
+          "cal": {
+            "description": "Let candidates book time with your team.",
+            "detail": "Connect Cal.com so candidates can self-schedule interviews and bookings flow straight into your pipeline."
+          },
+          "google-calendar": {
+            "description": "Sync events and interviewer availability.",
+            "detail": "Keep interviews and interviewer availability in sync with Google Calendar across your whole team."
+          },
+          "google-meet": {
+            "description": "Generate video links for every video interview.",
+            "detail": "Connect Google to add a Google Meet video link to every scheduled video interview. Meet shares your Google Calendar connection — connect once and both light up."
+          },
+          "zoom": {
+            "description": "Add video links to scheduled interviews.",
+            "detail": "Automatically create and manage Zoom meetings for every scheduled video interview."
+          },
+          "outlook-calendar": {
+            "description": "Coordinate interviews with Microsoft 365.",
+            "detail": "Coordinate interviews and availability with Microsoft 365 and Outlook Calendar."
+          },
+          "microsoft-teams": {
+            "description": "Generate video links for every video interview.",
+            "detail": "Connect Microsoft to add a Teams meeting link to every scheduled video interview. Teams shares your Outlook connection — connect once and both light up."
+          },
+          "jitsi": {
+            "description": "Self-hosted video links for interviews.",
+            "detail": "Generate a unique Jitsi Meet room link for every video interview. Point it at your self-hosted instance or the public meet.jit.si — no account or API key required."
+          },
+          "slack": {
+            "description": "Share hiring updates with your team.",
+            "detail": "Route hiring events to a Slack channel so your team sees new applicants and stage changes in real time."
+          },
+          "outlook": {
+            "description": "Route candidate replies to your inbox.",
+            "detail": "Send and log candidate emails through Microsoft Outlook and keep replies attached to the candidate."
+          },
+          "discord": {
+            "description": "Post hiring updates to a Discord channel.",
+            "detail": "Send new applications, stage moves, hires and more to a Discord channel via an incoming webhook. No OAuth needed."
+          },
+          "telegram": {
+            "description": "Get hiring notifications in a Telegram chat.",
+            "detail": "Send hiring events to a Telegram group or channel through your own bot. Create one with @BotFather in a minute."
+          },
+          "gmail": {
+            "description": "Send and log candidate emails from Gmail.",
+            "detail": "Send and log candidate emails directly from Gmail. This integration is on the way."
+          },
+          "linkedin": {
+            "description": "Publish jobs and receive applications.",
+            "detail": "Publish jobs to LinkedIn and receive applications straight into Harly. This integration is on the way."
+          },
+          "harly-sign": {
+            "description": "Built-in e-signatures — no setup, always on.",
+            "detail": "Harly’s native signing engine lets candidates draw or type a signature and place it on documents and offers inside the portal. No external account or API keys are needed. Choose it as your offer delivery channel, or connect DocuSeal for hosted third-party signing."
+          },
+          "docuseal": {
+            "description": "Send offers for e-signatures with self-hosted DocuSeal.",
+            "detail": "Connect your self-hosted DocuSeal instance so candidates sign their offer inside the candidate portal. When you send an offer, Harly creates a DocuSeal submission and the candidate signs on DocuSeal’s hosted page. The signed PDF and audit log return to the offer, and its status updates automatically. Bring your own instance URL and API token; no data leaves your infrastructure."
+          },
+          "turnstile": {
+            "description": "Block bots on your public application form.",
+            "detail": "Add Cloudflare Turnstile, a privacy-friendly CAPTCHA alternative, to your public application form. Bring your own site and secret keys; every submission is verified server-side before a candidate is created. No environment variables are needed."
+          },
+          "recaptcha": {
+            "description": "Block bots with Google’s reCAPTCHA v2.",
+            "detail": "Add Google reCAPTCHA v2 to your public application form. Bring your own site and secret keys from the reCAPTCHA admin console; every submission is verified server-side before a candidate is created. Enabling reCAPTCHA turns off any other active CAPTCHA."
+          },
+          "hcaptcha": {
+            "description": "Privacy-first bot protection for your form.",
+            "detail": "Add hCaptcha, a privacy-first CAPTCHA, to your public application form. Bring your own site and secret keys; every submission is verified server-side before a candidate is created. Enabling hCaptcha turns off any other active CAPTCHA."
+          },
+          "zapier": {
+            "description": "Send Harly events to the rest of your stack.",
+            "detail": "Trigger workflows in Zapier or Make from hiring events and connect Harly to thousands of apps."
+          },
+          "webhooks": {
+            "description": "Send structured events to your own services.",
+            "detail": "Send structured hiring events to your own services with signed webhooks."
+          }
+        }
+      },
+      "permissions": {
+        "groups": {
+          "jobs": "Jobs",
+          "candidates": "Candidates",
+          "privacy": "Privacy",
+          "collaboration": "Collaboration",
+          "documents": "Documents",
+          "analytics": "Analytics",
+          "automations": "Automations",
+          "aiAgents": "AI agents (MCP)",
+          "administration": "Administration"
+        },
+        "permissions": {
+          "jobs_create": {
+            "label": "Create jobs"
+          },
+          "jobs_view": {
+            "label": "View jobs"
+          },
+          "jobs_edit": {
+            "label": "Edit jobs"
+          },
+          "jobs_delete": {
+            "label": "Delete jobs",
+            "hint": "Move jobs to trash"
+          },
+          "jobs_publish": {
+            "label": "Publish jobs"
+          },
+          "jobs_approve": {
+            "label": "Approve jobs",
+            "hint": "Approve jobs before recruiting starts"
+          },
+          "hiring_team_manage": {
+            "label": "Manage hiring teams"
+          },
+          "candidates_edit": {
+            "label": "Edit candidates"
+          },
+          "candidates_view": {
+            "label": "View candidates"
+          },
+          "candidates_reject": {
+            "label": "Reject candidates",
+            "hint": "Reject or discard a candidate in the pipeline, single or in bulk"
+          },
+          "candidates_delete": {
+            "label": "Delete candidates",
+            "hint": "Move candidates to trash, restore them and purge their data"
+          },
+          "candidates_export": {
+            "label": "Export candidate data",
+            "hint": "Download CSV exports that contain candidate personal data"
+          },
+          "candidates_move": {
+            "label": "Move in pipeline"
+          },
+          "dsar_manage": {
+            "label": "Review privacy requests",
+            "hint": "Approve or deny candidate data export and erasure requests"
+          },
+          "collab_write": {
+            "label": "Notes, evaluations & scheduling",
+            "hint": "Write notes, add scorecards, schedule interviews, email candidates"
+          },
+          "interviews_manage": {
+            "label": "Manage interviews"
+          },
+          "interviews_feedback": {
+            "label": "Submit interview feedback"
+          },
+          "tasks_read": {
+            "label": "View tasks"
+          },
+          "tasks_write": {
+            "label": "Create and manage tasks",
+            "hint": "Create, edit, assign, complete, and archive tasks"
+          },
+          "offers_manage": {
+            "label": "Manage offers",
+            "hint": "Create, send and decide job offers"
+          },
+          "offers_approve": {
+            "label": "Approve offers",
+            "hint": "Internal approval of an offer before it is sent"
+          },
+          "offers_decide": {
+            "label": "Record offer responses",
+            "hint": "Mark an offer accepted, declined or withdrawn"
+          },
+          "templates_manage": {
+            "label": "Manage email templates"
+          },
+          "documents_read": {
+            "label": "View documents"
+          },
+          "documents_manage": {
+            "label": "Upload and manage documents"
+          },
+          "documents_share": {
+            "label": "Share documents",
+            "hint": "Change document access and member restrictions"
+          },
+          "reports_read": {
+            "label": "View reports",
+            "hint": "View recruiting metrics, funnels, sources, and hiring trends"
+          },
+          "automations_manage": {
+            "label": "Manage automations",
+            "hint": "Create, edit, toggle, and delete recruiting workflows"
+          },
+          "mcp_use": {
+            "label": "Connect AI agents",
+            "hint": "Connect Claude, ChatGPT, Cursor and other MCP clients to Harly. They act with your own permissions, never more"
+          },
+          "mcp_manage": {
+            "label": "Manage AI agent access",
+            "hint": "Turn MCP on or off for the workspace, choose which clients may connect, and revoke anyone’s connection"
+          },
+          "members_read": {
+            "label": "View members & invitations"
+          },
+          "members_invite": {
+            "label": "Invite members",
+            "hint": "Send invites, cancel invites, and add existing users"
+          },
+          "members_edit": {
+            "label": "Change member roles"
+          },
+          "members_remove": {
+            "label": "Remove members"
+          },
+          "invite_links_manage": {
+            "label": "Manage invite links"
+          },
+          "settings_edit": {
+            "label": "Edit workspace settings"
+          },
+          "integrations_manage": {
+            "label": "Manage integrations"
+          },
+          "roles_manage": {
+            "label": "Manage roles & permissions"
+          },
+          "security_manage": {
+            "label": "Manage workspace security",
+            "hint": "2FA enforcement, SSO, and security settings"
+          }
+        },
+        "roles": {
+          "owner": {
+            "label": "Owner",
+            "description": "Full control of the workspace. The only role that can grant Owner."
+          },
+          "admin": {
+            "label": "Admin",
+            "description": "Full access except granting Owner; manages members, roles and settings."
+          },
+          "recruiter": {
+            "label": "Recruiter",
+            "description": "Runs hiring end to end: jobs, candidates, interviews and offers."
+          },
+          "hiring_manager": {
+            "label": "Hiring manager",
+            "description": "Reviews and advances candidates, approves jobs and leaves feedback."
+          },
+          "coordinator": {
+            "label": "Coordinator",
+            "description": "Schedules interviews, manages tasks and moves candidates. No offers or deletion."
+          },
+          "sourcer": {
+            "label": "Sourcer",
+            "description": "Adds and edits candidates and the talent pool. Cannot move stages or make offers."
+          },
+          "interviewer": {
+            "label": "Interviewer",
+            "description": "Sees candidates on assigned jobs only and submits interview feedback."
+          },
+          "viewer": {
+            "label": "Viewer",
+            "description": "Read-only access to jobs, candidates and reports."
+          }
+        }
       }
     },
     "webhooks": {
@@ -12068,11 +12345,20 @@
         "rejectMany": "{count, plural, one {Rejeitar # candidatura?} other {Rejeitar # candidaturas?}}",
         "appliesTo": "Aplica-se a {job}.",
         "allFor": "Todas para {job}.",
-        "acrossJobs": "Em {count} vagas.",
+        "acrossJobs": "Across {count, plural, one {# job} other {# jobs}}.",
         "confirmOne": "Reprovar candidato",
         "confirmMany": "{count, plural, one {Rejeitar # candidatura} other {Rejeitar # candidaturas}}",
         "successOne": "{name} reprovado.",
         "successMany": "{count, plural, one {# candidatura rejeitada.} other {# candidaturas rejeitadas.}}"
+      },
+      "builtIn": {
+        "not_enough_experience": "Not enough experience",
+        "skills_mismatch": "Skills mismatch",
+        "salary_expectations": "Salary expectations",
+        "location_visa": "Location or visa requirements",
+        "position_filled": "Position filled",
+        "withdrew_interest": "Withdrew interest",
+        "other": "Other"
       }
     },
     "mailbox": {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { currentTaskDateKey, taskDateKey, taskDueState } from "./shared";
+import { currentTaskDateKey, taskDateKey, taskDueState, taskStatusLabel } from "./shared";
 
 describe("task date helpers", () => {
   it("keeps date-only values on their intended calendar day", () => {
@@ -17,5 +17,26 @@ describe("task date helpers", () => {
     expect(taskDueState("2026-07-20T00:00:00.000Z", now)).toBe("today");
     expect(taskDueState("2026-07-21T00:00:00.000Z", now)).toBe("soon");
     expect(taskDueState(null, now)).toBeNull();
+  });
+});
+
+describe("task status labels", () => {
+  it("resolves built-in statuses through the active locale catalog", () => {
+    const english = {
+      pending: "To do",
+      in_progress: "In progress",
+      completed: "Done",
+      canceled: "Canceled",
+    } as const;
+    const ukrainian = {
+      pending: "До виконання",
+      in_progress: "У процесі",
+      completed: "Виконано",
+      canceled: "Скасовано",
+    } as const;
+    for (const status of Object.keys(english) as (keyof typeof english)[]) {
+      expect(taskStatusLabel(status, (key) => english[key])).toBe(english[status]);
+      expect(taskStatusLabel(status, (key) => ukrainian[key])).toBe(ukrainian[status]);
+    }
   });
 });
