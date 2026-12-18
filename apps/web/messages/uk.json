@@ -3415,10 +3415,10 @@
       "draft": "Draft",
       "open": "Open",
       "closed": "Closed",
-      "active": "Active",
-      "hired": "Hired",
-      "rejected": "Rejected",
-      "withdrawn": "Withdrawn"
+      "active": "Активний",
+      "hired": "Найнято",
+      "rejected": "Відмовлено",
+      "withdrawn": "Відкликано"
     },
     "command": {
       "title": "Command Palette",
@@ -4882,16 +4882,16 @@
       },
       "scheduleDialog": {
         "types": {
-          "screening": "Screening",
-          "technical": "Technical",
-          "cultureFit": "Culture fit",
-          "onsite": "Onsite",
-          "final": "Final round"
+          "screening": "Попередній відбір",
+          "technical": "Технічна співбесіда",
+          "cultureFit": "Відповідність команді",
+          "onsite": "Співбесіда в офісі",
+          "final": "Фінальна співбесіда"
         },
         "modes": {
-          "video": "Video",
-          "phone": "Phone",
-          "onsite": "Onsite"
+          "video": "Відеодзвінок",
+          "phone": "Телефонний дзвінок",
+          "onsite": "В офісі"
         },
         "title": "Schedule interview",
         "description": "Set the date, time, and interviewers for this meeting.",
@@ -10315,20 +10315,20 @@
         }
       },
       "portalAuthMethodsSection": {
-        "title": "Sign-in methods",
-        "description": "Choose how candidates get into the portal. At least one method must stay on. Password and access codes need nothing external.",
+        "title": "Способи входу",
+        "description": "Виберіть, як кандидати входитимуть до порталу. Має залишатися доступним принаймні один спосіб. Для пароля й кодів доступу не потрібні зовнішні сервіси.",
         "methods": {
           "password": {
-            "title": "Password",
-            "description": "Candidates create an account with email and password. Works without any email or external service; recovery codes let them reset it."
+            "title": "Пароль",
+            "description": "Кандидати створюють обліковий запис за допомогою електронної пошти та пароля. Це працює без поштових чи зовнішніх сервісів; код відновлення дає змогу скинути пароль."
           },
           "accessCode": {
-            "title": "Access code",
-            "description": "One-time links you create from a candidate's record to give them first access by phone, chat or in person."
+            "title": "Код доступу",
+            "description": "Одноразові посилання, які можна створити в картці кандидата, щоб надати йому перший доступ телефоном, у чаті або особисто."
           },
           "magicLink": {
-            "title": "Magic link (email)",
-            "description": "Candidates receive a one-time sign-in link by email."
+            "title": "Посилання для входу з електронного листа",
+            "description": "Кандидати отримують одноразове посилання для входу електронною поштою."
           },
           "google": {
             "title": "Google",
@@ -10343,8 +10343,8 @@
             "description": "Sign in with a LinkedIn account."
           },
           "passkey": {
-            "title": "Passkeys",
-            "description": "Candidates can add a passkey (fingerprint, face or device PIN) from their profile after signing in another way."
+            "title": "Ключі доступу",
+            "description": "Після входу іншим способом кандидати можуть додати ключ доступу (відбиток пальця, обличчя або PIN-код пристрою) у своєму профілі."
           }
         },
         "disableWarning": {
@@ -10357,12 +10357,12 @@
         "methodEnabled": "{method} enabled",
         "methodDisabled": "{method} disabled",
         "unmet": {
-          "magicLink": "Magic link needs outgoing email. Set it up first.",
-          "google": "Google needs OAuth credentials. Set it up first.",
-          "github": "GitHub needs OAuth credentials. Set it up first.",
-          "linkedin": "LinkedIn needs OAuth credentials. Set it up first."
+          "magicLink": "Для посилання для входу потрібна вихідна електронна пошта. Спершу налаштуйте її.",
+          "google": "Для Google потрібні облікові дані OAuth. Спершу налаштуйте їх.",
+          "github": "Для GitHub потрібні облікові дані OAuth. Спершу налаштуйте їх.",
+          "linkedin": "Для LinkedIn потрібні облікові дані OAuth. Спершу налаштуйте їх."
         },
-        "lastUsable": "Last usable method: enable another one before turning this off.",
+        "lastUsable": "Останній доступний спосіб: увімкніть інший, перш ніж вимикати цей.",
         "couldNotUpdate": "Could not update."
       },
       "replyHandlingSettingsCard": {
