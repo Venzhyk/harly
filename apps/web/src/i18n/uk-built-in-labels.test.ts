@@ -5,7 +5,7 @@ import ukrainian from "../../messages/uk.json";
 
 describe("Ukrainian built-in labels", () => {
   it("translates shared pipeline, status, interview, and DSAR labels", () => {
-    expect(ukrainian.labels.pipeline.stages.applied).toBe("Відгук надіслано");
+    expect(ukrainian.labels.pipeline.stages.applied).toBe("Відгук подано");
     expect(ukrainian.labels.pipeline.stages.screening).not.toBe(english.labels.pipeline.stages.screening);
     expect(ukrainian.ui.statusBadge.withdrawn).not.toBe(english.ui.statusBadge.withdrawn);
     expect(ukrainian.features.candidates.scheduleDialog.types.technical).not.toBe(english.features.candidates.scheduleDialog.types.technical);

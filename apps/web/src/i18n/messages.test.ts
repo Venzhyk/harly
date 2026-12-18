@@ -5,10 +5,10 @@ import { mergeMessages } from "./messages";
 import { messagesFor } from "./catalogs";
 
 describe("localization foundations", () => {
-  it("keeps seeded Ukrainian catalog messages on the English fallback", () => {
+  it("uses Ukrainian catalog messages and English fallback for untranslated strings", () => {
     const uk = messagesFor("uk");
     expect(uk).toMatchObject({
-      forgotPassword: { title: "Forgot password", submit: "Send reset link" },
+      forgotPassword: { title: "Забули пароль?", submit: "Надіслати посилання для скидання" },
     });
   });
   it("retains English for untranslated and empty messages", () => {
