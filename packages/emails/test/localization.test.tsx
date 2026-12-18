@@ -27,7 +27,7 @@ test("recipient locale uses a supported exact tag or English", () => {
   assert.equal(resolveEmailLocale("uk"), "uk");
   assert.equal(resolveEmailLocale("pt-PT"), "en");
   assert.equal(resolveEmailLocale(undefined), "en");
-  assert.equal(emailTranslator("uk")("reset.heading"), "Reset your password");
+  assert.equal(emailTranslator("uk")("reset.heading"), "Скиньте пароль");
   assert.equal(emailTranslator(null)("reset.heading"), "Reset your password");
   assert.equal(emailTranslator("unsupported")("reset.heading"), "Reset your password");
   assert.equal(getResetPasswordSubject(), resetPasswordSubject);
