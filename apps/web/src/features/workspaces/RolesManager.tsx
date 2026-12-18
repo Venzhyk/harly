@@ -11,9 +11,13 @@ import {
   updateCustomRole,
 } from "@/features/workspaces/roles-actions";
 import {
-  BUILTIN_ROLE_DESCRIPTIONS,
   PERMISSION_GROUPS,
+  builtinRoleDescription,
+  builtinRoleLabel,
   isBuiltinRole,
+  permissionGroupLabel,
+  permissionHint,
+  permissionLabel,
   type RoleScope,
   type Permission,
 } from "@/features/workspaces/permissions";
@@ -66,6 +70,7 @@ const TOTAL_PERMISSIONS = PERMISSION_GROUPS.reduce(
 
 export function RolesManager({ roles }: { roles: RoleSummary[] }) {
   const t = useTranslations("features.workspaces.rolesManager");
+  const tPermissions = useTranslations("labels.workspaces.permissions");
   const [editing, setEditing] = useState<RoleSummary | null>(null);
 
   return (
@@ -90,14 +95,18 @@ export function RolesManager({ roles }: { roles: RoleSummary[] }) {
                 />
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="truncate text-body font-medium text-near-ink">{role.name}</p>
+                    <p className="truncate text-body font-medium text-near-ink">
+                      {role.isBuiltin && isBuiltinRole(role.key)
+                        ? builtinRoleLabel(role.key, tPermissions)
+                        : role.name}
+                    </p>
                     <Badge variant={role.isBuiltin ? "secondary" : "outline"}>
                       {role.isBuiltin ? t("builtIn") : t("custom")}
                     </Badge>
                   </div>
                   {role.isBuiltin && isBuiltinRole(role.key) ? (
                     <p className="mt-0.5 text-caption text-soft-ink">
-                      {BUILTIN_ROLE_DESCRIPTIONS[role.key]}
+                      {builtinRoleDescription(role.key, tPermissions)}
                     </p>
                   ) : null}
                 </div>
@@ -192,6 +201,7 @@ export function RoleEditor({
   onDone: () => void;
 }) {
   const t = useTranslations("features.workspaces.roleEditor");
+  const tPermissions = useTranslations("labels.workspaces.permissions");
   const router = useRouter();
   const readOnly = mode === "view";
   const [name, setName] = useState(role?.name ?? "");
@@ -351,7 +361,7 @@ export function RoleEditor({
           {PERMISSION_GROUPS.map((group) => (
             <div key={group.label} className="space-y-2">
               <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                {group.label}
+                {permissionGroupLabel(group.label, tPermissions)}
               </p>
               <div className="space-y-1.5">
                 {group.permissions.map((perm) => (
@@ -371,11 +381,11 @@ export function RoleEditor({
                     />
                     <span className="min-w-0">
                       <span className="block text-sm font-medium">
-                        {perm.label}
+                        {permissionLabel(perm.key, tPermissions)}
                       </span>
-                      {perm.hint ? (
+                      {permissionHint(perm.key, tPermissions) ? (
                         <span className="mt-0.5 block text-xs text-muted-foreground">
-                          {perm.hint}
+                          {permissionHint(perm.key, tPermissions)}
                         </span>
                       ) : null}
                     </span>

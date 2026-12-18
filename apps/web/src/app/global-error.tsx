@@ -41,6 +41,11 @@ const copy: Record<Locale, { title: string; body: string; retry: string }> = {
     body: "De applicatie kon deze pagina niet weergeven. Probeer het opnieuw of ga terug naar Harly als het probleem aanhoudt.",
     retry: "Opnieuw proberen",
   },
+  uk: {
+    title: "Сталася помилка",
+    body: "Не вдалося відобразити цю сторінку. Спробуйте ще раз або поверніться до Harly, якщо проблема не зникне.",
+    retry: "Спробувати ще раз",
+  },
 };
 
 const subscribeToLanguage = (notify: () => void) => {

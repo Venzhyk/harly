@@ -4,7 +4,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Ban, CheckCircle2, Clock, Download, Lock, PenLine, ShieldCheck, XCircle } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { toast } from "@/lib/notification-island/toast";
 
 import { Button } from "@/components/ui/button";
@@ -68,15 +68,17 @@ function dateFieldText(iso: string) {
   return new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }).format(new Date(y, m - 1, d));
 }
 
-function formatDate(value: string | null) {
+function formatDate(value: string | null, locale: string) {
   if (!value) return "";
-  return new Intl.DateTimeFormat(undefined, { dateStyle: "long", timeStyle: "short" }).format(new Date(value));
+  return new Intl.DateTimeFormat(locale, { dateStyle: "long", timeStyle: "short" }).format(new Date(value));
 }
 
 export function NativeSigningPage({ token }: { token: string }) {
   const t = useTranslations("pages.sign.nativeSigningPage");
+  const locale = useLocale();
   const tConsent = useTranslations("labels.esign.consent");
   const [meta, setMeta] = useState<Meta | null>(null);
+  const [serviceUnavailable, setServiceUnavailable] = useState(false);
   const [loading, setLoading] = useState(true);
   const [signature, setSignature] = useState("");
   const [vectorSignature, setVectorSignature] = useState<VectorSignatureData | null>(null);
@@ -99,7 +101,10 @@ export function NativeSigningPage({ token }: { token: string }) {
     let cancelled = false;
     void fetch(`/api/native-sign/${token}`, { cache: "no-store" })
       .then(async (response) => {
-        if (!response.ok) return null;
+        if (!response.ok) {
+          if (response.status >= 500) throw new Error("service");
+          return null;
+        }
         return (await response.json()) as Meta;
       })
       .then((value) => {
@@ -111,7 +116,7 @@ export function NativeSigningPage({ token }: { token: string }) {
           if (open) setUnlockedOnce(true);
         }
       })
-      .catch(() => undefined)
+      .catch(() => { if (!cancelled) setServiceUnavailable(true); })
       .finally(() => !cancelled && setLoading(false));
     return () => {
       cancelled = true;
@@ -141,7 +146,7 @@ export function NativeSigningPage({ token }: { token: string }) {
           if (!cancelled) setNeedsOtp(true);
           return;
         }
-        if (!res.ok) throw new Error(data.error ?? t("fieldsLoadFailed"));
+        if (!res.ok) throw new Error(t("fieldsLoadFailed"));
         if (cancelled) return;
         const loaded: FillableField[] = Array.isArray(data.fields) ? data.fields : [];
         setFields(loaded);
@@ -222,11 +227,13 @@ export function NativeSigningPage({ token }: { token: string }) {
         return;
       }
       if (!response.ok || !result.ok) {
-        toast.error(result.error ?? t("signFailed"));
+        toast.error(t("signFailed"));
         return;
       }
       setJustSigned(true);
       toast.success(t("documentSigned"));
+    } catch {
+      toast.error(t("signFailed"));
     } finally {
       setSubmitting(false);
     }
@@ -247,8 +254,8 @@ export function NativeSigningPage({ token }: { token: string }) {
   if (!meta) {
     return (
       <Shell meta={null}>
-        <StatePanel icon={<Ban className="size-6" />} tone="warning" title={t("unavailableTitle")}>
-          {t("unavailableBody")}
+        <StatePanel icon={<Ban className="size-6" />} tone="warning" title={t(serviceUnavailable ? "serviceUnavailableTitle" : "unavailableTitle")}>
+          {t(serviceUnavailable ? "serviceUnavailableBody" : "unavailableBody")}
         </StatePanel>
       </Shell>
     );
@@ -288,7 +295,7 @@ export function NativeSigningPage({ token }: { token: string }) {
     return (
       <Shell meta={meta}>
         <StatePanel icon={<Clock className="size-6" />} tone="warning" title={t("expiredTitle")}>
-          {t("expiredBody", { document: meta.documentName, date: formatDate(meta.expiresAt), company: meta.company.name })}
+          {t("expiredBody", { document: meta.documentName, date: formatDate(meta.expiresAt, locale), company: meta.company.name })}
           {contact}
         </StatePanel>
       </Shell>
@@ -311,7 +318,7 @@ export function NativeSigningPage({ token }: { token: string }) {
             <h1 className="font-display text-xl font-semibold tracking-tight text-near-ink sm:text-2xl">{meta.documentName}</h1>
             <p className="mt-1 text-sm text-soft-ink">
               {t("requestedBy", { sender: meta.sender.name ? t("senderAtCompany", { name: meta.sender.name, company: meta.company.name }) : meta.company.name })}
-              {" "}{t("linkValidUntil", { date: formatDate(meta.expiresAt) })}
+              {" "}{t("linkValidUntil", { date: formatDate(meta.expiresAt, locale) })}
             </p>
           </div>
           <span className="rounded-full bg-card-inset px-3 py-1 text-xs font-medium text-near-ink">
@@ -497,6 +504,7 @@ function ContactLine({ meta }: { meta: Meta }) {
 
 function SignedPanel({ token, meta, justSigned, needsOtp, onNeedsOtp, onVerified }: { token: string; meta: Meta; justSigned: boolean; needsOtp: boolean; onNeedsOtp: () => void; onVerified: () => void }) {
   const t = useTranslations("pages.sign.nativeSigningPage");
+  const locale = useLocale();
   const [downloading, setDownloading] = useState(false);
   const remaining = Math.max(0, meta.signerCount - meta.routingOrder);
   async function download() {
@@ -530,7 +538,7 @@ function SignedPanel({ token, meta, justSigned, needsOtp, onNeedsOtp, onVerified
       <p>
         {t("thanks", { name: meta.recipientName })}
         {" "}
-        {meta.signedAt ? t("signedOn", { document: meta.documentName, date: formatDate(meta.signedAt) }) : null}
+        {meta.signedAt ? t("signedOn", { document: meta.documentName, date: formatDate(meta.signedAt, locale) }) : null}
       </p>
       <p className="mt-2">
         {meta.envelopeCompleted
@@ -585,12 +593,13 @@ function DeclineDialog({ open, onOpenChange, token, companyName, onDeclined }: {
     setPending(true);
     try {
       const response = await fetch(`/api/native-sign/${token}/decline`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reason }) });
-      const result = await response.json().catch(() => ({}));
       if (!response.ok) {
-        toast.error(result.error ?? t("declineFailed"));
+        toast.error(t("declineFailed"));
         return;
       }
       onDeclined();
+    } catch {
+      toast.error(t("declineFailed"));
     } finally {
       setPending(false);
     }
@@ -643,13 +652,15 @@ function OtpCard({ token, maskedEmail, onVerified, reverify, purpose }: { token:
     try {
       const { response, result } = await post({ action: "request_otp" });
       if (!response.ok || !result.ok) {
-        setError(result.error ?? t("sendCodeFailed"));
+        setError(t("sendCodeFailed"));
         if (result.retryAfterSeconds) setCooldown(result.retryAfterSeconds);
         return;
       }
       setChallengeId(result.challengeId);
       setOtp("");
       setCooldown(30);
+    } catch {
+      setError(t("sendCodeFailed"));
     } finally {
       setBusy(false);
     }
@@ -662,10 +673,12 @@ function OtpCard({ token, maskedEmail, onVerified, reverify, purpose }: { token:
     try {
       const { response, result } = await post({ action: "verify_otp", challengeId, code: otp });
       if (!response.ok || !result.ok) {
-        setError(result.error ?? t("codeInvalid"));
+        setError(t("codeInvalid"));
         return;
       }
       onVerified();
+    } catch {
+      setError(t("codeInvalid"));
     } finally {
       setBusy(false);
     }

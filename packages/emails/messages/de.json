@@ -4,6 +4,7 @@
     "sentBy": "Gesendet von {name}",
     "poweredBy": "Bereitgestellt von",
     "greeting": "Hallo {name},",
+    "greetingWithoutName": "Guten Tag,",
     "ignore": "Du hast diesen Link nicht angefordert? Dann kannst du diese E-Mail ignorieren.",
     "signIn": "Anmelden",
     "logo": "Logo von {name}",
@@ -175,6 +176,7 @@
     "yourTurn": "Du bist an der Reihe",
     "signerPosition": "Unterzeichner {order} von {total}",
     "expires": "Link gültig bis",
+    "expiryNotProvided": "Die Frist finden Sie auf der Signaturseite.",
     "button": "Prüfen und unterschreiben",
     "notice": "Dieser Link ist nur für dich bestimmt. Bitte leite ihn nicht weiter. Wenn du diese Anfrage nicht erwartet hast, kannst du diese E-Mail ignorieren oder der absendenden Person antworten."
   },
@@ -234,5 +236,97 @@
       "heading": "Dein Feedback ist fällig",
       "body": "Hallo {name}, bitte teile mit, wie das Interview (<strong>{type}</strong>) mit <strong>{candidate}</strong> für <strong>{job}</strong> gelaufen ist. Das Team wartet darauf."
     }
+  },
+  "nativeSignatureNotice": {
+    "documentLabel": "Document",
+    "certificateFootnote": "The certificate lists each signer, when they signed, how they were verified and the document fingerprint.",
+    "signedLine": "Signatures already collected from {names} are kept in the audit record. They are not applied to a new request, so everyone will need to sign again if the document is re-sent.",
+    "events": {
+      "completed": {
+        "sender": {
+          "subject": "Fully signed: {doc}",
+          "heading": "Everyone has signed",
+          "body": "All signers have completed {doc}. The signed document and the completion certificate are attached."
+        },
+        "signer": {
+          "subject": "Fully signed: {doc}",
+          "heading": "Everyone has signed",
+          "body": "{doc} is now fully signed. Your copy and the completion certificate are attached, so you can keep them for your records."
+        }
+      },
+      "receipt": {
+        "signer": {
+          "subject": "You signed {doc}",
+          "heading": "Your signature is recorded",
+          "body": "Thanks for signing {doc}. {remaining, plural, =0 {} one {# more person still needs to sign. We will email you the final copy when everyone has finished.} other {# more people still need to sign. We will email you the final copy when everyone has finished.}}",
+          "copy": "A copy of the document with your signature is attached.",
+          "cta": "View your copy"
+        },
+        "sender": {
+          "subject": "You signed {doc}",
+          "heading": "Your signature is recorded",
+          "body": "Thanks for signing {doc}. {remaining, plural, =0 {} one {# more person still needs to sign. We will email you the final copy when everyone has finished.} other {# more people still need to sign. We will email you the final copy when everyone has finished.}}",
+          "copy": "A copy of the document with your signature is attached.",
+          "cta": "View your copy"
+        }
+      },
+      "voided": {
+        "signer": {
+          "subject": "Signature request cancelled: {doc}",
+          "heading": "This signature request was cancelled",
+          "body": "{actor} cancelled the request to sign {doc}. Your link no longer works and nothing more is needed from you.",
+          "reason": "Reason given: {reason}",
+          "contact": "If you think this is a mistake, reply to this email or contact the sender."
+        },
+        "sender": {
+          "subject": "Signature request cancelled: {doc}",
+          "heading": "This signature request was cancelled",
+          "body": "{actor} cancelled the request to sign {doc}. Your link no longer works and nothing more is needed from you.",
+          "reason": "Reason given: {reason}",
+          "contact": "If you think this is a mistake, reply to this email or contact the sender."
+        }
+      },
+      "expired": {
+        "sender": {
+          "subject": "Signing link expired: {doc}",
+          "heading": "A signing link expired",
+          "body": "{actor} did not sign {doc} before the link expired. Send the document again to restart the request."
+        },
+        "signer": {
+          "subject": "Signing link expired: {doc}",
+          "heading": "Your signing link expired",
+          "body": "The link to sign {doc} expired before it was used. Ask {company} to send you a new request if you still need to sign."
+        }
+      },
+      "declined": {
+        "sender": {
+          "subject": "{actor} declined to sign {doc}",
+          "heading": "A signer declined",
+          "body": "{actor} declined to sign {doc}.",
+          "reason": "Their reason: {reason}",
+          "noReason": "They did not give a reason."
+        },
+        "signer": {
+          "subject": "{actor} declined to sign {doc}",
+          "heading": "A signer declined",
+          "body": "{actor} declined to sign {doc}.",
+          "reason": "Their reason: {reason}",
+          "noReason": "They did not give a reason."
+        }
+      },
+      "reminder_sent": {
+        "signer": {
+          "subject": "Reminder to sign: {doc}",
+          "heading": "Your signature is still needed",
+          "body": "Please review and sign {doc} using the signing link in the original email."
+        },
+        "sender": {
+          "subject": "Signing reminder sent: {doc}",
+          "heading": "A signing reminder was sent",
+          "body": "A reminder to sign {doc} was sent to {actor}."
+        }
+      }
+    },
+    "openDocument": "Open document"
   }
 }

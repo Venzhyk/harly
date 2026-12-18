@@ -19,4 +19,5 @@ export const localeNativeNames: Record<Locale, string> = {
   de: "Deutsch",
   fr: "Français",
   "nl-NL": "Nederlands",
+  uk: "Українська",
 };

@@ -2,13 +2,13 @@
 
 ## Estado
 
-Las plantillas admiten seis locales. Restablecimiento de contraseña y magic link consultan `candidates.preferred_email_locale`. Confirmaciones de postulación, pipeline, entrevistas y ofertas guardan un snapshot de la preferencia del candidato en outbox. Los avisos de postulación a reclutadores guardan el locale de cada destinatario desde `user.preferred_email_locale`. La preferencia de interfaz se guarda en la cookie `harly_locale`; no actualiza la preferencia de correo de la cuenta. El campo `user.languages` representa idiomas que la persona conoce y no debe tratarse como preferencia de correo.
+Las plantillas admiten siete locales. Restablecimiento de contraseña y magic link consultan `candidates.preferred_email_locale`. Confirmaciones de postulación, pipeline, entrevistas y ofertas guardan un snapshot de la preferencia del candidato en outbox. Los avisos de postulación a reclutadores guardan el locale de cada destinatario desde `user.preferred_email_locale`. La preferencia de interfaz se guarda en la cookie `harly_locale`; no actualiza la preferencia de correo de la cuenta. El campo `user.languages` representa idiomas que la persona conoce y no debe tratarse como preferencia de correo.
 
 Por eso, los correos siguen en inglés mientras no exista una preferencia asociada al destinatario. No se debe copiar el locale del remitente, del workspace, de la sesión de quien ejecuta una acción ni de `Accept-Language`.
 
 ## Preferencias persistidas
 
-El diseño agrega `preferred_email_locale` nullable a `user` y `candidates`. Ambos campos aceptan únicamente `en`, `es`, `pt-BR`, `de`, `fr` y `nl-NL`. Los registros existentes conservan `NULL`; no se infiere su idioma a partir de perfil, zona horaria, país o contenido.
+El diseño agrega `preferred_email_locale` nullable a `user` y `candidates`. Ambos campos aceptan únicamente `en`, `es`, `pt-BR`, `de`, `fr`, `nl-NL` y `uk`. Los registros existentes conservan `NULL`; no se infiere su idioma a partir de perfil, zona horaria, país o contenido.
 
 La normalización compartida está en `packages/config/src/email-locale.ts`. Acepta diferencias de mayúsculas y espacios, como `PT-br`, y devuelve una etiqueta canónica. Para un valor inválido devuelve `null`; al resolver un correo legado o una preferencia no reconocida se usa inglés.
 

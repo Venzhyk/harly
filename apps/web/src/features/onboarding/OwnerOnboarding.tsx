@@ -120,7 +120,7 @@ export function OwnerOnboarding({
     });
     const created = (await response.json()) as { id?: string; error?: string };
     if (!response.ok || !created.id) {
-      setError(created.error ?? t("createFailed"));
+      setError(t("createFailed"));
       return false;
     }
     setOrgId(created.id);
@@ -140,18 +140,18 @@ export function OwnerOnboarding({
         color !== (initialOrg?.primaryColor ?? PINE);
       if (!touched) return true;
       const res = await saveOnboardingBrandingAction({ logoUrl, tagline, primaryColor: color });
-      if (!res.ok) { setError(res.error ?? t("brandingFailed")); return false; }
+      if (!res.ok) { setError(t("brandingFailed")); return false; }
       setSaved((s) => ({ ...s, branding: true }));
     }
     if (key === "profile") {
       const title = jobTitle.trim();
       if (title) {
         const res = await saveUserRoleAction(title);
-        if (!res.ok) { setError(res.error ?? t("titleFailed")); return false; }
+        if (!res.ok) { setError(t("titleFailed")); return false; }
       }
       if (avatar && avatar !== (initialAvatar ?? "")) {
         const res = await saveOnboardingAvatarAction(avatar);
-        if (!res.ok) { setError(res.error ?? t("photoFailed")); return false; }
+        if (!res.ok) { setError(t("photoFailed")); return false; }
       }
       if (title || avatar !== (initialAvatar ?? "")) setSaved((s) => ({ ...s, profile: true }));
     }
@@ -160,7 +160,7 @@ export function OwnerOnboarding({
 
   async function finish() {
     const res = await completeOnboardingAction();
-    if (!res.ok) { setError(res.error ?? t("finishFailed")); return; }
+    if (!res.ok) { setError(t("finishFailed")); return; }
     setDone(true);
   }
 

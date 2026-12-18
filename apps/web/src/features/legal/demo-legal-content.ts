@@ -5,8 +5,7 @@
  * All addresses and contacts are fictional and use the reserved
  * `.example` domain.
  */
-const NOTE =
-  "<p><em>Demo content: Syntrix Inc. is a fictional company and this page is a sample, not legal advice. Replace it with text reviewed by your own counsel before publishing a real careers site.</em></p>";
+const NOTE = "{{DEMO_NOTICE}}";
 
 const UPDATED = "<p><strong>Last updated:</strong> 1 March 2026</p>";
 

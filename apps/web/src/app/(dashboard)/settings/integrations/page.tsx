@@ -20,9 +20,10 @@ import {
   type MarketplaceIntegration,
 } from "@/features/workspaces/IntegrationMarketplace";
 import {
-  CATEGORY_LABELS,
   CATEGORY_ORDER,
   INTEGRATIONS,
+  integrationCategoryLabel,
+  integrationDescription,
   getIntegrationStatuses,
   getWorkspaceContext,
   isConnected,
@@ -130,6 +131,7 @@ const IMPORTERS: Importer[] = [
 
 export default async function IntegrationsSettingsPage() {
   const t = await getTranslations("pages.settingsIntegrations.page");
+  const tIntegration = await getTranslations("labels.workspaces.integrations");
   await requirePagePermission("integrations:manage");
   const { organization } = await getWorkspaceContext();
   const statuses = await getIntegrationStatuses(organization.id);
@@ -139,7 +141,7 @@ export default async function IntegrationsSettingsPage() {
 
   const marketplaceGroups: MarketplaceGroup[] = CATEGORY_ORDER.map(
     (category) => ({
-      label: CATEGORY_LABELS[category],
+      label: integrationCategoryLabel(category, tIntegration),
       integrations: INTEGRATIONS.filter(
         (i) => i.category === category,
       ).map<MarketplaceIntegration>((i) => {
@@ -149,7 +151,7 @@ export default async function IntegrationsSettingsPage() {
         return {
           id: i.slug,
           name: i.name,
-          description: i.description,
+          description: integrationDescription(i.slug, tIntegration),
           logo: INTEGRATION_LOGOS[i.slug],
           logoClassName: i.logoClassName,
           tileSurface: i.tileSurface,

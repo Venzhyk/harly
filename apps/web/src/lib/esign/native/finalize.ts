@@ -30,7 +30,7 @@ import { encryptSecret } from "@/lib/crypto";
 import { createLogger } from "@/lib/logger";
 import { persistDomainEvent, type PersistedDomainEvent } from "@/server/events/emit";
 import { finalizeNativeSignatureEffects } from "./finalize-effects";
-import { buildInvitationPayload, insertNativeNotice, loadEnvelopeSender } from "./notices";
+import { buildInvitationPayload, insertNativeNotice, loadEnvelopeSender, resolveNativeRecipientLocale } from "./notices";
 import { DAY_MS, linkLifetimeDays } from "./link-lifetime";
 import { ESIGN_CONSENT_VERSION } from "./consent";
 import { isNativeOfferAcceptanceAvailable } from "./fields";
@@ -418,7 +418,7 @@ export async function finalizeNativeSignature(input: {
         await tx.update(signatureRecipients).set({ providerRecipientId: `native-token:${sha256(Buffer.from(rawToken))}`, status: "sent", linkExpiresAt: expiresAt, invitedAt: signedAt, reminderCount: 0, lastReminderAt: null, updatedAt: signedAt }).where(eq(signatureRecipients.id, next.id));
         await tx.update(documents).set({ expiresAt }).where(and(eq(documents.id, input.documentId), eq(documents.workspaceId, input.workspaceId)));
         await tx.insert(signatureEvents).values({ workspaceId: input.workspaceId, envelopeId: envelope.id, eventKey: `native:${envelope.id}:invitation_sent:${next.id}`, eventType: "invitation_sent", generatedAt: signedAt, payload: { recipientId: next.id, routingOrder: next.routingOrder }, processedAt: signedAt });
-        const [outbox] = await tx.insert(emailOutbox).values({ workspaceId: input.workspaceId, kind: "native.signature.invitation", payload: buildInvitationPayload({ rawToken, recipientEmail: next.email, recipientName: next.name, documentName: document.name, subject: envelope.subject && envelope.subject !== document.name ? envelope.subject : null, message: envelope.message, expiresAt, senderName: sender?.name ?? null, signerOrder: next.routingOrder, signerCount: existingRecipients.length }), dedupeKey: `native-signature:${envelope.id}:${next.id}`, actorId: input.actorId }).returning({ id: emailOutbox.id });
+        const [outbox] = await tx.insert(emailOutbox).values({ workspaceId: input.workspaceId, kind: "native.signature.invitation", payload: buildInvitationPayload({ rawToken, recipientEmail: next.email, recipientLocale: await resolveNativeRecipientLocale(tx, input.workspaceId, next.email), recipientName: next.name, documentName: document.name, subject: envelope.subject && envelope.subject !== document.name ? envelope.subject : null, message: envelope.message, expiresAt, senderName: sender?.name ?? null, signerOrder: next.routingOrder, signerCount: existingRecipients.length }), dedupeKey: `native-signature:${envelope.id}:${next.id}`, actorId: input.actorId }).returning({ id: emailOutbox.id });
         nextOutboxId = outbox?.id ?? null;
       }
       await tx.update(signatureEnvelopes).set({ status: complete ? "completed" : "sent", completedAt: complete ? signedAt : null, lastEventAt: signedAt, fieldsSnapshot: document.fieldsSnapshot ?? null }).where(eq(signatureEnvelopes.id, envelope.id));

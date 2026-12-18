@@ -27,9 +27,35 @@ export async function getLegalPageTitles(): Promise<Record<string, string>> {
 }
 
 /** Demo only: fill pages the workspace has not authored with sample content. */
-function withDemoFallback(pages: Record<string, string> | null): Record<string, string> | null {
+export async function withDemoFallback(
+  pages: Record<string, string> | null,
+  demoPages: Record<string, string> = DEMO_LEGAL_PAGES,
+): Promise<Record<string, string> | null> {
   if (!isDemoMode()) return pages;
-  const merged: Record<string, string> = { ...DEMO_LEGAL_PAGES };
+  const t = await getTranslations("features.legal.demoContent");
+  const localizedDemoPages = localizeDemoNotice(demoPages, t("disclaimer"));
+  return mergeDemoLegalPages(pages, localizedDemoPages);
+}
+
+/** Localize the demo-only disclaimer token; legal policy prose stays unchanged. */
+export function localizeDemoNotice(
+  demoPages: Record<string, string>,
+  disclaimer: string,
+): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(demoPages).map(([key, html]) => [
+      key,
+      html.replaceAll("{{DEMO_NOTICE}}", disclaimer),
+    ]),
+  );
+}
+
+/** Merge only absent demo pages; authored legal-page strings pass through unchanged. */
+export function mergeDemoLegalPages(
+  pages: Record<string, string> | null,
+  demoPages: Record<string, string>,
+): Record<string, string> {
+  const merged: Record<string, string> = { ...demoPages };
   for (const [k, v] of Object.entries(pages ?? {})) if (v) merged[k] = v;
   return merged;
 }
@@ -90,7 +116,7 @@ export async function getLegalIndexData(
 
   if (!ws) return null;
 
-  const pages = withDemoFallback(ws.legalPages as Record<string, string> | null);
+  const pages = await withDemoFallback(ws.legalPages as Record<string, string> | null);
   const publishedSlugs = VALID_LEGAL_SLUGS.filter((s) => {
     const k = LEGAL_SLUG_MAP[s];
     return k && pages?.[k];
@@ -135,7 +161,7 @@ export async function getLegalPageData(
 
   if (!ws) return null;
 
-  const pages = withDemoFallback(ws.legalPages as Record<string, string> | null);
+  const pages = await withDemoFallback(ws.legalPages as Record<string, string> | null);
   const content = pages?.[pageKey];
   if (!content) return null;
 

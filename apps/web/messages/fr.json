@@ -1065,7 +1065,8 @@
       "consentTitle": "Confirmer votre intention de signer",
       "consent": "Je confirme qu’il s’agit de ma signature et j’accepte de signer cette offre électroniquement.",
       "signing": "Signature en cours…",
-      "sign": "Signer l’offre"
+      "sign": "Signer l’offre",
+      "fieldsLoadFailed": "We could not load the signing fields. Refresh and try again."
     }
   },
   "accessTwoFactor": {
@@ -1134,7 +1135,8 @@
     "pointThreeBody": "Sans tarif par utilisateur ni dépendance à un fournisseur. Invitez votre équipe et commencez à recruter.",
     "brandHeading": "Configurons votre espace de recrutement.",
     "tagline": "Logiciel open source de suivi des candidatures",
-    "github": "Harly sur GitHub"
+    "github": "Harly sur GitHub",
+    "rateLimited": "Trop de tentatives. Patientez un instant, puis réessayez."
   },
   "accessDemo": {
     "title": "Accéder à la démo",
@@ -1198,7 +1200,8 @@
     "socialFailed": "Impossible de continuer avec {provider}. Utilisez le compte {email}.",
     "useInvitedEmail": "Utilisez le compte {email}.",
     "orPassword": "ou créez un mot de passe",
-    "signInFailed": "La connexion n’a pas abouti. Utilisez le compte {email} et réessayez."
+    "signInFailed": "La connexion n’a pas abouti. Utilisez le compte {email} et réessayez.",
+    "statusUnknown": "inconnu"
   },
   "accessOnboarding": {
     "back": "Retour",
@@ -2584,7 +2587,8 @@
       "candidateMessageHint": "Affiché dans l’invitation et dans l’événement du calendrier.",
       "notesHint": "Seule votre équipe les voit. Elles ne sont jamais envoyées au candidat.",
       "notifyCandidate": "Informer le candidat des modifications",
-      "notifyCandidateHint": "Seuls un nouvel horaire, format, lieu ou lien de réunion sont envoyés. Les autres modifications restent internes."
+      "notifyCandidateHint": "Seuls un nouvel horaire, format, lieu ou lien de réunion sont envoyés. Les autres modifications restent internes.",
+      "nonexistentTime": "That time doesn't exist in {timeZone} because the clocks skip it. Pick another time."
     }
   },
   "candidateEmailPreference": {
@@ -3185,7 +3189,9 @@
         "terms": "Conditions",
         "privacy": "Confidentialité",
         "contactSender": "Contacter l’expéditeur",
-        "poweredBy": "Signature fournie par Harly"
+        "poweredBy": "Signature fournie par Harly",
+        "serviceUnavailableTitle": "Signing service unavailable",
+        "serviceUnavailableBody": "We could not load this signing request. Please try again or contact the sender."
       },
       "page": {
         "metadataTitle": "Relire et signer"
@@ -4958,7 +4964,8 @@
         "sectionWhen": "Quand",
         "sectionPeople": "Intervieweurs",
         "sectionWhere": "Où",
-        "sectionMessages": "Messages"
+        "sectionMessages": "Messages",
+        "nonexistentTime": "That time doesn't exist in {timeZone} because the clocks skip it. Pick another time."
       },
       "scheduleDrawer": {
         "types": {
@@ -7275,6 +7282,9 @@
         "poweredBy": "Propulsé par <harly>Harly</harly>",
         "copyright": "© {year} {workspaceName}",
         "otherPages": "Autres mentions légales"
+      },
+      "demoContent": {
+        "disclaimer": "Demo content: Syntrix Inc. is a fictional company and this page is a sample, not legal advice. Replace it with text reviewed by your own counsel before publishing a real careers site."
       }
     },
     "mailbox": {
@@ -9349,7 +9359,13 @@
         "endpointProxyOnly": "À utiliser pour une passerelle ou un proxy (LiteLLM, Azure API Management) ou pour un serveur de modèles comme Ollama, LM Studio ou vLLM.",
         "endpointProviderProxy": "À utiliser pour votre propre proxy ou passerelle devant {provider}. Les hôtes situés hors du domaine de {provider} sont refusés ; choisissez « Compatible OpenAI » pour ceux-là.",
         "onWithModel": "Activée",
-        "onWithHeuristics": "Activée (heuristiques)"
+        "onWithHeuristics": "Activée (heuristiques)",
+        "requestParams": "Default request parameters",
+        "requestParamsHelp": "Sent with every request to this OpenAI-compatible provider when the request does not already set that parameter. Support and accepted values depend on the provider and model. Enter strings as text; use JSON syntax for numbers, booleans, arrays, objects, or quoted strings.",
+        "requestParamName": "Parameter name",
+        "requestParamValue": "Value",
+        "addParameter": "Add parameter",
+        "removeParameter": "Remove"
       },
       "assistantBrandingCard": {
         "saved": "Assistant enregistré",
@@ -9968,7 +9984,45 @@
         "legalPagesDescription": "Rédigez vos contenus juridiques. Les pages sont publiées sur <code>/legal/privacy-policy</code>, <code>/legal/terms-of-service</code>, etc.",
         "templatePlaceholder": "Modèle…",
         "applyTemplate": "Appliquer le modèle",
-        "unsavedChanges": "Modifications non enregistrées"
+        "unsavedChanges": "Modifications non enregistrées",
+        "templateContent": {
+          "eu": {
+            "privacyPolicy": "# Privacy Policy\n\n**Last updated:** ⟦DATE⟧\n\nAt ⟦ENTITY_NAME⟧, we take your privacy seriously. This policy explains what personal data we collect when you apply for a role, why we collect it, and how we protect it.\n\n---\n\n## Who we are\n\n**⟦ENTITY_NAME⟧**\n⟦ENTITY_ADDRESS⟧\n[⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧)\n⟦#ENTITY_WEBSITE⟧[⟦ENTITY_WEBSITE⟧](⟦ENTITY_WEBSITE⟧)⟦/ENTITY_WEBSITE⟧\n⟦#DPO⟧**Data Protection Officer:** [⟦DPO_EMAIL⟧](mailto:⟦DPO_EMAIL⟧)⟦/DPO⟧\n\nWe are the data controller for the personal data you submit through our careers page.\n\n---\n\n## What we collect\n\nWhen you apply for a position, we collect:\n\n- **Contact details**, name, email address, phone number, location\n- **Professional background**, resume/CV, LinkedIn, GitHub, portfolio\n- **Application responses**, answers to screening questions, cover letter\n- **Technical metadata**, IP address, browser type, device info (collected automatically)\n\nWe only collect what we need to evaluate your application. We don't ask for sensitive data unless legally required or directly relevant to the role.\n\n---\n\n## Why we process your data\n\n| Purpose | Legal basis (GDPR) |\n|---|---|\n| Reviewing and evaluating your application | Art. 6(1)(b), pre-contractual steps |\n| Communicating with you about your candidacy | Art. 6(1)(b), pre-contractual steps |\n| Keeping your profile for future opportunities | Art. 6(1)(a), your consent |\n| Improving our recruitment process | Art. 6(1)(f), legitimate interest |\n\n---\n\n## How long we keep it\n\n- **Active applicants:** ⟦RETENTION_APPLICANTS⟧ months from the final hiring decision\n- **Talent pool (opted-in only):** ⟦RETENTION_TALENT_POOL⟧ months from the date of consent\n\nAfter these periods, your data is securely deleted unless we're legally required to keep it longer.\n\n---\n\n## Who we share it with\n\nYour data is only shared with:\n\n- Members of our hiring team directly involved in evaluating your application\n- Infrastructure and tooling providers (under data processing agreements)\n\nWe do not sell, rent, or trade your personal data. Ever.\n\n---\n\n## Your rights\n\nUnder GDPR, you have the right to:\n\n- **Access** the data we hold about you\n- **Correct** anything that's inaccurate\n- **Delete** your data (the \"right to be forgotten\")\n- **Restrict** how we process it\n- **Port** your data to another service\n- **Object** to processing based on legitimate interest\n- **Not be subject** to purely automated decisions\n\nTo exercise any of these rights, email us at [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧). We'll respond within 30 days.\n\n---\n\n## International transfers\n\nYour data is processed within the European Economic Area. If we ever transfer data outside the EEA, we ensure appropriate safeguards are in place (e.g. Standard Contractual Clauses).\n\n---\n\n## Complaints\n\nIf you believe we've mishandled your data, you have the right to lodge a complaint with your local data protection authority. We'd always prefer to resolve concerns directly first. Reach out at [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧).\n\n---\n\n## Changes to this policy\n\nIf we make material changes, we'll notify you by email or with a notice on our careers page. The \"last updated\" date at the top of this page reflects the most recent revision.\n",
+            "termsOfService": "# Terms of Service\n\n**Last updated:** ⟦DATE⟧\n\nThese Terms govern your use of the careers page and application system operated by **⟦ENTITY_NAME⟧**. By submitting an application or browsing open roles, you agree to these terms.\n\n---\n\n## What this service is\n\nOur careers page lets you:\n\n- Explore open positions at ⟦ENTITY_NAME⟧\n- Submit job applications and supporting documents\n- Track the status of your application\n\nThat's it. It's a recruitment tool, not a general-purpose platform.\n\n---\n\n## What we ask of you\n\nWhen using this service, you agree to:\n\n- Provide accurate and truthful information in your application\n- Not submit the same application multiple times to game our process\n- Not attempt to access parts of the system you're not authorised to use\n- Not use the service for anything other than legitimate job applications\n\nMisrepresentation in an application is grounds for disqualification, or termination if discovered after hiring.\n\n---\n\n## Intellectual property\n\nThe content, design, and software powering this careers page belong to ⟦ENTITY_NAME⟧ or its licensors. You may not reproduce or repurpose any of it without our written permission.\n\n---\n\n## Limitation of liability\n\nWe make this service available as-is. To the extent permitted by law, ⟦ENTITY_NAME⟧ is not liable for indirect, incidental, or consequential damages arising from your use of this service.\n\n---\n\n## Privacy\n\nHow we handle your personal data is covered in our [Privacy Policy](/legal/privacy-policy). It's short and worth reading.\n\n---\n\n## Governing law\n\nThese Terms are governed by the laws of the European Union and the laws of the jurisdiction in which ⟦ENTITY_NAME⟧ is incorporated.\n\n---\n\n## Questions\n\nIf anything here is unclear, email us at [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧).\n",
+            "cookiePolicy": "# Cookie Policy\n\n**Last updated:** ⟦DATE⟧\n\nThis careers site uses a small set of cookies and similar storage. Optional third-party content stays off until you allow it.\n\n---\n\n## Strictly necessary\n\nThese are required for the site to function. They are not used for advertising.\n\n| Name | What it does | Duration |\n|---|---|---|\n| Session | Keeps a staff member or candidate signed in after they log in | Up to 30 days |\n| harly_cookie_consent | Remembers this cookie choice | 1 year |\n| Setup and sign-in state | Short-lived cookies used only while finishing setup or a portal sign-in | Minutes |\n\nThe display theme is stored in this browser's local storage, not in a cookie.\n\n---\n\n## Embedded content\n\nJob posts and the careers page can include content the organization chose to embed, such as a video or an office map. Those embeds come from other sites and can set their own cookies. They do not load until you allow embeds. You can change that choice at any time from **Cookie preferences** in the footer.\n\n---\n\n## Bot checks\n\nIf the organization turns on a bot check for applications, the form loads Cloudflare Turnstile, Google reCAPTCHA, or hCaptcha, whichever they configured. That check is required to submit the form, and the provider may set its own cookies.\n\nHarly does not ship a usage-analytics or marketing cookie. If the organization adds its own tracking outside this product, it needs to describe that here.\n\n---\n\n## Questions\n\nEmail us at [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧).\n",
+            "candidateNotice": "# Candidate Privacy Notice\n\n**Last updated:** ⟦DATE⟧\n\nThis notice is for people applying to roles at **⟦ENTITY_NAME⟧**. It explains exactly how we handle your personal data during the recruitment process.\n\n---\n\n## Data controller\n\n**⟦ENTITY_NAME⟧**\n⟦ENTITY_ADDRESS⟧\n[⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧)\n⟦#DPO⟧Data Protection Officer: [⟦DPO_EMAIL⟧](mailto:⟦DPO_EMAIL⟧)⟦/DPO⟧\n\n---\n\n## What we collect and why\n\n**You provide directly:**\n- Name, email, phone number, location\n- Resume/CV and cover letter\n- Answers to application questions\n- Links to professional profiles (LinkedIn, GitHub, portfolio)\n\n**Collected automatically:**\n- IP address, browser type, device info\n- Pages visited and time spent on the careers site\n\nWe use all of this to evaluate your application, communicate with you, and, where you've opted in, consider you for future roles.\n\n---\n\n## How long we keep your data\n\n- **Active applications:** ⟦RETENTION_APPLICANTS⟧ months from the final decision on your candidacy\n- **Talent pool:** ⟦RETENTION_TALENT_POOL⟧ months, if you've given explicit consent to be considered for future roles\n\nWhen retention periods expire, your data is permanently deleted from our systems.\n\n---\n\n## Your rights\n\nYou can, at any time:\n\n- Request a copy of the data we hold on you\n- Ask us to correct or update it\n- Ask us to delete it\n- Withdraw consent for talent pool inclusion\n- Request that we restrict or stop processing your data\n\nEmail [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧) and we'll respond within 30 days.\n\n---\n\n## AI in our process\n\nWe use AI tools to help parse resumes and organise application data. AI is a tool that helps our team work faster, but it does not make hiring decisions. Every decision involving your candidacy is made by a human.\n\nIf you have questions about how AI was used in evaluating your application, just ask.\n\n---\n\n## Complaints\n\nYou have the right to complain to your local data protection authority. We'd much rather resolve any concern directly, so please reach out first.\n",
+            "aiTransparencyNotice": "# AI Transparency Notice\n\n**Last updated:** ⟦DATE⟧\n\n⟦ENTITY_NAME⟧ uses AI tools as part of our recruitment workflow. This notice explains what AI does, what it doesn't do, and what rights you have.\n\n---\n\n## Where AI is involved\n\n### Resume parsing\n\nWhen you upload a resume, AI extracts structured information, including work history, education, skills, and contact details, to pre-fill application fields and help our team quickly understand your background. No data beyond what you submitted is used.\n\n### Job description drafting\n\nAI may assist our team in drafting job descriptions and candidate communications. All AI-generated content is reviewed and edited by a human before it's published or sent.\n\n---\n\n## Where AI is not involved\n\nWe want to be explicit about this:\n\n- **AI does not score or rank candidates.** There is no automated scoring system that determines whether you advance.\n- **AI does not make hiring decisions.** Every decision, including screening, interviews, offers, and rejections, is made by a human.\n- **AI does not assess protected characteristics.** We do not use AI to infer or evaluate race, gender, age, religion, disability, or any other protected attribute.\n\n---\n\n## Human oversight\n\nOur hiring team reviews all application data directly. AI outputs are treated as a starting point, never a final answer. If AI parsing produces incorrect information, candidates can correct it before submission.\n\n---\n\n## Your rights\n\nUnder the EU AI Act and GDPR, you have the right to:\n\n- **Know** that AI tools are involved in processing your application (this notice)\n- **Request an explanation** of any AI-assisted step in your evaluation\n- **Request human review** of any decision that affects you\n- **Object** to processing by automated means\n\nTo exercise any of these rights, contact us at [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧).\n\n---\n\n## Questions\n\nWe're happy to explain how AI is used in any specific part of the process. Just email [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧).\n"
+          },
+          "us": {
+            "privacyPolicy": "# Privacy Policy\n\n**Last updated:** ⟦DATE⟧\n\n⟦ENTITY_NAME⟧ built this careers page to make applying for jobs straightforward. This policy explains what personal information we collect, how we use it, and your choices.\n\n---\n\n## Who we are\n\n**⟦ENTITY_NAME⟧**\n⟦ENTITY_ADDRESS⟧\n[⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧)\n⟦#ENTITY_WEBSITE⟧[⟦ENTITY_WEBSITE⟧](⟦ENTITY_WEBSITE⟧)⟦/ENTITY_WEBSITE⟧\n\n---\n\n## What we collect\n\nWhen you apply for a role, we collect:\n\n- **Contact information**, name, email address, phone number, location\n- **Professional information**, resume/CV, work history, education, skills\n- **Application data**, cover letter, answers to screening questions\n- **Profile links**, LinkedIn, GitHub, portfolio website (if you provide them)\n- **Technical information**, IP address, browser type, device info (collected automatically)\n\n---\n\n## How we use it\n\nWe use your information to:\n\n- Review and evaluate your job application\n- Contact you about the status of your application\n- Consider you for future roles (only if you opt in)\n- Improve our recruitment process\n\nWe do not sell your personal information.\n\n---\n\n## Who we share it with\n\n- Members of our internal hiring team\n- Service providers that help us operate our recruitment platform (under contractual data protection obligations)\n- Law enforcement or government authorities when legally required\n\n---\n\n## How long we keep it\n\n- **Applicant data:** ⟦RETENTION_APPLICANTS⟧ months after the final hiring decision\n- **Talent pool:** ⟦RETENTION_TALENT_POOL⟧ months, with your explicit consent\n\nAfter these periods, your data is securely deleted.\n\n---\n\n## Your rights\n\nDepending on where you live, you may have the right to:\n\n- Access the personal information we hold about you\n- Correct inaccurate information\n- Delete your information\n- Opt out of certain types of data processing\n\n**California residents (CCPA/CPRA):** You have the right to know what personal information we've collected, delete it, and not be discriminated against for exercising these rights. We do not sell personal information.\n\nTo make a request, email [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧).\n\n---\n\n## Security\n\nWe use encryption in transit and at rest, access controls, and routine security reviews to protect your data. No system is completely secure, but we take reasonable steps to keep your information safe.\n\n---\n\n## Changes\n\nWe may update this policy. If we make significant changes, we'll let you know via email or a notice on our careers page.\n",
+            "termsOfService": "# Terms of Service\n\n**Last updated:** ⟦DATE⟧\n\nBy using the careers page operated by **⟦ENTITY_NAME⟧**, you agree to these Terms. If you don't agree, please don't use the service.\n\n---\n\n## What this service does\n\nOur careers page lets you browse open positions, submit applications, and track your candidacy. That's its purpose.\n\n---\n\n## Your responsibilities\n\nYou agree to:\n\n- Provide accurate, truthful information in your application\n- Not submit false or misleading materials\n- Not attempt to access any part of the system you're not authorised to use\n- Use the service only for legitimate job applications\n\n---\n\n## Intellectual property\n\nAll content on this careers page belongs to ⟦ENTITY_NAME⟧ or its licensors. You may not copy, reproduce, or redistribute it without our permission.\n\n---\n\n## Disclaimer and liability\n\nThis service is provided \"as is.\" To the extent permitted by applicable law, ⟦ENTITY_NAME⟧ is not liable for any damages arising from your use of the service.\n\n---\n\n## Privacy\n\nSee our [Privacy Policy](/legal/privacy-policy) for details on how we handle your data.\n\n---\n\n## Governing law\n\nThese Terms are governed by the laws of the State of ⟦STATE⟧, United States, without regard to conflict of law principles.\n\n---\n\n## Contact\n\nQuestions? Email [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧).\n",
+            "cookiePolicy": "# Cookie Policy\n\n**Last updated:** ⟦DATE⟧\n\nThis careers site uses a small set of cookies and similar storage. Optional third-party content stays off until you allow it.\n\n---\n\n## Strictly necessary\n\nThese are required for the site to function. They are not used for advertising.\n\n| Name | What it does | Duration |\n|---|---|---|\n| Session | Keeps a staff member or candidate signed in after they log in | Up to 30 days |\n| harly_cookie_consent | Remembers this cookie choice | 1 year |\n| Setup and sign-in state | Short-lived cookies used only while finishing setup or a portal sign-in | Minutes |\n\nThe display theme is stored in this browser's local storage, not in a cookie.\n\n---\n\n## Embedded content\n\nJob posts and the careers page can include content the organization chose to embed, such as a video or an office map. Those embeds come from other sites and can set their own cookies. They do not load until you allow embeds. You can change that choice at any time from **Cookie preferences** in the footer.\n\n---\n\n## Bot checks\n\nIf the organization turns on a bot check for applications, the form loads Cloudflare Turnstile, Google reCAPTCHA, or hCaptcha, whichever they configured. That check is required to submit the form, and the provider may set its own cookies.\n\nHarly does not ship a usage-analytics or marketing cookie. If the organization adds its own tracking outside this product, it needs to describe that here.\n\n---\n\n## Questions\n\nEmail [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧).\n",
+            "candidateNotice": "# Candidate Privacy Notice\n\n**Last updated:** ⟦DATE⟧\n\nThis notice explains how **⟦ENTITY_NAME⟧** handles personal information collected during the hiring process.\n\n---\n\n## What we collect\n\n- Name, email, phone number, current location\n- Resume/CV, cover letter, application answers\n- Professional profile links (LinkedIn, GitHub, portfolio)\n- Technical info (IP address, browser, device), collected automatically\n\n---\n\n## How we use it\n\n- To evaluate your application for current and future roles\n- To communicate with you about the hiring process\n- To comply with applicable employment laws\n\n---\n\n## How long we keep it\n\n- **Active applications:** ⟦RETENTION_APPLICANTS⟧ months after the final hiring decision\n- **Talent pool:** ⟦RETENTION_TALENT_POOL⟧ months, if you've given consent\n\n---\n\n## Your rights\n\nYou can request access to, correction of, or deletion of your personal information at any time. Email [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧).\n\n---\n\n## AI usage\n\nWe use AI tools to help parse resumes. AI does not make hiring decisions. Those are made by our team.\n",
+            "aiTransparencyNotice": "# AI Transparency Notice\n\n**Last updated:** ⟦DATE⟧\n\nHere's how **⟦ENTITY_NAME⟧** uses AI in recruitment, and where we don't.\n\n---\n\n## What AI does\n\n- **Resume parsing**, extracts structured data (experience, education, skills) from uploaded resumes to pre-fill application fields and help our team review applications faster\n- **Drafting assistance**, AI may help draft job descriptions or messages, reviewed and edited by humans before use\n\n---\n\n## What AI does not do\n\n- AI does not score, rank, or filter candidates\n- AI does not make hiring decisions\n- AI does not evaluate or infer protected characteristics\n\nAll hiring decisions are made by humans.\n\n---\n\n## Your rights\n\nYou may request an explanation of how AI was used in your application process, and request human review of any decision. Contact us at [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧).\n"
+          },
+          "cl": {
+            "privacyPolicy": "# Política de Privacidad\n\n**Última actualización:** ⟦DATE⟧\n\nEsta política explica cómo **⟦ENTITY_NAME⟧**, con domicilio en ⟦ENTITY_ADDRESS⟧, trata tus datos personales cuando postulas a un empleo o utilizas nuestro sitio de carreras.\n\n> Este documento es un borrador informativo generado por Harly y no constituye asesoría legal. Debe ser revisado y adaptado por la entidad responsable antes de su publicación.\n\n---\n\n## Responsable del tratamiento\n\n⟦ENTITY_NAME⟧ es responsable del tratamiento de los datos que recopila directamente a través de este sitio y de sus procesos de selección. Para consultas sobre privacidad, contáctanos en [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧).\n\nCuando un proveedor trata datos por cuenta de ⟦ENTITY_NAME⟧, lo hace únicamente según nuestras instrucciones y mediante un contrato que regula sus obligaciones de confidencialidad, seguridad y eliminación o devolución de los datos.\n\n---\n\n## Datos que recopilamos\n\nPodemos recopilar:\n\n- Nombre, correo electrónico, teléfono y ubicación.\n- Currículum, experiencia, educación, habilidades y enlaces profesionales.\n- Respuestas de postulación, carta de presentación y disponibilidad.\n- Información técnica necesaria para operar y proteger el sitio, como dirección IP, navegador y dispositivo.\n\nNo solicitamos datos sensibles salvo que exista una finalidad legítima, una base legal suficiente y sean estrictamente necesarios para el proceso correspondiente.\n\n---\n\n## Finalidades y base de licitud\n\nUsamos los datos para evaluar tu postulación, comunicarnos contigo, cumplir obligaciones legales, proteger el servicio y, si lo autorizas separadamente, considerarte para futuras oportunidades.\n\nEl tratamiento se funda, según corresponda, en la ejecución de medidas precontractuales solicitadas por ti, el cumplimiento de obligaciones legales, el interés legítimo en administrar un proceso de selección seguro y eficiente, o tu consentimiento. El consentimiento es libre, específico, informado, previo e inequívoco y puede retirarse en cualquier momento.\n\nNo usamos decisiones exclusivamente automatizadas para decidir contrataciones. Las decisiones relevantes son revisadas por personas.\n\n---\n\n## Conservación\n\n- **Postulaciones activas o cerradas:** ⟦RETENTION_APPLICANTS⟧ meses desde la decisión final.\n- **Banco de talentos:** ⟦RETENTION_TALENT_POOL⟧ meses, si entregaste consentimiento.\n\nEliminaremos o anonimizaremos los datos al terminar esos plazos, salvo que exista una obligación legal, una controversia o una medida de conservación válida.\n\n---\n\n## Tus derechos\n\nPuedes solicitar acceso, rectificación, supresión, oposición, portabilidad o bloqueo de tus datos, según corresponda a la legislación aplicable. También puedes retirar tu consentimiento sin que ello afecte los tratamientos realizados previamente de forma lícita.\n\nEscribe a [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧). Responderemos dentro de los plazos legales aplicables y podremos solicitar información razonable para verificar tu identidad.\n\nSi consideras que tu solicitud no fue atendida, podrás recurrir ante la autoridad competente en Chile cuando la Ley 21.719 y su institucionalidad entren en aplicación.\n\n---\n\n## Proveedores y transferencias internacionales\n\nPodemos utilizar proveedores ubicados fuera de Chile para alojamiento, almacenamiento, comunicaciones, seguridad y análisis técnico. Limitamos las transferencias a los datos necesarios y exigimos medidas contractuales, técnicas y organizativas adecuadas conforme a la legislación aplicable.\n\n---\n\n## Seguridad y vulneraciones\n\nAplicamos controles de acceso, cifrado, respaldo, monitoreo y otras medidas proporcionales al riesgo. Si ocurre una vulneración que pueda afectar tus derechos, actuaremos y notificaremos según los deberes y plazos establecidos por la legislación chilena aplicable.\n\n---\n\n## Cambios y contacto\n\nPodemos actualizar esta política para reflejar cambios legales u operativos. Publicaremos la fecha de la última actualización en la parte superior.\n\n⟦ENTITY_NAME⟧\n⟦ENTITY_ADDRESS⟧\n[⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧)\n",
+            "termsOfService": "# Términos de Servicio\n\n**Última actualización:** ⟦DATE⟧\n\nEstos términos regulan el uso del sitio de carreras y del sistema de postulaciones operado por **⟦ENTITY_NAME⟧**. El servicio permite consultar vacantes, enviar postulaciones y revisar su estado.\n\nDebes entregar información verdadera, no presentar postulaciones fraudulentas y no intentar acceder a partes del sistema que no estén autorizadas para ti. El contenido y software del servicio pertenecen a ⟦ENTITY_NAME⟧ o a sus licenciantes.\n\nEl tratamiento de tus datos se rige por nuestra [Política de Privacidad](/legal/privacy-policy). En la medida permitida por la ley, el servicio se ofrece tal como está disponible y ⟦ENTITY_NAME⟧ no será responsable por daños indirectos derivados de su uso.\n\nEstos términos se interpretan conforme a las leyes de Chile, sin perjuicio de los derechos irrenunciables que correspondan al titular de datos.\n\nPreguntas: [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧)\n\n> Este documento es un borrador informativo generado por Harly y no constituye asesoría legal.\n",
+            "cookiePolicy": "# Política de Cookies\n\n**Última actualización:** ⟦DATE⟧\n\nEste sitio de carreras usa pocas cookies. El contenido de terceros queda apagado hasta que lo permites.\n\nLas cookies estrictamente necesarias mantienen la sesión de quien inicia sesión y recuerdan esta elección. El tema visual se guarda en el almacenamiento local del navegador, no en una cookie.\n\nLas publicaciones y la página de carreras pueden incluir contenido que la organización decidió embeber, como un video o un mapa. Esos embeds vienen de otros sitios y pueden instalar sus propias cookies. No se cargan hasta que permites los embeds. Puedes cambiar esa elección en **Cookie preferences**, al pie de la página.\n\nSi la organización activa una verificación anti-bots en las postulaciones, el formulario carga Cloudflare Turnstile, Google reCAPTCHA o hCaptcha, según lo que haya configurado. Esa verificación es necesaria para enviar el formulario y el proveedor puede instalar sus propias cookies.\n\nHarly no incluye una cookie de analítica ni de marketing. Si la organización agrega su propio seguimiento fuera de este producto, debe describirlo aquí.\n\nPreguntas: [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧)\n\n> Este documento es un borrador informativo generado por Harly y no constituye asesoría legal.\n",
+            "candidateNotice": "# Aviso de Privacidad para Candidatos\n\n**Última actualización:** ⟦DATE⟧\n\n**⟦ENTITY_NAME⟧** tratará los datos que entregues en tu postulación para evaluar tu candidatura, coordinar entrevistas, comunicarse contigo y cumplir obligaciones relacionadas con el proceso de selección.\n\nPodemos tratar tu nombre, contacto, ubicación, currículum, experiencia, educación, respuestas, referencias y datos técnicos del sitio. No solicitamos datos sensibles salvo que sean necesarios y exista una base legal adecuada.\n\nConservaremos tus datos durante **⟦RETENTION_APPLICANTS⟧ meses** después de la decisión final. Para incluirte en el banco de talentos durante **⟦RETENTION_TALENT_POOL⟧ meses**, necesitaremos tu consentimiento separado.\n\nPuedes solicitar acceso, rectificación, supresión, oposición, portabilidad o bloqueo, o retirar tu consentimiento, escribiendo a [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧).\n\nPodemos usar herramientas de IA para extraer información del currículum y organizar datos. Estas herramientas no toman decisiones de contratación: toda decisión relevante es revisada por personas.\n\n> Este documento es un borrador informativo generado por Harly y no constituye asesoría legal.\n",
+            "aiTransparencyNotice": "# Aviso de Transparencia sobre IA\n\n**Última actualización:** ⟦DATE⟧\n\n**⟦ENTITY_NAME⟧** puede usar herramientas de IA para extraer información de currículums, ordenar antecedentes y ayudar a redactar comunicaciones.\n\n- La IA no decide, puntúa ni descarta candidatos por sí sola.\n- Las decisiones relevantes son revisadas y tomadas por personas.\n- No usamos la IA para inferir características sensibles o protegidas.\n- Puedes solicitar información sobre el uso de IA en tu postulación escribiendo a [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧).\n\n> Este documento es un borrador informativo generado por Harly y no constituye asesoría legal.\n"
+          },
+          "br": {
+            "privacyPolicy": "# Política de Privacidade\n\n**Última atualização:** ⟦DATE⟧\n\nEsta política explica como a **⟦ENTITY_NAME⟧**, com endereço em ⟦ENTITY_ADDRESS⟧, trata dados pessoais quando você se candidata a uma vaga ou utiliza nosso site de carreiras.\n\n> Este documento é um rascunho informativo gerado pela Harly e não constitui aconselhamento jurídico. A organização responsável deve revisá-lo e adaptá-lo antes da publicação.\n\n---\n\n## Controlador e contato\n\n⟦ENTITY_NAME⟧ é o controlador dos dados pessoais coletados diretamente neste site e durante nossos processos seletivos. Para dúvidas ou solicitações sobre privacidade, escreva para [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧).\n\nQuando um fornecedor trata dados pessoais em nosso nome, ele atua como operador, seguindo nossas instruções e obrigações contratuais de confidencialidade, segurança e eliminação ou devolução dos dados.\n\n---\n\n## Dados que coletamos\n\nPodemos coletar:\n\n- Nome, e-mail, telefone e localização.\n- Currículo, experiência, formação, habilidades e links profissionais.\n- Respostas de candidatura, carta de apresentação e disponibilidade.\n- Informações técnicas necessárias para operar e proteger o site, como endereço IP, navegador e dispositivo.\n\nNão solicitamos dados pessoais sensíveis, salvo quando necessários para uma finalidade legítima e tratados com a base legal adequada.\n\n---\n\n## Finalidades e bases legais\n\nUsamos os dados para avaliar sua candidatura, comunicar o andamento do processo, cumprir obrigações legais, proteger o serviço e, se você autorizar separadamente, considerar seu perfil para futuras oportunidades.\n\nO tratamento poderá se basear, conforme o caso, na execução de procedimentos preliminares relacionados a contrato, no cumprimento de obrigação legal ou regulatória, no exercício regular de direitos, no legítimo interesse ou no seu consentimento. O consentimento deve ser livre, informado e inequívoco e pode ser revogado.\n\nNão tomamos decisões exclusivamente automatizadas para contratar ou rejeitar candidatos. Decisões relevantes passam por revisão humana.\n\n---\n\n## Retenção\n\n- **Candidaturas:** ⟦RETENTION_APPLICANTS⟧ meses após a decisão final.\n- **Banco de talentos:** ⟦RETENTION_TALENT_POOL⟧ meses, se você tiver fornecido consentimento.\n\nDepois desses períodos, eliminaremos ou anonimizaremos os dados, salvo quando houver obrigação legal, disputa ou outra hipótese válida de retenção.\n\n---\n\n## Seus direitos\n\nVocê pode solicitar confirmação da existência de tratamento, acesso, correção, anonimização, bloqueio, eliminação, portabilidade, informação sobre compartilhamentos e revisão de decisões tomadas unicamente com base em tratamento automatizado, quando aplicável.\n\nPara exercer seus direitos, escreva para [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧). Podemos solicitar informações razoáveis para confirmar sua identidade e responderemos dentro dos prazos aplicáveis.\n\nVocê também pode apresentar uma petição à Autoridade Nacional de Proteção de Dados (ANPD), após buscar a solução diretamente conosco quando aplicável.\n\n---\n\n## Compartilhamento e transferências internacionais\n\nPodemos compartilhar dados com nossa equipe, fornecedores de recrutamento, hospedagem, armazenamento, comunicação e segurança. Transferências para outros países ocorrerão somente quando houver uma base legal e um mecanismo válido previsto na LGPD e na regulamentação da ANPD, como decisão de adequação, cláusulas-padrão contratuais ou outro mecanismo aplicável.\n\n---\n\n## Segurança e incidentes\n\nAdotamos medidas técnicas e administrativas para proteger os dados contra acessos não autorizados, perda, alteração ou tratamento inadequado. Se ocorrer um incidente que possa causar risco ou dano relevante, avaliaremos e comunicaremos a ANPD e os titulares nos prazos aplicáveis.\n\n---\n\n## Alterações e contato\n\nPodemos atualizar esta política para refletir mudanças legais ou operacionais. A data da última atualização aparece no início do documento.\n\n⟦ENTITY_NAME⟧\n⟦ENTITY_ADDRESS⟧\n[⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧)\n",
+            "termsOfService": "# Termos de Serviço\n\n**Última atualização:** ⟦DATE⟧\n\nEstes termos regulam o uso do site de carreiras e do sistema de candidaturas operado pela **⟦ENTITY_NAME⟧**. O serviço permite consultar vagas, enviar candidaturas e acompanhar seu andamento.\n\nVocê deve fornecer informações verdadeiras, não enviar candidaturas fraudulentas e não tentar acessar partes do sistema sem autorização. O conteúdo e o software do serviço pertencem à ⟦ENTITY_NAME⟧ ou aos seus licenciadores.\n\nO tratamento dos seus dados é explicado em nossa [Política de Privacidade](/legal/privacy-policy). Na medida permitida pela lei, o serviço é disponibilizado no estado em que se encontra e a ⟦ENTITY_NAME⟧ não será responsável por danos indiretos decorrentes do seu uso.\n\nEstes termos serão interpretados conforme as leis do Brasil, sem prejuízo dos direitos irrenunciáveis do titular de dados.\n\nDúvidas: [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧)\n\n> Este documento é um rascunho informativo gerado pela Harly e não constitui aconselhamento jurídico.\n",
+            "cookiePolicy": "# Política de Cookies\n\n**Última atualização:** ⟦DATE⟧\n\nEste site de carreiras usa poucas cookies. Conteúdo de terceiros fica desligado até você permitir.\n\nCookies estritamente necessários mantêm a sessão de quem entra e lembram esta escolha. O tema visual fica no armazenamento local do navegador, não em um cookie.\n\nAs vagas e a página de carreiras podem incluir conteúdo que a organização decidiu incorporar, como um vídeo ou um mapa. Esses embeds vêm de outros sites e podem definir os próprios cookies. Eles não carregam até você permitir os embeds. Dá para mudar essa escolha em **Cookie preferences**, no rodapé.\n\nSe a organização ativar uma verificação anti-bots nas candidaturas, o formulário carrega Cloudflare Turnstile, Google reCAPTCHA ou hCaptcha, conforme a configuração. Essa verificação é necessária para enviar o formulário e o provedor pode definir os próprios cookies.\n\nA Harly não inclui um cookie de análise nem de marketing. Se a organização adicionar o próprio rastreamento fora deste produto, precisa descrevê-lo aqui.\n\nDúvidas: [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧)\n\n> Este documento é um rascunho informativo gerado pela Harly e não constitui aconselhamento jurídico.\n",
+            "candidateNotice": "# Aviso de Privacidade para Candidatos\n\n**Última atualização:** ⟦DATE⟧\n\nA **⟦ENTITY_NAME⟧** tratará os dados que você fornecer para avaliar sua candidatura, organizar entrevistas, comunicar o andamento do processo e cumprir obrigações legais.\n\nPodemos tratar seu nome, contato, localização, currículo, experiência, formação, respostas, referências e dados técnicos do site. Dados pessoais sensíveis somente serão tratados quando necessários e com a base legal adequada.\n\nConservaremos seus dados por **⟦RETENTION_APPLICANTS⟧ meses** após a decisão final. Para incluí-lo no banco de talentos por **⟦RETENTION_TALENT_POOL⟧ meses**, solicitaremos seu consentimento separado.\n\nVocê pode solicitar confirmação, acesso, correção, eliminação, portabilidade, informação sobre compartilhamentos ou revisão de decisões automatizadas, quando aplicável, escrevendo para [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧).\n\nPodemos usar ferramentas de IA para extrair informações do currículo e organizar dados. A IA não toma decisões de contratação; todas as decisões relevantes são revisadas por pessoas.\n\n> Este documento é um rascunho informativo gerado pela Harly e não constitui aconselhamento jurídico.\n",
+            "aiTransparencyNotice": "# Aviso de Transparência sobre IA\n\n**Última atualização:** ⟦DATE⟧\n\nA **⟦ENTITY_NAME⟧** pode utilizar ferramentas de IA para extrair informações de currículos, organizar dados e auxiliar na redação de comunicações.\n\n- A IA não decide, classifica nem elimina candidatos sozinha.\n- As decisões relevantes são revisadas e tomadas por pessoas.\n- Não usamos IA para inferir características sensíveis ou protegidas.\n- Você pode solicitar informações sobre o uso de IA na sua candidatura pelo e-mail [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧).\n\n> Este documento é um rascunho informativo gerado pela Harly e não constitui aconselhamento jurídico.\n"
+          },
+          "other": {
+            "privacyPolicy": "# Privacy Policy\n\n**Last updated:** ⟦DATE⟧\n\nThis policy explains how **⟦ENTITY_NAME⟧** handles personal data collected through our careers page.\n\n---\n\n## Data controller\n\n**⟦ENTITY_NAME⟧**\n⟦ENTITY_ADDRESS⟧\n[⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧)\n⟦#ENTITY_WEBSITE⟧[⟦ENTITY_WEBSITE⟧](⟦ENTITY_WEBSITE⟧)⟦/ENTITY_WEBSITE⟧\n\n---\n\n## What we collect\n\nWhen you apply for a role, we collect: name, email, phone number, location, resume/CV, application answers, professional profile links, and technical metadata (IP, browser, device).\n\n---\n\n## Why we collect it\n\nTo process your job application, communicate with you about your candidacy, and, with your consent, consider you for future roles.\n\n---\n\n## How long we keep it\n\n- **Applicants:** ⟦RETENTION_APPLICANTS⟧ months after the final hiring decision\n- **Talent pool (with consent):** ⟦RETENTION_TALENT_POOL⟧ months\n\n---\n\n## Who we share it with\n\nOur hiring team and service providers operating under data processing agreements. We don't sell your data.\n\n---\n\n## Your rights\n\nYou can access, correct, or delete your data at any time. Email [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧) and we'll respond within 30 days.\n\n---\n\n## Security\n\nWe use encryption, access controls, and routine security audits to protect your data.\n\n---\n\n## Updates\n\nWe'll post changes here and update the date above.\n",
+            "termsOfService": "# Terms of Service\n\n**Last updated:** ⟦DATE⟧\n\nBy using the careers page operated by **⟦ENTITY_NAME⟧**, you agree to these Terms.\n\n---\n\n## The service\n\nOur careers page lets you browse open positions and submit job applications.\n\n---\n\n## Your responsibilities\n\nProvide accurate information. Don't misuse the service or attempt to access areas you're not authorised to use.\n\n---\n\n## Intellectual property\n\nContent on this page belongs to ⟦ENTITY_NAME⟧.\n\n---\n\n## Liability\n\nTo the extent permitted by law, ⟦ENTITY_NAME⟧ is not liable for damages arising from use of this service.\n\n---\n\n## Privacy\n\nSee our [Privacy Policy](/legal/privacy-policy).\n\n---\n\n## Contact\n\n[⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧)\n",
+            "cookiePolicy": "# Cookie Policy\n\n**Last updated:** ⟦DATE⟧\n\nThis careers site uses a small set of cookies and similar storage. Optional third-party content stays off until you allow it.\n\nStrictly necessary cookies keep a staff member or candidate signed in, and remember this cookie choice. The display theme is stored in this browser's local storage, not in a cookie.\n\nJob posts and the careers page can include content the organization chose to embed, such as a video or an office map. Those embeds come from other sites and can set their own cookies. They do not load until you allow embeds. Change that choice any time from **Cookie preferences** in the footer.\n\nIf the organization turns on a bot check for applications, the form loads Cloudflare Turnstile, Google reCAPTCHA, or hCaptcha, whichever they configured. That check is required to submit the form, and the provider may set its own cookies.\n\nHarly does not ship a usage-analytics or marketing cookie. If the organization adds its own tracking outside this product, it needs to describe that here.\n\nQuestions? [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧)\n",
+            "candidateNotice": "# Candidate Privacy Notice\n\n**Last updated:** ⟦DATE⟧\n\n**⟦ENTITY_NAME⟧** collects your application data , name, email, resume, application answers , to evaluate your candidacy and communicate with you during the hiring process.\n\nData is retained for **⟦RETENTION_APPLICANTS⟧ months** after the final hiring decision. If you opt into our talent pool, we keep it for **⟦RETENTION_TALENT_POOL⟧ months**.\n\nYou can request access, correction, or deletion of your data at any time: [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧)\n\nWe may use AI tools for resume parsing. All hiring decisions are made by humans.\n",
+            "aiTransparencyNotice": "# AI Transparency Notice\n\n**Last updated:** ⟦DATE⟧\n\n**⟦ENTITY_NAME⟧** uses AI to help parse resumes and draft job-related content. AI-generated content is always reviewed by a human before use.\n\nAI does not make hiring decisions. Every decision in our recruitment process involves human review.\n\nTo ask about how AI was used in your application, contact [⟦ENTITY_EMAIL⟧](mailto:⟦ENTITY_EMAIL⟧).\n  "
+          }
+        },
+        "templateTranslationNotice": "Template body text is currently in English. Localized legal copy will follow legal review; review and adapt the template before publishing."
       },
       "membersSection": {
         "tabMembers": "Membres",
@@ -11581,6 +11635,281 @@
           "candidateNotice": "Information sur la confidentialité des candidats",
           "aiTransparencyNotice": "Information sur la transparence de l’IA"
         }
+      },
+      "integrations": {
+        "categories": {
+          "calendar": "Calendar & scheduling",
+          "communication": "Communication",
+          "automation": "Automation",
+          "signing": "Signature",
+          "security": "Security"
+        },
+        "entries": {
+          "cal": {
+            "description": "Let candidates book time with your team.",
+            "detail": "Connect Cal.com so candidates can self-schedule interviews and bookings flow straight into your pipeline."
+          },
+          "google-calendar": {
+            "description": "Sync events and interviewer availability.",
+            "detail": "Keep interviews and interviewer availability in sync with Google Calendar across your whole team."
+          },
+          "google-meet": {
+            "description": "Generate video links for every video interview.",
+            "detail": "Connect Google to add a Google Meet video link to every scheduled video interview. Meet shares your Google Calendar connection — connect once and both light up."
+          },
+          "zoom": {
+            "description": "Add video links to scheduled interviews.",
+            "detail": "Automatically create and manage Zoom meetings for every scheduled video interview."
+          },
+          "outlook-calendar": {
+            "description": "Coordinate interviews with Microsoft 365.",
+            "detail": "Coordinate interviews and availability with Microsoft 365 and Outlook Calendar."
+          },
+          "microsoft-teams": {
+            "description": "Generate video links for every video interview.",
+            "detail": "Connect Microsoft to add a Teams meeting link to every scheduled video interview. Teams shares your Outlook connection — connect once and both light up."
+          },
+          "jitsi": {
+            "description": "Self-hosted video links for interviews.",
+            "detail": "Generate a unique Jitsi Meet room link for every video interview. Point it at your self-hosted instance or the public meet.jit.si — no account or API key required."
+          },
+          "slack": {
+            "description": "Share hiring updates with your team.",
+            "detail": "Route hiring events to a Slack channel so your team sees new applicants and stage changes in real time."
+          },
+          "outlook": {
+            "description": "Route candidate replies to your inbox.",
+            "detail": "Send and log candidate emails through Microsoft Outlook and keep replies attached to the candidate."
+          },
+          "discord": {
+            "description": "Post hiring updates to a Discord channel.",
+            "detail": "Send new applications, stage moves, hires and more to a Discord channel via an incoming webhook. No OAuth needed."
+          },
+          "telegram": {
+            "description": "Get hiring notifications in a Telegram chat.",
+            "detail": "Send hiring events to a Telegram group or channel through your own bot. Create one with @BotFather in a minute."
+          },
+          "gmail": {
+            "description": "Send and log candidate emails from Gmail.",
+            "detail": "Send and log candidate emails directly from Gmail. This integration is on the way."
+          },
+          "linkedin": {
+            "description": "Publish jobs and receive applications.",
+            "detail": "Publish jobs to LinkedIn and receive applications straight into Harly. This integration is on the way."
+          },
+          "harly-sign": {
+            "description": "Built-in e-signatures — no setup, always on.",
+            "detail": "Harly’s native signing engine lets candidates draw or type a signature and place it on documents and offers inside the portal. No external account or API keys are needed. Choose it as your offer delivery channel, or connect DocuSeal for hosted third-party signing."
+          },
+          "docuseal": {
+            "description": "Send offers for e-signatures with self-hosted DocuSeal.",
+            "detail": "Connect your self-hosted DocuSeal instance so candidates sign their offer inside the candidate portal. When you send an offer, Harly creates a DocuSeal submission and the candidate signs on DocuSeal’s hosted page. The signed PDF and audit log return to the offer, and its status updates automatically. Bring your own instance URL and API token; no data leaves your infrastructure."
+          },
+          "turnstile": {
+            "description": "Block bots on your public application form.",
+            "detail": "Add Cloudflare Turnstile, a privacy-friendly CAPTCHA alternative, to your public application form. Bring your own site and secret keys; every submission is verified server-side before a candidate is created. No environment variables are needed."
+          },
+          "recaptcha": {
+            "description": "Block bots with Google’s reCAPTCHA v2.",
+            "detail": "Add Google reCAPTCHA v2 to your public application form. Bring your own site and secret keys from the reCAPTCHA admin console; every submission is verified server-side before a candidate is created. Enabling reCAPTCHA turns off any other active CAPTCHA."
+          },
+          "hcaptcha": {
+            "description": "Privacy-first bot protection for your form.",
+            "detail": "Add hCaptcha, a privacy-first CAPTCHA, to your public application form. Bring your own site and secret keys; every submission is verified server-side before a candidate is created. Enabling hCaptcha turns off any other active CAPTCHA."
+          },
+          "zapier": {
+            "description": "Send Harly events to the rest of your stack.",
+            "detail": "Trigger workflows in Zapier or Make from hiring events and connect Harly to thousands of apps."
+          },
+          "webhooks": {
+            "description": "Send structured events to your own services.",
+            "detail": "Send structured hiring events to your own services with signed webhooks."
+          }
+        }
+      },
+      "permissions": {
+        "groups": {
+          "jobs": "Jobs",
+          "candidates": "Candidates",
+          "privacy": "Privacy",
+          "collaboration": "Collaboration",
+          "documents": "Documents",
+          "analytics": "Analytics",
+          "automations": "Automations",
+          "aiAgents": "AI agents (MCP)",
+          "administration": "Administration"
+        },
+        "permissions": {
+          "jobs_create": {
+            "label": "Create jobs"
+          },
+          "jobs_view": {
+            "label": "View jobs"
+          },
+          "jobs_edit": {
+            "label": "Edit jobs"
+          },
+          "jobs_delete": {
+            "label": "Delete jobs",
+            "hint": "Move jobs to trash"
+          },
+          "jobs_publish": {
+            "label": "Publish jobs"
+          },
+          "jobs_approve": {
+            "label": "Approve jobs",
+            "hint": "Approve jobs before recruiting starts"
+          },
+          "hiring_team_manage": {
+            "label": "Manage hiring teams"
+          },
+          "candidates_edit": {
+            "label": "Edit candidates"
+          },
+          "candidates_view": {
+            "label": "View candidates"
+          },
+          "candidates_reject": {
+            "label": "Reject candidates",
+            "hint": "Reject or discard a candidate in the pipeline, single or in bulk"
+          },
+          "candidates_delete": {
+            "label": "Delete candidates",
+            "hint": "Move candidates to trash, restore them and purge their data"
+          },
+          "candidates_export": {
+            "label": "Export candidate data",
+            "hint": "Download CSV exports that contain candidate personal data"
+          },
+          "candidates_move": {
+            "label": "Move in pipeline"
+          },
+          "dsar_manage": {
+            "label": "Review privacy requests",
+            "hint": "Approve or deny candidate data export and erasure requests"
+          },
+          "collab_write": {
+            "label": "Notes, evaluations & scheduling",
+            "hint": "Write notes, add scorecards, schedule interviews, email candidates"
+          },
+          "interviews_manage": {
+            "label": "Manage interviews"
+          },
+          "interviews_feedback": {
+            "label": "Submit interview feedback"
+          },
+          "tasks_read": {
+            "label": "View tasks"
+          },
+          "tasks_write": {
+            "label": "Create and manage tasks",
+            "hint": "Create, edit, assign, complete, and archive tasks"
+          },
+          "offers_manage": {
+            "label": "Manage offers",
+            "hint": "Create, send and decide job offers"
+          },
+          "offers_approve": {
+            "label": "Approve offers",
+            "hint": "Internal approval of an offer before it is sent"
+          },
+          "offers_decide": {
+            "label": "Record offer responses",
+            "hint": "Mark an offer accepted, declined or withdrawn"
+          },
+          "templates_manage": {
+            "label": "Manage email templates"
+          },
+          "documents_read": {
+            "label": "View documents"
+          },
+          "documents_manage": {
+            "label": "Upload and manage documents"
+          },
+          "documents_share": {
+            "label": "Share documents",
+            "hint": "Change document access and member restrictions"
+          },
+          "reports_read": {
+            "label": "View reports",
+            "hint": "View recruiting metrics, funnels, sources, and hiring trends"
+          },
+          "automations_manage": {
+            "label": "Manage automations",
+            "hint": "Create, edit, toggle, and delete recruiting workflows"
+          },
+          "mcp_use": {
+            "label": "Connect AI agents",
+            "hint": "Connect Claude, ChatGPT, Cursor and other MCP clients to Harly. They act with your own permissions, never more"
+          },
+          "mcp_manage": {
+            "label": "Manage AI agent access",
+            "hint": "Turn MCP on or off for the workspace, choose which clients may connect, and revoke anyone’s connection"
+          },
+          "members_read": {
+            "label": "View members & invitations"
+          },
+          "members_invite": {
+            "label": "Invite members",
+            "hint": "Send invites, cancel invites, and add existing users"
+          },
+          "members_edit": {
+            "label": "Change member roles"
+          },
+          "members_remove": {
+            "label": "Remove members"
+          },
+          "invite_links_manage": {
+            "label": "Manage invite links"
+          },
+          "settings_edit": {
+            "label": "Edit workspace settings"
+          },
+          "integrations_manage": {
+            "label": "Manage integrations"
+          },
+          "roles_manage": {
+            "label": "Manage roles & permissions"
+          },
+          "security_manage": {
+            "label": "Manage workspace security",
+            "hint": "2FA enforcement, SSO, and security settings"
+          }
+        },
+        "roles": {
+          "owner": {
+            "label": "Owner",
+            "description": "Full control of the workspace. The only role that can grant Owner."
+          },
+          "admin": {
+            "label": "Admin",
+            "description": "Full access except granting Owner; manages members, roles and settings."
+          },
+          "recruiter": {
+            "label": "Recruiter",
+            "description": "Runs hiring end to end: jobs, candidates, interviews and offers."
+          },
+          "hiring_manager": {
+            "label": "Hiring manager",
+            "description": "Reviews and advances candidates, approves jobs and leaves feedback."
+          },
+          "coordinator": {
+            "label": "Coordinator",
+            "description": "Schedules interviews, manages tasks and moves candidates. No offers or deletion."
+          },
+          "sourcer": {
+            "label": "Sourcer",
+            "description": "Adds and edits candidates and the talent pool. Cannot move stages or make offers."
+          },
+          "interviewer": {
+            "label": "Interviewer",
+            "description": "Sees candidates on assigned jobs only and submits interview feedback."
+          },
+          "viewer": {
+            "label": "Viewer",
+            "description": "Read-only access to jobs, candidates and reports."
+          }
+        }
       }
     },
     "webhooks": {
@@ -12063,11 +12392,20 @@
         "rejectMany": "{count, plural, one {Refuser # candidature ?} other {Refuser # candidatures ?}}",
         "appliesTo": "S’applique à {job}.",
         "allFor": "Toutes pour {job}.",
-        "acrossJobs": "Sur {count} postes.",
+        "acrossJobs": "Across {count, plural, one {# job} other {# jobs}}.",
         "confirmOne": "Refuser le candidat",
         "confirmMany": "{count, plural, one {Refuser # candidature} other {Refuser # candidatures}}",
         "successOne": "{name} refusé.",
         "successMany": "{count, plural, one {# candidature refusée.} other {# candidatures refusées.}}"
+      },
+      "builtIn": {
+        "not_enough_experience": "Not enough experience",
+        "skills_mismatch": "Skills mismatch",
+        "salary_expectations": "Salary expectations",
+        "location_visa": "Location or visa requirements",
+        "position_filled": "Position filled",
+        "withdrew_interest": "Withdrew interest",
+        "other": "Other"
       }
     },
     "mailbox": {

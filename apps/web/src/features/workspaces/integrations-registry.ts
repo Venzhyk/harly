@@ -80,6 +80,30 @@ export type IntegrationDefinition = {
   externalHref?: string;
 };
 
+export type IntegrationCopyTranslator = (key: string) => string;
+
+/** Localized built-in display copy; integration names remain product brands. */
+export function integrationCategoryLabel(
+  category: IntegrationCategory,
+  t: IntegrationCopyTranslator,
+): string {
+  return t(`categories.${category}`);
+}
+
+export function integrationDescription(
+  slug: IntegrationSlug,
+  t: IntegrationCopyTranslator,
+): string {
+  return t(`entries.${slug}.description`);
+}
+
+export function integrationDetail(
+  slug: IntegrationSlug,
+  t: IntegrationCopyTranslator,
+): string {
+  return t(`entries.${slug}.detail`);
+}
+
 export const CATEGORY_LABELS: Record<IntegrationCategory, string> = {
   calendar: "Calendar & scheduling",
   communication: "Communication",

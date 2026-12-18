@@ -24,7 +24,7 @@ export function JoinWorkspaceButton({ token }: { token: string }) {
           const result = await joinViaInviteLinkAction(token);
 
           if (!result.success || !result.organizationId) {
-            toast.error(result.error ?? t("joinFailed"));
+            toast.error(t("joinFailed"));
             return;
           }
 

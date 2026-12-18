@@ -18,6 +18,7 @@ describe("email locale", () => {
   it("normalizes case and whitespace to a supported canonical locale", () => {
     expect(normalizeEmailLocale(" PT-br ")).toBe("pt-BR");
     expect(normalizeEmailLocale("NL-nl")).toBe("nl-NL");
+    expect(normalizeEmailLocale(" UK ")).toBe("uk");
   });
 
   it("rejects unsupported and non-string values without guessing", () => {
@@ -30,6 +31,7 @@ describe("email locale", () => {
   it("resolves missing or invalid preferences to English and validates canonical tags", () => {
     expect(resolveEmailLocale(undefined)).toBe("en");
     expect(resolveEmailLocale("pt-PT")).toBe("en");
+    expect(resolveEmailLocale("uk")).toBe("uk");
     expect(supportedEmailLocales).toEqual([
       "en",
       "es",
@@ -37,6 +39,7 @@ describe("email locale", () => {
       "de",
       "fr",
       "nl-NL",
+      "uk",
     ]);
     expect(isEmailLocale("pt-BR")).toBe(true);
     expect(isEmailLocale("PT-br")).toBe(false);

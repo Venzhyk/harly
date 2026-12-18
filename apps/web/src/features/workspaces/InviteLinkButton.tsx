@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "@/lib/notification-island/toast";
 import { copyText } from "@/lib/utils";
+import { builtinRoleLabel, isBuiltinRole } from "@/features/workspaces/permissions";
 
 import {
   disableInviteLinkAction,
@@ -68,6 +69,7 @@ export function InviteLinkButton({
   assignableRoles: AssignableRole[];
 }) {
   const t = useTranslations("features.workspaces.inviteLinkButton");
+  const tPermissions = useTranslations("labels.workspaces.permissions");
   const router = useRouter();
   const [pending, start] = useTransition();
   const [copied, setCopied] = useState(false);
@@ -213,7 +215,9 @@ export function InviteLinkButton({
               <SelectContent>
                 {invitableRoles.map((r) => (
                   <SelectItem key={r.key} value={r.key}>
-                    {r.name}
+                    {isBuiltinRole(r.key)
+                      ? builtinRoleLabel(r.key, tPermissions)
+                      : r.name}
                   </SelectItem>
                 ))}
               </SelectContent>

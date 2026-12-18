@@ -40,6 +40,7 @@ import {
 import {
   BUILT_IN_REJECTION_TEMPLATE,
   rejectDialogCopy,
+  rejectionReasonOptionLabel,
   type RejectTarget,
   type RejectionDecision,
   type RejectionEmailPreview,
@@ -118,6 +119,7 @@ function RejectDialogBody({
 }) {
   const t = useTranslations("features.rejectionReasons.rejectDialog");
   const tCopy = useTranslations("labels.rejectionReasons.dialogCopy");
+  const tBuiltInReason = useTranslations("labels.rejectionReasons.builtIn");
   const router = useRouter();
   const advance = useAdvanceAfterDecision();
   const undoRejection = useUndoRejection();
@@ -280,7 +282,7 @@ function RejectDialogBody({
             <SelectContent position="popper">
               {(data?.reasons ?? []).map((reason) => (
                 <SelectItem key={reason.code} value={reason.code}>
-                  {reason.label}
+                  {rejectionReasonOptionLabel(reason, (key) => tBuiltInReason(key))}
                 </SelectItem>
               ))}
             </SelectContent>

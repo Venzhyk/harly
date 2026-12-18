@@ -10,9 +10,10 @@ import ptBR from "../messages/pt-BR.json";
 import de from "../messages/de.json";
 import fr from "../messages/fr.json";
 import nlNL from "../messages/nl-NL.json";
+import uk from "../messages/uk.json";
 
 export const emailLocales = supportedEmailLocales;
-const catalogs = { en, es, "pt-BR": ptBR, de, fr, "nl-NL": nlNL };
+const catalogs = { en, es, "pt-BR": ptBR, de, fr, "nl-NL": nlNL, uk };
 
 type Catalog = typeof en;
 

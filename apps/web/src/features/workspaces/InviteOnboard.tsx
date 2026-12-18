@@ -84,7 +84,7 @@ export function InviteOnboard({
 
       const accepted = await acceptWorkspaceInvitationAction(invitationId);
       if (!accepted.success || !accepted.organizationId) {
-        setError(accepted.error ?? t("joinFailed"));
+        setError(t("joinFailed"));
         return;
       }
 

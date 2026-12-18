@@ -10,6 +10,7 @@ import { InviteOnboard } from "@/features/workspaces/InviteOnboard";
 import { getInvitationById } from "@/features/workspaces/data";
 import { getAvailableLoginMethods } from "@/features/auth/login-methods.server";
 import { NOINDEX_METADATA } from "@/lib/seo/noindex";
+import { invitationStatusKey } from "@/features/auth/i18n/error-keys";
 
 type InvitePageProps = {
   params: Promise<{
@@ -119,7 +120,7 @@ export default async function InvitePage({
           <div className="mt-10">
             {invitation.status !== "pending" ? (
               <div className="rounded-lg bg-muted px-4 py-3 text-center text-sm font-medium text-muted-foreground">
-                {t("status", {status: ({ accepted: t("statusAccepted"), rejected: t("statusRejected"), canceled: t("statusCanceled") } as Record<string, string>)[invitation.status] ?? invitation.status})}
+                {t("status", {status: t(invitationStatusKey(invitation.status))})}
               </div>
             ) : isExpired ? (
               <div className="rounded-lg bg-destructive/10 px-4 py-3 text-center text-sm font-medium text-destructive">

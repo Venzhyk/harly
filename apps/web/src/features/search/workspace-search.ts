@@ -24,9 +24,9 @@ import {
   user as authUsers,
 } from "@harly/db";
 
-import { TASK_STATUS_LABELS, type TaskStatus } from "@/features/tasks/shared";
 import { getRolePolicy } from "@/features/workspaces/permissions-server";
 import { getWorkspaceContext } from "@/features/workspaces/context";
+import { taskStatusFallbackLabel } from "@/features/tasks/shared";
 
 import { candidateFullName, lowerLike, tokensMatch } from "./match";
 import {
@@ -318,8 +318,7 @@ export async function searchWorkspaceForActor(
   const query = normalizeSearchQuery(rawQuery);
   if (!query) return emptyWorkspaceSearchResults("");
   const taskStatusLabel =
-    options.taskStatusLabel ??
-    ((status: string) => TASK_STATUS_LABELS[status as TaskStatus] ?? status);
+    options.taskStatusLabel ?? taskStatusFallbackLabel;
 
   const limit = clampSearchLimit(options.limitPerGroup);
   const fetchLimit = limit + 1;

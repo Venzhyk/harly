@@ -187,7 +187,7 @@ export function ScheduleDialog({
       setAvailabilityWarning(warning);
     } catch (error) {
       if (error instanceof NonexistentLocalTimeError) {
-        setAvailabilityWarning(error.message);
+        setAvailabilityWarning(t("nonexistentTime", { timeZone: error.timeZone }));
         return;
       }
       // Silently fail , don't block scheduling on availability check.
@@ -577,4 +577,3 @@ function Field({
     </div>
   );
 }
-

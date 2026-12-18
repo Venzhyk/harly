@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { setupClaimErrorKey } from "@/features/auth/i18n/error-keys";
 
 export function SetupClaimForm() {
   const t = useTranslations("accessSetup");
@@ -21,9 +22,10 @@ export function SetupClaimForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token }),
       });
-      const data = (await response.json()) as { error?: string };
       if (!response.ok) {
-        setError(data.error ?? t("failed"));
+        // The API keeps its existing response contract, but its English error
+        // text is not part of the user-facing localization interface.
+        setError(t(setupClaimErrorKey(response.status)));
         setPending(false);
         return;
       }

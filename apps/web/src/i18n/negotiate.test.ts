@@ -10,6 +10,8 @@ describe("negotiateLocale", () => {
     ["nl-BE,nl;q=0.8", "nl-NL"],
     ["de-AT", "de"],
     ["fr-CA,fr;q=0.9", "fr"],
+    ["uk-UA", "uk"],
+    ["en;q=0.4,uk-UA;q=0.9", "uk"],
     ["ja,en;q=0.5", "en"],
     ["en;q=0.4,fr;q=0.9", "fr"],
     ["es;q=0", "en"],

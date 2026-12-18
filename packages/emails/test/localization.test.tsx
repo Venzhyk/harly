@@ -3,7 +3,7 @@ import React from "react";
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { render } from "@react-email/render";
-import { emailLocales, resolveEmailLocale } from "../src/i18n";
+import { emailLocales, emailTranslator, resolveEmailLocale } from "../src/i18n";
 import { ResetPasswordEmail, getResetPasswordSubject, resetPasswordSubject } from "../src/templates/ResetPassword";
 import { InterviewCanceled, interviewCanceledSubject } from "../src/templates/InterviewCanceled";
 import { OfferExtended, offerExtendedSubject } from "../src/templates/OfferExtended";
@@ -24,10 +24,25 @@ import { CustomTemplateEmail } from "../src/templates/CustomTemplateEmail";
 
 test("recipient locale uses a supported exact tag or English", () => {
   assert.equal(resolveEmailLocale("PT-br"), "pt-BR");
+  assert.equal(resolveEmailLocale("uk"), "uk");
   assert.equal(resolveEmailLocale("pt-PT"), "en");
   assert.equal(resolveEmailLocale(undefined), "en");
+  assert.equal(emailTranslator("uk")("reset.heading"), "Скиньте пароль");
+  assert.equal(emailTranslator(null)("reset.heading"), "Reset your password");
+  assert.equal(emailTranslator("unsupported")("reset.heading"), "Reset your password");
   assert.equal(getResetPasswordSubject(), resetPasswordSubject);
   assert.equal(getVerifyEmailSubject(), verifyEmailSubject);
+});
+
+test("Ukrainian signature emails keep missing-name and deadline fallbacks localized", async () => {
+  const invitation = await render(<SignatureInvitation locale="uk" companyName="Acme" documentName="Agreement" expiresOn={emailTranslator("uk")("signatureInvitation.expiryNotProvided")} signUrl="https://example.test/sign" />);
+  const notice = await render(<SignatureNotice locale="uk" companyName="Acme" heading="Оновлення" paragraphs={["Повідомлення"]} />);
+
+  assert.ok(invitation.includes("Вітаємо!"));
+  assert.ok(invitation.includes("Строк дії зазначено на сторінці підписання."));
+  assert.ok(notice.includes("Вітаємо!"));
+  assert.ok(!invitation.includes("Hi there"));
+  assert.ok(!notice.includes("Hi there"));
 });
 
 for (const locale of emailLocales) {

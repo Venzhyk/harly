@@ -2,8 +2,15 @@ import { describe, expect, it } from "vitest";
 import { createTranslator } from "next-intl";
 import { isLocale } from "./config";
 import { mergeMessages } from "./messages";
+import { messagesFor } from "./catalogs";
 
 describe("localization foundations", () => {
+  it("uses Ukrainian catalog messages and English fallback for untranslated strings", () => {
+    const uk = messagesFor("uk");
+    expect(uk).toMatchObject({
+      forgotPassword: { title: "Забули пароль?", submit: "Надіслати посилання для скидання" },
+    });
+  });
   it("retains English for untranslated and empty messages", () => {
     expect(mergeMessages(
       { common: { save: "Save", cancel: "Cancel" } },
