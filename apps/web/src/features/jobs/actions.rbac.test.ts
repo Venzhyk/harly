@@ -178,6 +178,40 @@ describe("job action authorization", () => {
     expect(mocks.updateJob).not.toHaveBeenCalled();
   });
 
+  it("requires publish permission when an internal job becomes public", async () => {
+    mocks.requireJobPermission.mockResolvedValue(context);
+    mocks.getDashboardJob.mockResolvedValue({
+      job: { status: "open", visibility: "internal", applicationConfig: {} },
+    });
+    mocks.requireJobPermission
+      .mockResolvedValueOnce(context)
+      .mockRejectedValueOnce(new Error("You do not have permission to perform this action."));
+
+    await expect(
+      updateJobAction(jobForm({ jobId: JOB_ID, visibility: "public" })),
+    ).rejects.toThrow("You do not have permission");
+
+    expect(mocks.requireJobPermission).toHaveBeenNthCalledWith(1, "jobs:edit", JOB_ID);
+    expect(mocks.requireJobPermission).toHaveBeenNthCalledWith(2, "jobs:publish", JOB_ID);
+    expect(mocks.updateJob).not.toHaveBeenCalled();
+  });
+
+  it("does not require publish permission when an already-public job is edited", async () => {
+    mocks.requireJobPermission.mockResolvedValue(context);
+    mocks.getDashboardJob.mockResolvedValue({
+      job: { status: "open", visibility: "public", applicationConfig: {} },
+    });
+    mocks.updateJob.mockResolvedValue({ id: JOB_ID, slug: "platform-engineer" });
+
+    const result = await updateJobAction(
+      jobForm({ jobId: JOB_ID, visibility: "public", title: "Updated engineer" }),
+    );
+
+    expect(result).toMatchObject({ success: true });
+    expect(mocks.requireJobPermission).toHaveBeenCalledTimes(1);
+    expect(mocks.requireJobPermission).toHaveBeenCalledWith("jobs:edit", JOB_ID);
+  });
+
   it("keeps the stored questions when an update does not send any", async () => {
     mocks.requireJobPermission.mockResolvedValue(context);
     mocks.getDashboardJob.mockResolvedValue({
@@ -288,4 +322,3 @@ describe("creating a job", () => {
     expect(mocks.createJob).not.toHaveBeenCalled();
   });
 });
-

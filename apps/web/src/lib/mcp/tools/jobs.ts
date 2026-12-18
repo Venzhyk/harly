@@ -194,6 +194,14 @@ async function saveJobEdits(
   await guard(() => requireJobPermission("jobs:edit", jobId));
   const existing = await loadJob(jobId);
   const next = mutate(jobToFormValues(existing.job));
+  if (
+    existing.job.visibility === "internal" &&
+    next.visibility === "public"
+  ) {
+    await guard(() =>
+      requireJobPermission(operationPermission("job.publish"), jobId),
+    );
+  }
   assertValidJobValues(next);
   const saved = await guard(() => updateJob(jobId, next));
   if (!saved) throw new McpToolError("Job not found.", "not_found");
@@ -543,7 +551,7 @@ const jobsUpdate = defineMcpTool({
   name: "jobs_update",
   title: "Update a job",
   description:
-    "Edit fields of an existing job; only the fields you pass change. Pass visibility public or internal to switch who can access it; an internal job is removed from all public surfaces immediately. Pass null to clear an optional field (department, location, salary, ...). description and contentSections replace the existing text, so read jobs_get first when editing wording. The slug (public URL) stays the same unless you pass a new one. Does not change status (use jobs_publish / jobs_unpublish / jobs_close), the pipeline (jobs_*_stage) or the application form (jobs_update_application_form).",
+    "Edit fields of an existing job; only the fields you pass change. Pass visibility public or internal to switch who can access it; changing an internal job to public also requires the jobs:publish permission. An internal job is removed from all public surfaces immediately. Pass null to clear an optional field (department, location, salary, ...). description and contentSections replace the existing text, so read jobs_get first when editing wording. The slug (public URL) stays the same unless you pass a new one. Does not change status (use jobs_publish / jobs_unpublish / jobs_close), the pipeline (jobs_*_stage) or the application form (jobs_update_application_form).",
   group: "jobs",
   scope: "jobs:write",
   permission: "jobs:edit",

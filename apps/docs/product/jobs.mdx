@@ -97,8 +97,11 @@ is already published.
 Changing a published job from public to internal takes it off public surfaces
 immediately without changing its status or applications. Changing it back to
 public makes it eligible for public surfaces again if it is open and within its
-publication dates. Internal visibility does not grant ATS access: members still
-need the usual job permissions and must be within the job's workspace and scope.
+publication dates. Changing an internal job to public requires the separate
+**Publish jobs** permission in the dashboard, REST API, and MCP, even if the job
+is a draft or closed. Public-to-internal changes still need only the usual edit
+permission. Internal visibility does not grant ATS access: members still need
+the usual job permissions and must be within the job's workspace and scope.
 
 You can also **Duplicate** a job from the jobs list or its menu. The copy is a
 new draft with the content, salary, location, keywords, and application form of

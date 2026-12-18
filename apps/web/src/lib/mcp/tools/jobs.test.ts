@@ -1,4 +1,10 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const mocks = vi.hoisted(() => ({
+  requireJobPermission: vi.fn(),
+  getDashboardJob: vi.fn(),
+  updateJob: vi.fn(),
+}));
 
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("@/features/jobs/actions", () => ({
@@ -15,9 +21,16 @@ vi.mock("@/features/jobs/approval", () => ({
 }));
 vi.mock("@/features/jobs/data", () => ({
   createJob: vi.fn(),
-  getDashboardJob: vi.fn(),
+  getDashboardJob: mocks.getDashboardJob,
   listWorkspaceDepartments: vi.fn(),
-  updateJob: vi.fn(),
+  updateJob: mocks.updateJob,
+}));
+vi.mock("@/features/jobs/status", () => ({
+  changeJobStatusForActor: vi.fn(),
+  checkJobCreateScope: vi.fn(),
+  restoreJobForActor: vi.fn(),
+  revalidateJobSurfaces: vi.fn(),
+  trashJobForActor: vi.fn(),
 }));
 vi.mock("@/features/jobs/hiring-team-actions", () => ({
   addHiringTeamMember: vi.fn(),
@@ -39,7 +52,7 @@ vi.mock("@/features/search/scope", () => ({ isUnrestrictedScope: vi.fn(() => tru
 vi.mock("@/features/workspaces/context", () => ({ getWorkspaceContext: vi.fn() }));
 vi.mock("@/features/workspaces/permissions-server", () => ({
   getRolePolicy: vi.fn(),
-  requireJobPermission: vi.fn(),
+  requireJobPermission: mocks.requireJobPermission,
   requirePermission: vi.fn(),
 }));
 vi.mock("@/lib/audit-log", () => ({ logAuditEvent: vi.fn() }));
@@ -131,6 +144,85 @@ describe("jobs tool registry", () => {
     expect(mergeJobValues(newJobBase(values.title), values).visibility).toBe("public");
     const internal = by.jobs_create.input.parse({ title: "Engineer", visibility: "internal" }) as { title: string; visibility?: "public" | "internal" };
     expect(mergeJobValues(newJobBase(internal.title), internal).visibility).toBe("internal");
+  });
+});
+
+describe("jobs_update visibility authorization", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.requireJobPermission.mockResolvedValue(undefined);
+    mocks.getDashboardJob.mockResolvedValue({
+      job: {
+        ...newJobBase("Platform Engineer"),
+        id: "11111111-1111-4111-8111-111111111111",
+        slug: "platform-engineer",
+        visibility: "internal",
+        description: "A sufficiently detailed role description for testing.",
+      },
+      workspace: { slug: "acme" },
+    });
+    mocks.updateJob.mockImplementation(async (_jobId, values) => ({
+      ...values,
+      id: "11111111-1111-4111-8111-111111111111",
+      slug: "platform-engineer",
+      status: "draft",
+      deletedAt: null,
+      publishedAt: null,
+      validThrough: null,
+      createdAt: new Date("2026-01-01T00:00:00.000Z"),
+      updatedAt: new Date("2026-01-01T00:00:00.000Z"),
+    }));
+  });
+
+  it("requires jobs:publish when changing an internal job to public", async () => {
+    const tool = jobsTools.find((candidate) => candidate.name === "jobs_update")!;
+    await tool.run(
+      tool.input.parse({
+        jobId: "11111111-1111-4111-8111-111111111111",
+        visibility: "public",
+      }),
+      { appOrigin: "https://harly.test" } as never,
+    );
+
+    expect(mocks.requireJobPermission).toHaveBeenNthCalledWith(
+      1,
+      "jobs:edit",
+      "11111111-1111-4111-8111-111111111111",
+    );
+    expect(mocks.requireJobPermission).toHaveBeenNthCalledWith(
+      2,
+      "jobs:publish",
+      "11111111-1111-4111-8111-111111111111",
+    );
+    expect(mocks.updateJob).toHaveBeenCalled();
+  });
+
+  it("does not require jobs:publish when making a public job internal", async () => {
+    mocks.getDashboardJob.mockResolvedValue({
+      job: {
+        ...newJobBase("Platform Engineer"),
+        id: "11111111-1111-4111-8111-111111111111",
+        slug: "platform-engineer",
+        visibility: "public",
+        description: "A sufficiently detailed role description for testing.",
+      },
+      workspace: { slug: "acme" },
+    });
+    const tool = jobsTools.find((candidate) => candidate.name === "jobs_update")!;
+    await tool.run(
+      tool.input.parse({
+        jobId: "11111111-1111-4111-8111-111111111111",
+        visibility: "internal",
+      }),
+      { appOrigin: "https://harly.test" } as never,
+    );
+
+    expect(mocks.requireJobPermission).toHaveBeenCalledTimes(1);
+    expect(mocks.requireJobPermission).toHaveBeenCalledWith(
+      "jobs:edit",
+      "11111111-1111-4111-8111-111111111111",
+    );
+    expect(mocks.updateJob).toHaveBeenCalled();
   });
 });
 

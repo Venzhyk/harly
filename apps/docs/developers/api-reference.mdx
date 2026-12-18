@@ -44,7 +44,11 @@ visibility toggle on the dashboard's new-job form; changing it does not update
 existing jobs or set API/MCP request defaults. Publishable keys and the public
 jobs API return public jobs only, and cannot read or apply to internal jobs.
 Public URLs for an internal job are unavailable. The dashboard continues to
-apply the caller's existing permissions and job scope to internal jobs.
+apply the caller's existing permissions and job scope to internal jobs. Changing
+an internal job to public requires both `jobs:write` and the `jobs:publish`
+scope, plus the key creator's `jobs:publish` permission; changing a public job
+to internal still requires only the normal edit permission. A draft or closed
+job remains unpublished even after its visibility changes to public.
 
 An API key acts for the member who created it: it stops working when that
 member is removed or deactivated. Create keys from an account that stays in the

@@ -219,6 +219,15 @@ export async function updateJobAction(formData: FormData): Promise<SaveJobResult
   const current = await getDashboardJob(jobId);
   if (!current) return failure("jobNotFound");
 
+  // Changing an internal job to public is publication, even though its
+  // draft/open/closed lifecycle status stays the same.
+  if (
+    current.job.visibility === "internal" &&
+    values.visibility === "public"
+  ) {
+    await requireJobPermission(operationPermission("job.publish"), jobId);
+  }
+
   // A missing questions payload means "not sent", never "delete them all".
   if (formData.get("applicationQuestionsJson") === null) {
     values.applicationConfig.questions = normalizeJobApplicationConfig(

@@ -155,7 +155,8 @@ export const updateJobContract = defineContract({
   path: "/api/v1/jobs/{id}",
   operationId: "updateJob",
   summary: "Update job",
-  description: "Update fields of an existing job.",
+  description:
+    "Update fields of an existing job. Changing visibility from internal to public also requires the jobs:publish scope and permission, even when the job status does not change. This does not publish a draft or closed job; use the publish operation separately.",
   tags: ["Jobs"],
   auth: { scopes: ["jobs:write"] },
   operation: "job.update",
