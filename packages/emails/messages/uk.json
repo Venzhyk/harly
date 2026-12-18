@@ -230,7 +230,7 @@
     },
     "feedback_due": {
       "subject": "Потрібен відгук: {candidate} на вакансію {job}",
-      "preview": "Час надати відгук про кандидата(-ку) {candidate}.",
+      "preview": "Час надати відгук про {candidate}.",
       "heading": "Час надати відгук",
       "body": "Вітаємо, {name}! Поділіться враженнями від співбесіди <strong>{type}</strong> за участю <strong>{candidate}</strong> на вакансію <strong>{job}</strong>. Команда чекає на ваш відгук."
     }
