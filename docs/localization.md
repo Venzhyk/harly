@@ -39,7 +39,7 @@ Use clear, contemporary Ukrainian and the polite plural form `ви` for user-fac
 
 ## Release status
 
-The web app interface is migrated to translation messages and translated into Spanish, Brazilian Portuguese, German, French, and Dutch. Ukrainian catalogs are bootstrapped with English fallback; Ukrainian translation and native-speaker review are still pending. Run `pnpm --filter web check:i18n` and `pnpm --filter web check:i18n:references` before merging; CI runs both.
+The web app interface is migrated to translation messages and translated into Spanish, Brazilian Portuguese, German, French, Dutch, and Ukrainian. Ukrainian catalogs are integrated with English fallback. The locale is ready for technical review, while fluent native-speaker review and representative browser-route verification remain pending. Run `pnpm --filter web check:i18n` and `pnpm --filter web check:i18n:references` before merging; CI runs both.
 
 People pick a language in three places: the language menu on the sign-in screens, the footer of onboarding, and the account page. The choice is stored in a browser cookie. On a first visit with no cookie, Harly uses the browser's `Accept-Language`, then English. The document `lang` attribute follows the active language. Saving the choice to the user's profile, and a workspace default language, are not implemented yet.
 
@@ -50,4 +50,4 @@ Known gaps to migrate next, because their text comes from shared helpers rather 
 - Relative times produced by `date-fns` (for example "2 hours ago"), which still render in English.
 - E-sign consent text and the legal page templates.
 
-Do not advertise the target languages as complete until these are done and a native speaker has reviewed each language.
+Do not advertise a target language as fully complete until its remaining migration gaps are addressed and a native speaker has reviewed it. Ukrainian catalog integration alone does not satisfy those completion criteria.

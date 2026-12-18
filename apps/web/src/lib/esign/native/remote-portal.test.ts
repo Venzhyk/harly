@@ -16,6 +16,7 @@ vi.mock("@harly/db", () => ({
   db: { select: mocks.select, update: mocks.update, transaction: mocks.transaction },
   applications: {},
   activityEvents: {},
+  candidates: { preferredEmailLocale: {}, workspaceId: {}, email: {} },
   documentAssociations: {},
   documents: {},
   emailOutbox: {},
@@ -149,6 +150,7 @@ describe("rotateNativePortalSigningLink", () => {
     const now = new Date("2026-09-09T12:00:00.000Z");
     const expiresAt = new Date("2026-10-09T12:00:00.000Z");
     const tx = {
+      select: vi.fn(() => query([])),
       insert: vi.fn(),
       update: vi.fn(),
     };
