@@ -3,7 +3,10 @@ import { describe, expect, it } from "vitest";
 import en from "../../../messages/en.json";
 import uk from "../../../messages/uk.json";
 import { localizeDemoNotice, mergeDemoLegalPages } from "./data";
-import { decodeLegalTemplateTokens } from "@/features/workspaces/legal-templates";
+import {
+  decodeLegalTemplateTokens,
+  renderLegalTemplate,
+} from "@/features/workspaces/legal-templates";
 import { toHtml } from "./render-markdown";
 
 const jurisdictions = ["eu", "us", "cl", "br", "other"] as const;
@@ -53,6 +56,36 @@ describe("legal localization catalogs", () => {
     expect(toHtml(authored)).toBe(authored);
     expect(merged.termsOfService).toBe("demo terms");
     expect(merged.cookiePolicy).toBe("demo cookies");
+  });
+
+  it("renders a Ukrainian template with optional fields and keeps omitted sections out", () => {
+    const template = uk.features.workspaces.legalSettingsCard.templateContent.eu.privacyPolicy;
+    const vars = {
+      DATE: "18 грудня 2026 р.",
+      ENTITY_NAME: "Приклад ТОВ",
+      ENTITY_ADDRESS: "вул. Прикладна, 1",
+      ENTITY_EMAIL: "privacy@example.test",
+      ENTITY_WEBSITE: "https://example.test",
+      DPO: "dpo@example.test",
+      DPO_EMAIL: "dpo@example.test",
+      RETENTION_APPLICANTS: "6",
+      RETENTION_TALENT_POOL: "24",
+    };
+    const rendered = renderLegalTemplate(template, vars);
+    expect(rendered).toContain("# Політика конфіденційності");
+    expect(rendered).toContain("**Відповідальний за захист даних:**");
+    expect(rendered).toContain("dpo@example.test");
+    expect(rendered).toContain("https://example.test");
+    expect(rendered).not.toMatch(/⟦[^⟧]+⟧|\{\{[^}]+\}\}/);
+
+    const withoutOptionalSections = renderLegalTemplate(template, {
+      ...vars,
+      DPO: "",
+      DPO_EMAIL: "",
+      ENTITY_WEBSITE: "",
+    });
+    expect(withoutOptionalSections).not.toContain("Відповідальний за захист даних");
+    expect(withoutOptionalSections).not.toContain("ENTITY_WEBSITE");
   });
 
   it("localizes only the demo disclaimer token, leaving demo legal prose intact", () => {

@@ -12,7 +12,7 @@ import {
   type LegalSettingsData,
 } from "@/features/workspaces/legal-settings-actions";
 import {
-  decodeLegalTemplateTokens,
+  renderLegalTemplate,
   type Jurisdiction,
 } from "@/features/workspaces/legal-templates";
 import { renderMarkdown, toHtml } from "@/features/legal/render-markdown";
@@ -152,16 +152,17 @@ export function LegalSettings({
     ) as Record<LegalPageKey, string>;
     const filled: Record<string, string> = {};
     for (const [key, raw] of Object.entries(template)) {
-      let text = decodeLegalTemplateTokens(raw)
-        .replaceAll("{{DATE}}", new Date().toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric" }))
-        .replaceAll("{{ENTITY_NAME}}", entityName || t("placeholders.companyName"))
-        .replaceAll("{{ENTITY_ADDRESS}}", entityAddress || t("placeholders.companyAddress"))
-        .replaceAll("{{ENTITY_EMAIL}}", entityEmail || t("placeholders.companyEmail"))
-        .replaceAll("{{ENTITY_WEBSITE}}", entityWebsite || t("placeholders.companyWebsite"))
-        .replaceAll("{{RETENTION_APPLICANTS}}", String(retentionApplicants))
-        .replaceAll("{{RETENTION_TALENT_POOL}}", String(retentionTalentPool));
-      // Handle conditional DPO blocks
-      text = text.replace(/\{\{#DPO\}\}([\s\S]*?)\{\{\/DPO\}\}/g, dpoEmail ? "$1" : "");
+      const text = renderLegalTemplate(raw, {
+        DATE: new Date().toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric" }),
+        ENTITY_NAME: entityName || t("placeholders.companyName"),
+        ENTITY_ADDRESS: entityAddress || t("placeholders.companyAddress"),
+        ENTITY_EMAIL: entityEmail || t("placeholders.companyEmail"),
+        ENTITY_WEBSITE: entityWebsite || t("placeholders.companyWebsite"),
+        DPO: dpoEmail,
+        DPO_EMAIL: dpoEmail,
+        RETENTION_APPLICANTS: String(retentionApplicants),
+        RETENTION_TALENT_POOL: String(retentionTalentPool),
+      });
       filled[key] = renderMarkdown(text.trim());
     }
     setPages(filled);
