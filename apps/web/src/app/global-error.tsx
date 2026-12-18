@@ -41,11 +41,10 @@ const copy: Record<Locale, { title: string; body: string; retry: string }> = {
     body: "De applicatie kon deze pagina niet weergeven. Probeer het opnieuw of ga terug naar Harly als het probleem aanhoudt.",
     retry: "Opnieuw proberen",
   },
-  // English fallback until Ukrainian error-boundary copy is reviewed.
   uk: {
-    title: "Something went wrong",
-    body: "The application could not render this page. Try again, or return to Harly if the problem continues.",
-    retry: "Try again",
+    title: "Сталася помилка",
+    body: "Не вдалося відобразити цю сторінку. Спробуйте ще раз або поверніться до Harly, якщо проблема не зникне.",
+    retry: "Спробувати ще раз",
   },
 };
 
