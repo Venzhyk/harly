@@ -11550,691 +11550,691 @@
     "workspaces": {
       "dsar": {
         "status": {
-          "pending": "Pending",
-          "processing": "In progress",
-          "blocked": "Blocked by legal hold",
-          "completed": "Completed",
-          "denied": "Denied"
+          "pending": "Очікує на розгляд",
+          "processing": "В обробці",
+          "blocked": "Заблоковано юридичним обмеженням",
+          "completed": "Завершено",
+          "denied": "Відмовлено"
         },
         "type": {
-          "export": "Data export request",
-          "erasure": "Erasure request"
+          "export": "Запит на експорт даних",
+          "erasure": "Запит на видалення даних"
         }
       },
       "legal": {
         "pages": {
-          "privacyPolicy": "Privacy Policy",
-          "termsOfService": "Terms of Service",
-          "cookiePolicy": "Cookie Policy",
-          "candidateNotice": "Candidate Privacy Notice",
-          "aiTransparencyNotice": "AI Transparency Notice"
+          "privacyPolicy": "Політика конфіденційності",
+          "termsOfService": "Умови використання",
+          "cookiePolicy": "Політика щодо файлів cookie",
+          "candidateNotice": "Повідомлення про конфіденційність даних кандидатів",
+          "aiTransparencyNotice": "Повідомлення про використання ШІ"
         }
       }
     },
     "webhooks": {
       "events": {
-        "applicationCreated": "Application submitted",
-        "applicationStageChanged": "Application moved stage",
-        "applicationStatusChanged": "Application status changed",
-        "applicationHired": "Candidate hired",
-        "applicationRejected": "Application rejected",
-        "candidateCreated": "Candidate created",
-        "candidateUpdated": "Candidate updated",
-        "candidateReferred": "Candidate referred",
-        "candidateReferralDeleted": "Candidate referral deleted",
-        "interviewScheduled": "Interview scheduled",
-        "interviewCanceled": "Interview canceled",
-        "interviewCompleted": "Interview completed",
-        "interviewRescheduled": "Interview rescheduled",
-        "taskCreated": "Task created",
-        "taskUpdated": "Task updated",
-        "taskCompleted": "Task completed",
-        "taskDeleted": "Task deleted",
-        "documentSignatureSent": "Document sent for signature",
-        "documentSignatureChanged": "Document signature status changed",
-        "documentSignatureVoided": "Document signature voided",
-        "jobPublished": "Job published",
-        "jobUpdated": "Job updated",
-        "jobClosed": "Job closed",
-        "mailReceived": "Mail received",
-        "evaluationCompleted": "AI evaluation completed",
-        "webhookReceived": "Inbound webhook received",
-        "applicationWithdrawn": "Application withdrawn",
-        "offerCreated": "Offer created",
-        "offerSent": "Offer sent",
-        "offerAccepted": "Offer accepted",
-        "offerDeclined": "Offer declined",
-        "offerWithdrawn": "Offer withdrawn",
-        "offerExpired": "Offer expired",
-        "scorecardSubmitted": "Scorecard submitted",
-        "interviewNoShow": "Candidate did not show up"
+        "applicationCreated": "Заявку подано",
+        "applicationStageChanged": "Заявку переміщено на інший етап",
+        "applicationStatusChanged": "Статус заявки змінено",
+        "applicationHired": "Кандидата найнято",
+        "applicationRejected": "Заявку відхилено",
+        "candidateCreated": "Кандидата створено",
+        "candidateUpdated": "Дані кандидата оновлено",
+        "candidateReferred": "Кандидата рекомендовано",
+        "candidateReferralDeleted": "Рекомендацію кандидата видалено",
+        "interviewScheduled": "Співбесіду заплановано",
+        "interviewCanceled": "Співбесіду скасовано",
+        "interviewCompleted": "Співбесіду завершено",
+        "interviewRescheduled": "Співбесіду перенесено",
+        "taskCreated": "Завдання створено",
+        "taskUpdated": "Завдання оновлено",
+        "taskCompleted": "Завдання виконано",
+        "taskDeleted": "Завдання видалено",
+        "documentSignatureSent": "Документ надіслано на підпис",
+        "documentSignatureChanged": "Статус підпису документа змінено",
+        "documentSignatureVoided": "Підпис документа анульовано",
+        "jobPublished": "Вакансію опубліковано",
+        "jobUpdated": "Вакансію оновлено",
+        "jobClosed": "Вакансію закрито",
+        "mailReceived": "Лист отримано",
+        "evaluationCompleted": "Оцінювання ШІ завершено",
+        "webhookReceived": "Вхідний вебхук отримано",
+        "applicationWithdrawn": "Заявку відкликано",
+        "offerCreated": "Пропозицію створено",
+        "offerSent": "Пропозицію надіслано",
+        "offerAccepted": "Пропозицію прийнято",
+        "offerDeclined": "Пропозицію відхилено",
+        "offerWithdrawn": "Пропозицію відкликано",
+        "offerExpired": "Термін дії пропозиції минув",
+        "scorecardSubmitted": "Оцінку співбесіди надіслано",
+        "interviewNoShow": "Кандидат не з’явився"
       }
     },
     "esign": {
       "consent": {
-        "title": "Sign electronically",
+        "title": "Підписати електронно",
         "points": {
-          "legalEffect": "Your electronic signature has the same legal effect as a handwritten one where the law allows it.",
-          "paperCopy": "You can ask the sender for a paper copy, or to sign on paper instead. If you do, stop here and decline below.",
-          "withdraw": "You can withdraw your consent before you sign by closing this page or choosing Decline. Withdrawing after you have signed does not undo the signature.",
-          "requirements": "You need a device with a modern browser and an email address to receive your copy.",
-          "evidence": "Harly records the time, your IP address and browser, the document fingerprint and what you entered, as evidence of your signature."
+          "legalEffect": "У випадках, передбачених законом, ваш електронний підпис має таку саму юридичну силу, як і власноручний.",
+          "paperCopy": "Ви можете попросити відправника надіслати паперову копію або підписати документ на папері. Якщо ви обираєте цей варіант, зупиніться тут і відмовтеся від підписання нижче.",
+          "withdraw": "Ви можете відкликати згоду до підписання: закрийте цю сторінку або натисніть «Відмовитися» нижче. Відкликання згоди після підписання не скасовує підпис.",
+          "requirements": "Вам потрібен пристрій із сучасним браузером і адреса електронної пошти, на яку надійде копія документа.",
+          "evidence": "Harly фіксує час, вашу IP-адресу й браузер, цифровий відбиток документа та введені вами дані як доказ підписання."
         },
-        "statement": "I have read the disclosure above. I agree to use an electronic signature and to receive this document electronically, and I confirm that the signature I add is mine."
+        "statement": "Я прочитав/-ла наведене вище повідомлення. Погоджуюся використовувати електронний підпис і отримати цей документ в електронному вигляді та підтверджую, що саме я поставив/-ла цей підпис."
       }
     },
     "documents": {
       "state": {
-        "active": "Not signed",
-        "archived": "Archived",
-        "pending": "Awaiting signature",
-        "signed": "Signed",
-        "declined": "Declined",
-        "expired": "Signature expired",
-        "lapsed": "Date passed"
+        "active": "Не підписано",
+        "archived": "В архіві",
+        "pending": "Очікує на підпис",
+        "signed": "Підписано",
+        "declined": "Відхилено",
+        "expired": "Термін підписання минув",
+        "lapsed": "Строк дії минув"
       },
       "signatureStatus": {
-        "unsigned": "Not signed",
-        "pending": "Pending signature",
-        "signed": "Signed",
-        "declined": "Declined",
-        "expired": "Expired"
+        "unsigned": "Не підписано",
+        "pending": "Очікує на підпис",
+        "signed": "Підписано",
+        "declined": "Відхилено",
+        "expired": "Термін дії минув"
       },
       "signerState": {
-        "waiting": "Waiting for turn",
-        "invited": "Invited",
-        "signed": "Signed",
-        "declined": "Declined",
-        "voided": "Cancelled",
-        "expired": "Link expired"
+        "waiting": "Очікує своєї черги",
+        "invited": "Запрошено",
+        "signed": "Підписано",
+        "declined": "Відхилено",
+        "voided": "Скасовано",
+        "expired": "Термін дії посилання минув"
       },
       "expiry": {
-        "passed": "{count, plural, one {# day ago} other {# days ago}}",
-        "today": "today",
-        "upcoming": "in {count, plural, one {# day} other {# days}}"
+        "passed": "{count, plural, one {# день тому} other {# днів тому}}",
+        "today": "сьогодні",
+        "upcoming": "через {count, plural, one {# день} other {# днів}}"
       },
       "fileType": {
-        "fallback": "File"
+        "fallback": "Файл"
       },
       "requestStatus": {
-        "pending": "Awaiting upload",
-        "submitted": "In review",
-        "accepted": "Accepted",
-        "declined": "Declined",
-        "waived": "Waived",
-        "cancelled": "Cancelled"
+        "pending": "Очікує на завантаження",
+        "submitted": "На розгляді",
+        "accepted": "Прийнято",
+        "declined": "Відхилено",
+        "waived": "Не потрібно",
+        "cancelled": "Скасовано"
       }
     },
     "candidates": {
       "importFields": {
-        "fullName": "Full name",
-        "firstName": "First name",
-        "lastName": "Last name",
-        "email": "Email",
-        "phone": "Phone",
-        "location": "Location",
-        "linkedinUrl": "LinkedIn URL",
-        "githubUrl": "GitHub URL",
-        "websiteUrl": "Website URL",
-        "headline": "Headline"
+        "fullName": "Повне ім’я",
+        "firstName": "Ім’я",
+        "lastName": "Прізвище",
+        "email": "Електронна пошта",
+        "phone": "Телефон",
+        "location": "Місце проживання",
+        "linkedinUrl": "URL LinkedIn",
+        "githubUrl": "URL GitHub",
+        "websiteUrl": "URL вебсайту",
+        "headline": "Заголовок профілю"
       },
       "activity": {
-        "aJob": "a job",
-        "addedViaCsvImport": "Added to {job} via CSV import",
-        "appliedToJob": "Applied to {job}",
-        "movedToStage": "Moved to {stage}",
-        "anotherStage": "another stage",
-        "noteAdded": "Note added",
-        "referred": "Referred",
-        "referralRemoved": "Referral removed",
-        "mentionedPerson": "Mentioned {name}",
-        "mentionedTeammate": "Mentioned a teammate",
-        "profileUpdated": "Profile updated",
-        "fileUploadedNamed": "File uploaded: {name}",
-        "fileUploaded": "File uploaded",
-        "markedAsHired": "Marked as hired",
-        "automaticEvaluation": "Automatic evaluation generated{suffix}",
-        "aiEvaluation": "AI evaluation generated{suffix}",
-        "rejectedWithReason": "Rejected · {reason}",
-        "markedAsRejected": "Marked as rejected",
-        "noEmailSent": "No email sent",
-        "interviewScheduled": "Interview scheduled",
-        "interviewCanceled": "Interview canceled",
-        "interviewCompleted": "Interview completed",
-        "interviewRescheduled": "Interview rescheduled",
-        "offerDrafted": "Offer drafted",
-        "offerSent": "Offer sent",
-        "offerAccepted": "Offer accepted",
-        "offerDeclined": "Offer declined",
-        "offerWithdrawn": "Offer withdrawn",
-        "documentsRequested": "Documents requested",
-        "documentSubmitted": "Document submitted",
-        "documentAdded": "Document added",
-        "sentForSignature": "Sent for signature",
-        "signatureStatusChanged": "Signature status changed",
-        "signatureRequestVoided": "Signature request voided",
-        "documentExpired": "Document expired",
-        "documentActivity": "Document activity",
+        "aJob": "вакансію",
+        "addedViaCsvImport": "Додано до вакансії «{job}» через імпорт CSV",
+        "appliedToJob": "Подав/-ла відгук на вакансію «{job}»",
+        "movedToStage": "Переміщено на етап «{stage}»",
+        "anotherStage": "інший етап",
+        "noteAdded": "Нотатку додано",
+        "referred": "Рекомендовано",
+        "referralRemoved": "Рекомендацію вилучено",
+        "mentionedPerson": "Згадано {name}",
+        "mentionedTeammate": "Згадано колегу з команди",
+        "profileUpdated": "Профіль оновлено",
+        "fileUploadedNamed": "Файл завантажено: {name}",
+        "fileUploaded": "Файл завантажено",
+        "markedAsHired": "Позначено як найнятого/-у",
+        "automaticEvaluation": "Автоматичне оцінювання створено{suffix}",
+        "aiEvaluation": "Оцінювання ШІ створено{suffix}",
+        "rejectedWithReason": "Відхилено · {reason}",
+        "markedAsRejected": "Позначено як відхиленого/-у",
+        "noEmailSent": "Листа не надіслано",
+        "interviewScheduled": "Співбесіду заплановано",
+        "interviewCanceled": "Співбесіду скасовано",
+        "interviewCompleted": "Співбесіду завершено",
+        "interviewRescheduled": "Співбесіду перенесено",
+        "offerDrafted": "Пропозицію створено як чернетку",
+        "offerSent": "Пропозицію надіслано",
+        "offerAccepted": "Пропозицію прийнято",
+        "offerDeclined": "Пропозицію відхилено",
+        "offerWithdrawn": "Пропозицію відкликано",
+        "documentsRequested": "Запит на документи надіслано",
+        "documentSubmitted": "Документ подано",
+        "documentAdded": "Документ додано",
+        "sentForSignature": "Надіслано на підпис",
+        "signatureStatusChanged": "Статус підпису змінено",
+        "signatureRequestVoided": "Запит на підпис анульовано",
+        "documentExpired": "Термін дії документа минув",
+        "documentActivity": "Дії з документом",
         "labelWithDetail": "{label}, {detail}",
-        "anonymized": "Candidate data anonymized (retention policy)",
-        "markedAsWithdrawn": "Marked as withdrawn",
-        "withdrawnHiredElsewhere": "Withdrawn · hired for another role",
-        "reopened": "Reopened",
-        "offerExpired": "Offer expired",
-        "offerDeadlineExtended": "Offer deadline extended",
-        "offerApprovalRequested": "Offer approval requested",
-        "offerApprovalApproved": "Offer approved",
-        "offerApprovalRejected": "Offer rejected",
-        "offerApprovalCancelled": "Offer approval request taken back",
-        "interviewUpdated": "Interview updated",
-        "interviewNoShow": "Candidate did not show up",
-        "interviewConfirmed": "Candidate confirmed the interview",
-        "interviewRescheduleRequested": "Candidate asked to reschedule",
-        "ownerChanged": "Owner set to {name}",
-        "ownerCleared": "Owner removed",
-        "feedbackRequested": "Feedback requested",
-        "feedbackRequestedFrom": "Feedback requested from {names}",
-        "mergedDuplicate": "Merged duplicate profile {name} into this candidate",
-        "mergedDuplicateUnnamed": "Merged a duplicate profile into this candidate"
+        "anonymized": "Дані кандидата знеособлено (політика зберігання даних)",
+        "markedAsWithdrawn": "Позначено як відкликаний/-а",
+        "withdrawnHiredElsewhere": "Відкликано · найнято на іншу посаду",
+        "reopened": "Поновлено",
+        "offerExpired": "Термін дії пропозиції минув",
+        "offerDeadlineExtended": "Термін відповіді на пропозицію продовжено",
+        "offerApprovalRequested": "Запит на погодження пропозиції надіслано",
+        "offerApprovalApproved": "Пропозицію погоджено",
+        "offerApprovalRejected": "Пропозицію відхилено",
+        "offerApprovalCancelled": "Запит на погодження пропозиції відкликано",
+        "interviewUpdated": "Дані співбесіди оновлено",
+        "interviewNoShow": "Кандидат не з’явився",
+        "interviewConfirmed": "Кандидат підтвердив співбесіду",
+        "interviewRescheduleRequested": "Кандидат попросив перенести співбесіду",
+        "ownerChanged": "Відповідального призначено: {name}",
+        "ownerCleared": "Відповідального вилучено",
+        "feedbackRequested": "Запит на відгук надіслано",
+        "feedbackRequestedFrom": "Запит на відгук надіслано: {names}",
+        "mergedDuplicate": "Дубльований профіль {name} об’єднано з профілем цього кандидата",
+        "mergedDuplicateUnnamed": "Дубльований профіль об’єднано з профілем цього кандидата"
       },
       "origin": {
-        "review": "Review queue",
-        "pipeline": "Pipeline",
-        "candidates": "Candidates",
-        "filteredCandidates": "Filtered candidates",
-        "backToReview": "Back to review queue",
-        "backToPipeline": "Back to pipeline",
-        "backToCandidates": "Back to candidates"
+        "review": "Черга перевірки",
+        "pipeline": "Воронка найму",
+        "candidates": "Кандидати",
+        "filteredCandidates": "Відібрані кандидати",
+        "backToReview": "Назад до черги перевірки",
+        "backToPipeline": "Назад до воронки найму",
+        "backToCandidates": "Назад до списку кандидатів"
       },
       "queue": {
-        "next": "{action} · Next: {name}",
-        "cleared": "{action} · Queue cleared"
+        "next": "{action} · Далі: {name}",
+        "cleared": "{action} · Чергу очищено"
       }
     },
     "portal": {
       "authMethods": {
-        "noUsableMethod": "At least one sign-in method must stay enabled and usable. Enable password or access codes, or finish configuring email or OAuth first."
+        "noUsableMethod": "Має залишатися щонайменше один доступний спосіб входу. Увімкніть пароль або коди доступу чи спершу завершіть налаштування електронної пошти або OAuth."
       },
       "applicationProgress": {
-        "orgFallback": "The team",
-        "hiredLabel": "Hired",
-        "hiredHeadline": "You're hired",
-        "hiredBody": "Congratulations. {org} will be in touch about your start date and onboarding.",
-        "rejectedLabel": "Not selected",
-        "rejectedHeadline": "Not moving forward",
-        "rejectedBody": "Thank you for your time. {org} decided not to continue with this application. Your profile stays on file for future roles.",
-        "withdrawnLabel": "Withdrawn",
-        "withdrawnHeadline": "Application withdrawn",
-        "withdrawnBody": "This application is closed. You can still apply to other open roles.",
-        "reviewLabel": "In review",
-        "reviewBody": "{org} has your application. You'll hear back here and by email when there's an update.",
-        "inProgressLabel": "In progress",
-        "firstStepBody": "{org} has your application and is reviewing it. You'll hear back here and by email.",
-        "laterStepBody": "{org} will reach out with next steps.",
-        "stepApplied": "Application received",
-        "stepScreening": "In review",
-        "stepInterview": "Interviewing",
-        "stepOffer": "Offer",
-        "stepHired": "Hired",
-        "appliedBody": "{org} has your application and is reviewing it. You'll hear back here and by email.",
-        "screeningBody": "{org} is looking at your application in more detail. You'll hear back here and by email.",
-        "interviewBody": "You're in the interviews. {org} will be in touch to schedule the next conversation or share an update.",
-        "offerBody": "{org} has sent you an offer. Read it below and reply when you're ready."
+        "orgFallback": "Команда",
+        "hiredLabel": "Найнято",
+        "hiredHeadline": "Вас найнято",
+        "hiredBody": "Вітаємо! Команда {org} зв’яжеться з вами щодо дати початку роботи та адаптації.",
+        "rejectedLabel": "Не обрано",
+        "rejectedHeadline": "Розгляд не продовжиться",
+        "rejectedBody": "Дякуємо за ваш час. Команда {org} вирішила не продовжувати розгляд цього відгуку. Ваш профіль збережеться для майбутніх вакансій.",
+        "withdrawnLabel": "Відкликано",
+        "withdrawnHeadline": "Відгук відкликано",
+        "withdrawnBody": "Цей відгук закрито. Ви все ще можете відгукуватися на інші відкриті вакансії.",
+        "reviewLabel": "На розгляді",
+        "reviewBody": "Команда {org} отримала ваш відгук. Ви отримаєте відповідь тут і електронною поштою, щойно з’явиться оновлення.",
+        "inProgressLabel": "У процесі",
+        "firstStepBody": "Команда {org} отримала ваш відгук і розглядає його. Відповідь надійде сюди й на електронну пошту.",
+        "laterStepBody": "Команда {org} повідомить вам про наступні кроки.",
+        "stepApplied": "Відгук отримано",
+        "stepScreening": "На розгляді",
+        "stepInterview": "Співбесіди",
+        "stepOffer": "Пропозиція",
+        "stepHired": "Найнято",
+        "appliedBody": "Команда {org} отримала ваш відгук і розглядає його. Відповідь надійде сюди й на електронну пошту.",
+        "screeningBody": "Команда {org} докладніше розглядає ваш відгук. Відповідь надійде сюди й на електронну пошту.",
+        "interviewBody": "Ви перейшли до етапу співбесід. Команда {org} зв’яжеться з вами, щоб запланувати наступну розмову або повідомити про зміни.",
+        "offerBody": "Команда {org} надіслала вам пропозицію. Перегляньте її нижче й надішліть відповідь, коли будете готові."
       }
     },
     "careerPage": {
       "builderLogic": {
-        "tooManyItems": "Keep this to {max} items or fewer.",
-        "tooLong": "Keep this under {max} characters.",
-        "invalid": "This value isn't valid.",
-        "onAccentContrast": "{tone} text on this colour is {ratio}:1. Buttons need 4.5:1 to be readable.",
+        "tooManyItems": "Додайте не більше ніж {max} елементів.",
+        "tooLong": "Скоротіть текст до {max} символів.",
+        "invalid": "Некоректне значення.",
+        "onAccentContrast": "Контраст тексту кольору {tone} на цьому тлі становить {ratio}:1. Щоб кнопки було добре видно, потрібне значення 4.5:1.",
         "tone": {
-          "white": "White",
-          "dark": "Dark"
+          "white": "Білий",
+          "dark": "Темний"
         },
-        "backgroundContrast": "This colour is {ratio}:1 against your background, so accent links and icons are hard to see."
+        "backgroundContrast": "Контраст цього кольору з тлом становить {ratio}:1, тому акцентні посилання та піктограми важко розгледіти."
       },
       "facets": {
-        "department": "Department",
-        "location": "Location",
-        "type": "Type",
-        "other": "Other"
+        "department": "Відділ",
+        "location": "Місце роботи",
+        "type": "Тип",
+        "other": "Інше"
       },
       "jobMeta": {
-        "location": "Location",
-        "workplace": "Workplace",
-        "employment": "Employment",
-        "department": "Department",
-        "experience": "Experience",
-        "compensation": "Compensation",
-        "perMonth": "/mo",
-        "perYear": "/yr",
-        "perHour": "/hr"
+        "location": "Місце роботи",
+        "workplace": "Формат роботи",
+        "employment": "Зайнятість",
+        "department": "Відділ",
+        "experience": "Досвід",
+        "compensation": "Оплата",
+        "perMonth": "/міс.",
+        "perYear": "/рік",
+        "perHour": "/год"
       },
       "templates": {
         "minimal": {
-          "label": "Minimal",
-          "blurb": "Clean type, just the essentials"
+          "label": "Мінімалістичний",
+          "blurb": "Лаконічний текст, лише головне"
         },
         "playful": {
-          "label": "Playful",
-          "blurb": "Colorful, friendly, high-energy"
+          "label": "Грайливий",
+          "blurb": "Яскравий, дружній, енергійний"
         },
         "ashby": {
           "label": "Ashby",
-          "blurb": "Structured, sidebar filters"
+          "blurb": "Структурований макет із фільтрами збоку"
         },
         "join": {
           "label": "Join",
-          "blurb": "Company profile tabs, job-board style"
+          "blurb": "Вкладки профілю компанії у стилі дошки вакансій"
         },
         "showcase": {
-          "label": "Showcase",
-          "blurb": "Editorial hero, stats, benefits, filterable jobs"
+          "label": "Вітрина",
+          "blurb": "Виразний вступний блок, статистика, переваги та фільтр вакансій"
         }
       },
       "social": {
-        "website": "Website"
+        "website": "Вебсайт"
       },
       "embed": {
-        "notice": "This content is embedded from another site. It stays off until you allow embeds.",
-        "allowEmbeds": "Allow embeds"
+        "notice": "Цей вміст вбудовано з іншого сайту. Він залишатиметься прихованим, доки ви не дозволите вбудований вміст.",
+        "allowEmbeds": "Дозволити вбудований вміст"
       },
       "fallbacks": {
-        "viewJobs": "View jobs",
-        "getInTouch": "Get in touch"
+        "viewJobs": "Переглянути вакансії",
+        "getInTouch": "Зв’язатися"
       },
       "widget": {
-        "searchJobs": "Search jobs",
-        "allDepartments": "All departments",
-        "noOpenRoles": "No open roles right now.",
-        "apply": "Apply",
-        "viewJob": "View job",
-        "remote": "Remote",
-        "hybrid": "Hybrid",
-        "onsite": "On-site",
-        "backToJobs": "Back to all jobs",
-        "applyTitle": "Apply — {title}",
-        "firstName": "First name",
-        "lastName": "Last name",
-        "email": "Email",
-        "submitApplication": "Submit application",
-        "openHostedForm": "Open hosted form",
-        "needsHostedForm": "This role asks for more details than this form can collect. Apply on the hosted form instead.",
-        "select": "Select…",
-        "phone": "Phone",
-        "headline": "Headline",
-        "location": "Location",
-        "resume": "Resume",
-        "website": "Website",
-        "coverLetter": "Cover letter",
-        "consentDefault": "By applying you agree that this company will process your application data to evaluate you for this role.",
-        "formLoadFailed": "Could not load the form. Use the hosted form instead.",
-        "submitting": "Submitting…",
-        "applicationReceived": "Application received",
-        "thanksForApplying": "Thanks for applying to {title}.",
-        "checkFields": "Check the highlighted fields and try again.",
-        "submitFailed": "Could not submit. Try the hosted form.",
-        "unsupportedResume": "Upload a PDF, DOC, DOCX, TXT, or JSON Resume.",
-        "networkError": "Network error. Try the hosted form.",
-        "openRole": "Open role",
-        "viewJobDetails": "View job details"
+        "searchJobs": "Пошук вакансій",
+        "allDepartments": "Усі відділи",
+        "noOpenRoles": "Зараз відкритих вакансій немає.",
+        "apply": "Відгукнутися",
+        "viewJob": "Переглянути вакансію",
+        "remote": "Дистанційно",
+        "hybrid": "Гібридний формат",
+        "onsite": "В офісі",
+        "backToJobs": "До всіх вакансій",
+        "applyTitle": "Відгук на вакансію «{title}»",
+        "firstName": "Ім’я",
+        "lastName": "Прізвище",
+        "email": "Електронна пошта",
+        "submitApplication": "Надіслати відгук",
+        "openHostedForm": "Відкрити повну форму",
+        "needsHostedForm": "Для цієї вакансії потрібні додаткові дані, яких не можна вказати в цій формі. Надішліть відгук через повну форму.",
+        "select": "Виберіть…",
+        "phone": "Телефон",
+        "headline": "Заголовок профілю",
+        "location": "Місце проживання",
+        "resume": "Резюме",
+        "website": "Вебсайт",
+        "coverLetter": "Супровідний лист",
+        "consentDefault": "Надсилаючи відгук, ви погоджуєтеся на обробку компанією даних вашої заявки для оцінювання вашої кандидатури на цю посаду.",
+        "formLoadFailed": "Не вдалося завантажити форму. Скористайтеся повною формою.",
+        "submitting": "Надсилання…",
+        "applicationReceived": "Відгук отримано",
+        "thanksForApplying": "Дякуємо за відгук на вакансію «{title}».",
+        "checkFields": "Перевірте виділені поля й спробуйте ще раз.",
+        "submitFailed": "Не вдалося надіслати. Скористайтеся повною формою.",
+        "unsupportedResume": "Завантажте резюме у форматі PDF, DOC, DOCX, TXT або JSON Resume.",
+        "networkError": "Помилка мережі. Скористайтеся повною формою.",
+        "openRole": "Відкрита вакансія",
+        "viewJobDetails": "Переглянути деталі вакансії"
       }
     },
     "interviews": {
       "types": {
-        "screening": "Screening",
-        "cultureFit": "Culture fit",
-        "technical": "Technical",
-        "onsite": "Onsite",
-        "finalRound": "Final round"
+        "screening": "Попередній відбір",
+        "cultureFit": "Відповідність команді",
+        "technical": "Технічна співбесіда",
+        "onsite": "В офісі",
+        "finalRound": "Фінальний етап"
       },
       "modes": {
-        "video": "Video",
-        "phone": "Phone",
-        "onsite": "Onsite"
+        "video": "Відеодзвінок",
+        "phone": "Телефон",
+        "onsite": "В офісі"
       },
       "typeTitles": {
-        "screening": "Screening interview",
-        "cultureFit": "Culture fit interview",
-        "technical": "Technical interview",
-        "onsite": "On-site interview",
-        "final": "Final interview",
-        "fallback": "Interview"
+        "screening": "Співбесіда для попереднього відбору",
+        "cultureFit": "Співбесіда на відповідність команді",
+        "technical": "Технічна співбесіда",
+        "onsite": "Співбесіда в офісі",
+        "final": "Фінальна співбесіда",
+        "fallback": "Співбесіда"
       },
       "modeTitles": {
-        "video": "Video call",
-        "phone": "Phone call",
-        "onsite": "On-site"
+        "video": "Відеодзвінок",
+        "phone": "Телефонний дзвінок",
+        "onsite": "В офісі"
       }
     },
     "pipeline": {
       "stageEditor": {
         "swatches": {
-          "sky": "Sky",
-          "lavender": "Lavender",
-          "amber": "Amber",
-          "mint": "Mint",
-          "teal": "Teal",
-          "rose": "Rose",
-          "pink": "Pink",
-          "stone": "Stone"
+          "sky": "Небесний",
+          "lavender": "Лавандовий",
+          "amber": "Бурштиновий",
+          "mint": "М’ятний",
+          "teal": "Бірюзовий",
+          "rose": "Рожевий",
+          "pink": "Малиновий",
+          "stone": "Сірий"
         },
         "kindDescriptions": {
-          "applied": "New applications wait here for a first look.",
-          "screening": "Early review: résumé checks and short phone screens.",
-          "interview": "Candidates are in interviews or assessments.",
-          "offer": "An offer is being prepared, sent or negotiated.",
-          "hired": "An outcome. Candidates here are marked as hired.",
-          "rejected": "An outcome. Candidates here are marked as rejected.",
-          "withdrawn": "An outcome. The candidate has dropped out.",
-          "custom": "Any other step. Candidates stay active while they are here."
+          "applied": "Тут на вас чекають нові відгуки, щоб ви могли переглянути їх уперше.",
+          "screening": "Початковий розгляд: перевірка резюме та короткі телефонні співбесіди.",
+          "interview": "Кандидати проходять співбесіди або оцінювання.",
+          "offer": "Пропозицію готують, надсилають або обговорюють.",
+          "hired": "Результат найму. Кандидати на цьому етапі позначені як найняті.",
+          "rejected": "Результат розгляду. Кандидати на цьому етапі позначені як відхилені.",
+          "withdrawn": "Результат розгляду. Кандидат припинив участь у відборі.",
+          "custom": "Будь-який інший етап. Кандидати на ньому залишаються активними."
         },
         "outcomeExplanations": {
-          "hired": "Counts as a hire. Moving a candidate here marks them hired and closes the application.",
-          "rejected": "Counts as a rejection. Moving a candidate here marks them rejected and closes the application.",
-          "withdrawn": "Counts as a withdrawal. Moving a candidate here marks them withdrawn and closes the application."
+          "hired": "Зараховується як найм. Переміщення кандидата сюди позначає його як найнятого та закриває відгук.",
+          "rejected": "Зараховується як відмова. Переміщення кандидата сюди позначає його як відхиленого та закриває відгук.",
+          "withdrawn": "Зараховується як відкликання. Переміщення кандидата сюди позначає відгук як відкликаний і закриває його."
         },
-        "candidateCount": "{count, plural, one {# application} other {# applications}}",
-        "shapeNoActiveStage": "A pipeline needs at least one active stage that is not hired, rejected or withdrawn, so new candidates have somewhere to enter.",
-        "shapeDuplicateName": "Stage name \"{name}\" is used more than once. Stage names must be unique.",
-        "shapeEmptyName": "Stage names cannot be empty.",
-        "nameEmpty": "Enter a stage name.",
-        "nameTooLong": "Stage names can be {max} characters or fewer.",
-        "nameDuplicate": "Another active stage is already named \"{name}\". Stage names must be unique.",
-        "kindChangeNeedsMerge": "{count, plural, one {# application holds this stage. Moving them to or from an outcome needs a merge, so archive the stage and merge into a stage of the same kind.} other {# applications hold this stage. Moving them to or from an outcome needs a merge, so archive the stage and merge into a stage of the same kind.}}",
-        "kindLockedOutcome": "Candidates hold this outcome. Archive the stage with a merge to change it.",
-        "kindLockedActive": "Outcome kinds are locked while candidates are here. Archive the stage with a merge to make one.",
-        "archiveBlockedOutcome": "{count, plural, one {# application would need} other {# applications would need}} another {kind} stage to move to, so their outcome stays the same. Add one first.",
-        "archiveBlockedActive": "{count, plural, one {# application needs} other {# applications need}} another active stage to move to. Add one first.",
-        "mergeMessage": "{count, plural, one {# application will move to {target}. History is kept.} other {# applications will move to {target}. History is kept.}}",
-        "beforeStage": "Before {name}",
-        "atTheEnd": "At the end",
-        "reorderAnnouncement": "Moved {name} to position {position} of {total}.",
-        "stageFallback": "stage",
-        "loadFailed": "The stages could not be loaded. Try again.",
-        "saveFailed": "The pipeline could not be updated. Try again.",
-        "reorderFailedToast": "Stage order was not saved. The previous order is back.",
-        "conflict": "This pipeline changed. Reloaded.",
-        "added": "Added {name}."
+        "candidateCount": "{count, plural, one {# відгук} other {# відгуків}}",
+        "shapeNoActiveStage": "У воронці має бути принаймні один активний етап, окрім «Найнято», «Відхилено» та «Відкликано», щоб нові кандидати могли розпочати відбір.",
+        "shapeDuplicateName": "Назва етапу «{name}» використовується кілька разів. Назви етапів мають бути унікальними.",
+        "shapeEmptyName": "Назви етапів не можуть бути порожніми.",
+        "nameEmpty": "Уведіть назву етапу.",
+        "nameTooLong": "Назва етапу має містити не більше ніж {max} символів.",
+        "nameDuplicate": "Інший активний етап уже має назву «{name}». Назви етапів мають бути унікальними.",
+        "kindChangeNeedsMerge": "{count, plural, one {# відгук перебуває на цьому етапі. Перехід до етапу з результатом або з нього потребує об’єднання. Архівуйте етап і об’єднайте його з етапом такого самого типу.} other {# відгуків перебувають на цьому етапі. Перехід до етапу з результатом або з нього потребує об’єднання. Архівуйте етап і об’єднайте його з етапом такого самого типу.}}",
+        "kindLockedOutcome": "На цьому етапі є кандидати. Щоб змінити його тип, заархівуйте етап з об’єднанням.",
+        "kindLockedActive": "Поки на етапі є кандидати, його тип результату не можна змінити. Щоб змінити тип, заархівуйте етап з об’єднанням.",
+        "archiveBlockedOutcome": "{count, plural, one {# відгук потрібно} other {# відгуків потрібно}} перемістити на інший етап типу {kind}, щоб зберегти результат розгляду. Спершу додайте такий етап.",
+        "archiveBlockedActive": "{count, plural, one {# відгук потрібно} other {# відгуків потрібно}} перемістити на інший активний етап. Спершу додайте його.",
+        "mergeMessage": "{count, plural, one {# відгук буде переміщено на етап «{target}». Історію збережено.} other {# відгуків буде переміщено на етап «{target}». Історію збережено.}}",
+        "beforeStage": "Перед етапом «{name}»",
+        "atTheEnd": "Наприкінці",
+        "reorderAnnouncement": "Етап «{name}» переміщено на позицію {position} із {total}.",
+        "stageFallback": "етап",
+        "loadFailed": "Не вдалося завантажити етапи. Спробуйте ще раз.",
+        "saveFailed": "Не вдалося оновити воронку найму. Спробуйте ще раз.",
+        "reorderFailedToast": "Не вдалося зберегти порядок етапів. Відновлено попередній порядок.",
+        "conflict": "Воронку найму змінено. Дані оновлено.",
+        "added": "Додано: {name}."
       },
       "stageKinds": {
-        "applied": "Applied",
-        "screening": "Screening",
-        "interview": "Interview",
-        "offer": "Offer",
-        "hired": "Hired",
-        "rejected": "Rejected",
-        "withdrawn": "Withdrawn",
-        "custom": "Custom"
+        "applied": "Відгук подано",
+        "screening": "Попередній відбір",
+        "interview": "Співбесіда",
+        "offer": "Пропозиція",
+        "hired": "Найнято",
+        "rejected": "Відхилено",
+        "withdrawn": "Відкликано",
+        "custom": "Власний етап"
       },
       "board": {
-        "thrownFailure": "Something went wrong and the change was not saved. Please try again.",
-        "fallbackFailure": "The change was not saved. Please try again.",
-        "cancelled": "{count, plural, one {# queued change was not applied because the one before it failed. The board has been refreshed.} other {# queued changes were not applied because the one before them failed. The board has been refreshed.}}",
-        "successMoved": "{subject} moved to {stage}.",
-        "successBulkMoved": "{count, plural, one {# application moved to {stage}.} other {# applications moved to {stage}.}}",
-        "successStatus": "{count, plural, one {Status updated for # application.} other {Status updated for # applications.}}",
-        "warningStatus": "Status updated. {warning}",
-        "warningStage": "Stage updated. {warning}",
-        "candidateCount": "{count, plural, one {# application} other {# applications}}",
-        "movedToast": "Moved to {stage}",
-        "emailCandidateAction": "Email candidate",
-        "emailCandidateSent": "Update emailed to {subject}.",
-        "emailCandidateFailed": "Couldn't email the candidate."
+        "thrownFailure": "Щось пішло не так, і зміни не збережено. Спробуйте ще раз.",
+        "fallbackFailure": "Зміни не збережено. Спробуйте ще раз.",
+        "cancelled": "{count, plural, one {# зміна в черзі не застосована, оскільки не вдалося застосувати попередню. Дошку оновлено.} other {# змін у черзі не застосовано, оскільки не вдалося застосувати попередню. Дошку оновлено.}}",
+        "successMoved": "{subject} переміщено на етап «{stage}».",
+        "successBulkMoved": "{count, plural, one {# відгук переміщено на етап «{stage}».} other {# відгуків переміщено на етап «{stage}».}}",
+        "successStatus": "{count, plural, one {Статус # відгуку оновлено.} other {Статус # відгуків оновлено.}}",
+        "warningStatus": "Статус оновлено. {warning}",
+        "warningStage": "Етап оновлено. {warning}",
+        "candidateCount": "{count, plural, one {# відгук} other {# відгуків}}",
+        "movedToast": "Переміщено на етап «{stage}»",
+        "emailCandidateAction": "Написати кандидату",
+        "emailCandidateSent": "Оновлення надіслано електронною поштою: {subject}.",
+        "emailCandidateFailed": "Не вдалося надіслати листа кандидату."
       },
       "confirmation": {
-        "hireTitle": "Hire {count, plural, one {# application} other {# applications}}?",
-        "rejectTitle": "Reject {count, plural, one {# application} other {# applications}}?",
-        "hireDescription": "All {count, plural, one {# selected application} other {# selected applications}} will be marked as hired.",
-        "rejectDescription": "All {count, plural, one {# selected application} other {# selected applications}} will be marked as rejected. Candidates may be notified depending on your stage emails.",
-        "hireConfirm": "Hire {count, plural, one {# application} other {# applications}}",
-        "rejectConfirm": "Reject {count, plural, one {# application} other {# applications}}",
-        "hireSingleTitle": "Mark {name}’s application for {job} as hired?",
-        "hireSingleDescription": "The application is marked as hired and {name}’s other open applications are withdrawn.",
-        "reactivateTitle": "Reactivate {count, plural, one {# application} other {# applications}}?",
-        "reactivateDescription": "{count, plural, one {The selected application returns} other {The # selected applications return}} to an open stage. Candidates are not emailed.",
-        "reactivateSingleTitle": "Reactivate {name}’s application for {job}?",
-        "reactivateSingleDescription": "It returns to an open stage of the pipeline. You can reject it again later.",
-        "reactivateConfirm": "Reactivate",
-        "withdrawTitle": "Mark {count, plural, one {# application} other {# applications}} as withdrawn?",
-        "withdrawDescription": "{count, plural, one {The selected application is} other {The # selected applications are}} closed as withdrawn. No rejection email is sent.",
-        "withdrawSingleTitle": "Mark {name}’s application for {job} as withdrawn?",
-        "withdrawSingleDescription": "The candidate withdrew. No rejection email is sent.",
-        "withdrawConfirm": "Mark withdrawn",
-        "hireSingleConfirm": "Mark as hired"
+        "hireTitle": "Найняти {count, plural, one {# кандидата} other {# кандидатів}}?",
+        "rejectTitle": "Відхилити {count, plural, one {# відгук} other {# відгуків}}?",
+        "hireDescription": "Усі {count, plural, one {# вибраного кандидата} other {# вибраних кандидатів}} буде позначено як найнятих.",
+        "rejectDescription": "Усі {count, plural, one {# вибраний відгук} other {# вибраних відгуків}} буде позначено як відхилені. Кандидати можуть отримати сповіщення залежно від налаштувань листів для етапу.",
+        "hireConfirm": "Найняти {count, plural, one {# кандидата} other {# кандидатів}}",
+        "rejectConfirm": "Відхилити {count, plural, one {# відгук} other {# відгуків}}",
+        "hireSingleTitle": "Позначити кандидата {name} як найнятого на вакансію {job}?",
+        "hireSingleDescription": "Кандидата {name} буде позначено як найнятого, а його інші відкриті відгуки — відкликано.",
+        "reactivateTitle": "Поновити {count, plural, one {# відгук} other {# відгуків}}?",
+        "reactivateDescription": "{count, plural, one {Вибраний відгук повернеться} other {# вибраних відгуків повернуться}} на відкритий етап. Кандидати не отримають листа.",
+        "reactivateSingleTitle": "Поновити відгук кандидата {name} на вакансію {job}?",
+        "reactivateSingleDescription": "Відгук повернеться на відкритий етап воронки. Пізніше його знову можна буде відхилити.",
+        "reactivateConfirm": "Поновити",
+        "withdrawTitle": "Позначити {count, plural, one {# відгук} other {# відгуків}} як відкликані?",
+        "withdrawDescription": "{count, plural, one {Вибраний відгук закриється зі статусом «Відкликано»} other {# вибраних відгуків закриються зі статусом «Відкликано»}}. Листа про відмову не буде надіслано.",
+        "withdrawSingleTitle": "Позначити відгук кандидата {name} на вакансію {job} як відкликаний?",
+        "withdrawSingleDescription": "Кандидат відкликав відгук. Листа про відмову не буде надіслано.",
+        "withdrawConfirm": "Позначити як відкликані",
+        "hireSingleConfirm": "Позначити як найнятого"
       },
       "stages": {
-        "applied": "Applied",
-        "screening": "Screening",
-        "interview": "Interview",
-        "offer": "Offer",
-        "hired": "Hired",
-        "rejected": "Rejected"
+        "applied": "Відгук подано",
+        "screening": "Попередній відбір",
+        "interview": "Співбесіда",
+        "offer": "Пропозиція",
+        "hired": "Найнято",
+        "rejected": "Відхилено"
       }
     },
     "reports": {
       "funnelStages": {
-        "applied": "Applied",
-        "screening": "Screening",
-        "interview": "Interview",
-        "offer": "Offer",
-        "hired": "Hired"
+        "applied": "Відгук подано",
+        "screening": "Попередній відбір",
+        "interview": "Співбесіда",
+        "offer": "Пропозиція",
+        "hired": "Найнято"
       },
       "timeToHireBuckets": {
-        "upTo14Days": "0–14 days",
-        "days15To30": "15–30 days",
-        "days31To60": "31–60 days",
-        "days61To90": "61–90 days",
-        "over90Days": "Over 90 days"
+        "upTo14Days": "0–14 днів",
+        "days15To30": "15–30 днів",
+        "days31To60": "31–60 днів",
+        "days61To90": "61–90 днів",
+        "over90Days": "Понад 90 днів"
       }
     },
     "legal": {
       "pageTitles": {
-        "privacyPolicy": "Privacy Policy",
-        "termsOfService": "Terms of Service",
-        "cookiePolicy": "Cookie Policy",
-        "candidateNotice": "Candidate Privacy Notice",
-        "aiTransparencyNotice": "AI Transparency Notice"
+        "privacyPolicy": "Політика конфіденційності",
+        "termsOfService": "Умови використання",
+        "cookiePolicy": "Політика щодо файлів cookie",
+        "candidateNotice": "Повідомлення про конфіденційність даних кандидатів",
+        "aiTransparencyNotice": "Повідомлення про використання ШІ"
       }
     },
     "review": {
       "queueAction": {
-        "interviewFeedback": "Interview feedback",
-        "resumeReview": "Resume review",
-        "requestedFeedback": "Feedback requested"
+        "interviewFeedback": "Відгук про співбесіду",
+        "resumeReview": "Перевірка резюме",
+        "requestedFeedback": "Запит на відгук"
       }
     },
     "rejectionReasons": {
       "dialogCopy": {
-        "rejectOne": "Reject {name}?",
-        "rejectMany": "{count, plural, one {Reject # application?} other {Reject # applications?}}",
-        "appliesTo": "Applies to {job}.",
-        "allFor": "All for {job}.",
-        "acrossJobs": "Across {count} jobs.",
-        "confirmOne": "Reject candidate",
-        "confirmMany": "{count, plural, one {Reject # application} other {Reject # applications}}",
-        "successOne": "{name} rejected.",
-        "successMany": "{count, plural, one {# application rejected.} other {# applications rejected.}}"
+        "rejectOne": "Відхилити кандидата {name}?",
+        "rejectMany": "{count, plural, one {Відхилити # відгук?} other {Відхилити # відгуків?}}",
+        "appliesTo": "Стосується вакансії {job}.",
+        "allFor": "Усі — для вакансії {job}.",
+        "acrossJobs": "Для {count} вакансій.",
+        "confirmOne": "Відхилити кандидата",
+        "confirmMany": "{count, plural, one {Відхилити # відгук} other {Відхилити # відгуків}}",
+        "successOne": "Кандидата {name} відхилено.",
+        "successMany": "{count, plural, one {# відгук відхилено.} other {# відгуків відхилено.}}"
       }
     },
     "mailbox": {
       "filters": {
-        "all": "All",
-        "needsReply": "Needs reply",
-        "replies": "Replies",
-        "unassigned": "Unassigned",
-        "unread": "Unread",
-        "candidates": "Candidates",
-        "assigned": "Assigned",
-        "assignedToMe": "Assigned to me",
-        "archived": "Archived"
+        "all": "Усі",
+        "needsReply": "Потребує відповіді",
+        "replies": "Відповіді",
+        "unassigned": "Не призначено",
+        "unread": "Непрочитані",
+        "candidates": "Кандидати",
+        "assigned": "Призначені",
+        "assignedToMe": "Призначені мені",
+        "archived": "В архіві"
       },
-      "unknownSender": "Unknown sender"
+      "unknownSender": "Невідомий відправник"
     },
     "emailOutbox": {
       "kinds": {
-        "pipelineStage": "Stage update",
-        "pipelineRejected": "Rejection",
-        "interviewScheduled": "Interview invitation",
-        "interviewRescheduled": "Interview rescheduled",
-        "interviewCanceled": "Interview canceled",
-        "offerExtended": "Offer",
-        "offerWithdrawn": "Offer withdrawn",
-        "applicationReceivedCandidate": "Application confirmation",
-        "applicationReceivedRecruiter": "Recruiter notification",
-        "nativeSignatureInvitation": "Signature request",
-        "nativeSignatureOtp": "Signature code",
-        "reportScheduled": "Scheduled report",
-        "automationEmail": "Automation email",
-        "offerReminder": "Offer reminder",
-        "candidateBulk": "Message to candidate"
+        "pipelineStage": "Оновлення етапу",
+        "pipelineRejected": "Відмова кандидату",
+        "interviewScheduled": "Запрошення на співбесіду",
+        "interviewRescheduled": "Перенесення співбесіди",
+        "interviewCanceled": "Скасування співбесіди",
+        "offerExtended": "Пропозиція",
+        "offerWithdrawn": "Відкликання пропозиції",
+        "applicationReceivedCandidate": "Підтвердження отримання відгуку",
+        "applicationReceivedRecruiter": "Сповіщення рекрутеру",
+        "nativeSignatureInvitation": "Запит на підпис",
+        "nativeSignatureOtp": "Код підписання",
+        "reportScheduled": "Запланований звіт",
+        "automationEmail": "Лист автоматизації",
+        "offerReminder": "Нагадування про пропозицію",
+        "candidateBulk": "Повідомлення кандидату"
       },
       "summary": {
-        "applicationFallback": "Application",
-        "roleFallback": "the job",
-        "interviewFallback": "Interview",
-        "stageFallback": "a new stage",
-        "stageMoved": "{job}: moved to {stage}",
-        "notMovingForward": "{job}: not moving forward",
+        "applicationFallback": "Відгук",
+        "roleFallback": "вакансія",
+        "interviewFallback": "співбесіда",
+        "stageFallback": "новий етап",
+        "stageMoved": "{job}: переміщено на етап «{stage}»",
+        "notMovingForward": "{job}: розгляд не продовжиться",
         "interviewWithTime": "{job}, {when}",
-        "offerFor": "Offer for {job}",
-        "offerWithdrawn": "Offer withdrawn for {job}",
-        "applicationFor": "Application for {job}",
-        "documentFallback": "Document to sign",
-        "signingCode": "One-time signing code"
+        "offerFor": "Пропозиція щодо вакансії {job}",
+        "offerWithdrawn": "Пропозицію щодо вакансії {job} відкликано",
+        "applicationFor": "Відгук на вакансію {job}",
+        "documentFallback": "Документ для підписання",
+        "signingCode": "Одноразовий код підписання"
       },
       "salaryPeriod": {
-        "annual": "/ year",
-        "monthly": "/ month"
+        "annual": "/ рік",
+        "monthly": "/ місяць"
       }
     },
     "emailTemplates": {
       "variables": {
-        "candidateFirstName": "Candidate first name",
-        "candidateLastName": "Candidate last name",
-        "candidateFullName": "Candidate full name",
-        "jobTitle": "Job title",
-        "stageName": "Current stage",
-        "interviewDate": "Interview date",
-        "interviewTime": "Interview time",
-        "interviewLocation": "Interview location or link",
-        "interviewDuration": "Interview duration",
-        "interviewerName": "Interviewer name",
-        "offerSalary": "Offer salary",
-        "offerExpiry": "Offer respond-by date",
-        "offerStartDate": "Offer start date",
-        "offerUrl": "Offer review link",
-        "companyName": "Company name",
-        "portalLink": "Candidate portal link",
-        "bookingLink": "Candidate booking link",
-        "senderName": "Your name",
-        "offerTitle": "Offer job title",
-        "offerEquity": "Offer equity",
-        "offerNotes": "Offer notes",
-        "meetingLink": "Meeting link"
+        "candidateFirstName": "Ім’я кандидата",
+        "candidateLastName": "Прізвище кандидата",
+        "candidateFullName": "Повне ім’я кандидата",
+        "jobTitle": "Назва вакансії",
+        "stageName": "Поточний етап",
+        "interviewDate": "Дата співбесіди",
+        "interviewTime": "Час співбесіди",
+        "interviewLocation": "Місце або посилання на співбесіду",
+        "interviewDuration": "Тривалість співбесіди",
+        "interviewerName": "Ім’я інтерв’юера",
+        "offerSalary": "Зарплата у пропозиції",
+        "offerExpiry": "Кінцева дата відповіді на пропозицію",
+        "offerStartDate": "Дата початку роботи за пропозицією",
+        "offerUrl": "Посилання для перегляду пропозиції",
+        "companyName": "Назва компанії",
+        "portalLink": "Посилання на портал кандидата",
+        "bookingLink": "Посилання для запису кандидата",
+        "senderName": "Ваше ім’я",
+        "offerTitle": "Назва посади у пропозиції",
+        "offerEquity": "Частка у власності компанії у пропозиції",
+        "offerNotes": "Нотатки до пропозиції",
+        "meetingLink": "Посилання на зустріч"
       },
       "groups": {
-        "candidate": "Candidate",
-        "job": "Job",
-        "interview": "Interview",
-        "offer": "Offer",
-        "workspace": "Workspace"
+        "candidate": "Кандидат",
+        "job": "Вакансія",
+        "interview": "Співбесіда",
+        "offer": "Пропозиція",
+        "workspace": "Робочий простір"
       },
       "samples": {
-        "jobTitle": "Senior Frontend Engineer",
-        "stageName": "Technical Interview",
-        "interviewDate": "Tuesday, July 8",
-        "interviewTime": "10:00 AM PST",
-        "interviewLocation": "Video call",
-        "offerSalary": "$140,000 / yr",
-        "offerExpiry": "July 12, 2026",
-        "senderName": "Your name"
+        "jobTitle": "Старший інженер фронтенду",
+        "stageName": "Технічна співбесіда",
+        "interviewDate": "Вівторок, 8 липня",
+        "interviewTime": "10:00 за тихоокеанським часом",
+        "interviewLocation": "Відеодзвінок",
+        "offerSalary": "$140 000 / рік",
+        "offerExpiry": "12 липня 2026 року",
+        "senderName": "Ваше ім’я"
       }
     },
     "emailDelivery": {
-      "candidateEmail": "candidate email",
-      "interviewEmail": "interview email"
+      "candidateEmail": "адреса кандидата",
+      "interviewEmail": "лист про співбесіду"
     },
     "ai": {
       "modelSource": {
-        "builtin": "Built-in list (offline)",
-        "updated": "Updated from models.dev",
-        "updatedJustNow": "Updated from models.dev · just now",
-        "updatedMinutesAgo": "Updated from models.dev · {count} min ago",
-        "updatedHoursAgo": "Updated from models.dev · {count} h ago",
-        "updatedDaysAgo": "Updated from models.dev · {count} d ago"
+        "builtin": "Вбудований список (офлайн)",
+        "updated": "Оновлено з models.dev",
+        "updatedJustNow": "Оновлено з models.dev · щойно",
+        "updatedMinutesAgo": "Оновлено з models.dev · {count} хв тому",
+        "updatedHoursAgo": "Оновлено з models.dev · {count} год тому",
+        "updatedDaysAgo": "Оновлено з models.dev · {count} дн. тому"
       },
       "providers": {
         "openai": {
-          "tagline": "GPT models, direct from OpenAI.",
-          "baseUrlHelp": "Only needed for a proxy or gateway; it must be a https host that this provider allows.",
-          "apiKeyHint": "Create a secret key at platform.openai.com/api-keys."
+          "tagline": "Моделі GPT безпосередньо від OpenAI.",
+          "baseUrlHelp": "Потрібно лише для проксі або шлюзу; використовуйте HTTPS-хост, дозволений цим постачальником.",
+          "apiKeyHint": "Створіть секретний ключ на platform.openai.com/api-keys."
         },
         "anthropic": {
-          "tagline": "Claude models, direct from Anthropic.",
-          "baseUrlHelp": "Only needed for a proxy or gateway; it must be a https host that this provider allows.",
-          "apiKeyHint": "Create a key at console.anthropic.com."
+          "tagline": "Моделі Claude безпосередньо від Anthropic.",
+          "baseUrlHelp": "Потрібно лише для проксі або шлюзу; використовуйте HTTPS-хост, дозволений цим постачальником.",
+          "apiKeyHint": "Створіть ключ на console.anthropic.com."
         },
         "google": {
-          "tagline": "Gemini models from Google AI Studio.",
-          "baseUrlHelp": "Only needed for a proxy or gateway; it must be a https host that this provider allows.",
-          "apiKeyHint": "Create a key at aistudio.google.com."
+          "tagline": "Моделі Gemini від Google AI Studio.",
+          "baseUrlHelp": "Потрібно лише для проксі або шлюзу; використовуйте HTTPS-хост, дозволений цим постачальником.",
+          "apiKeyHint": "Створіть ключ на aistudio.google.com."
         },
         "xai": {
-          "tagline": "Grok models from xAI.",
-          "baseUrlHelp": "Only needed for a proxy or gateway; it must be a https host that this provider allows.",
-          "apiKeyHint": "Create a key at console.x.ai."
+          "tagline": "Моделі Grok від xAI.",
+          "baseUrlHelp": "Потрібно лише для проксі або шлюзу; використовуйте HTTPS-хост, дозволений цим постачальником.",
+          "apiKeyHint": "Створіть ключ на console.x.ai."
         },
         "openrouter": {
-          "tagline": "One key, hundreds of models (including free).",
-          "baseUrlHelp": "Only needed for a proxy or gateway; it must be a https host that this provider allows.",
-          "apiKeyHint": "One key routes to hundreds of models (incl. free). Create it at openrouter.ai/keys."
+          "tagline": "Один ключ — сотні моделей, зокрема безкоштовні.",
+          "baseUrlHelp": "Потрібно лише для проксі або шлюзу; використовуйте HTTPS-хост, дозволений цим постачальником.",
+          "apiKeyHint": "Один ключ надає доступ до сотень моделей, зокрема безкоштовних. Створіть його на openrouter.ai/keys."
         },
         "groq": {
-          "tagline": "Very fast open-weight models on Groq.",
-          "baseUrlHelp": "Only needed for a proxy or gateway; it must be a https host that this provider allows.",
-          "apiKeyHint": "Create a key at console.groq.com/keys."
+          "tagline": "Дуже швидкі моделі з відкритою вагою на Groq.",
+          "baseUrlHelp": "Потрібно лише для проксі або шлюзу; використовуйте HTTPS-хост, дозволений цим постачальником.",
+          "apiKeyHint": "Створіть ключ на console.groq.com/keys."
         },
         "deepseek": {
-          "tagline": "DeepSeek chat and reasoning models.",
-          "baseUrlHelp": "Only needed for a proxy or gateway; it must be a https host that this provider allows.",
-          "apiKeyHint": "Create a key at platform.deepseek.com."
+          "tagline": "Моделі DeepSeek для чату й логічних міркувань.",
+          "baseUrlHelp": "Потрібно лише для проксі або шлюзу; використовуйте HTTPS-хост, дозволений цим постачальником.",
+          "apiKeyHint": "Створіть ключ на platform.deepseek.com."
         },
         "mistral": {
-          "tagline": "Mistral Large, Medium and Small.",
-          "baseUrlHelp": "Only needed for a proxy or gateway; it must be a https host that this provider allows.",
-          "apiKeyHint": "Create a key at console.mistral.ai."
+          "tagline": "Моделі Mistral Large, Medium і Small.",
+          "baseUrlHelp": "Потрібно лише для проксі або шлюзу; використовуйте HTTPS-хост, дозволений цим постачальником.",
+          "apiKeyHint": "Створіть ключ на console.mistral.ai."
         },
         "togetherai": {
-          "tagline": "Open-weight models hosted on Together AI.",
-          "baseUrlHelp": "Only needed for a proxy or gateway; it must be a https host that this provider allows.",
-          "apiKeyHint": "Create a key at api.together.ai."
+          "tagline": "Моделі з відкритою вагою, розміщені на Together AI.",
+          "baseUrlHelp": "Потрібно лише для проксі або шлюзу; використовуйте HTTPS-хост, дозволений цим постачальником.",
+          "apiKeyHint": "Створіть ключ на api.together.ai."
         },
         "fireworks": {
-          "tagline": "Fast open-weight models on Fireworks AI.",
-          "baseUrlHelp": "Only needed for a proxy or gateway; it must be a https host that this provider allows.",
-          "apiKeyHint": "Create a key at fireworks.ai."
+          "tagline": "Швидкі моделі з відкритою вагою на Fireworks AI.",
+          "baseUrlHelp": "Потрібно лише для проксі або шлюзу; використовуйте HTTPS-хост, дозволений цим постачальником.",
+          "apiKeyHint": "Створіть ключ на fireworks.ai."
         },
         "cerebras": {
-          "tagline": "Very low-latency inference on Cerebras.",
-          "baseUrlHelp": "Only needed for a proxy or gateway; it must be a https host that this provider allows.",
-          "apiKeyHint": "Create a key at cloud.cerebras.ai."
+          "tagline": "Інференс із дуже малою затримкою на Cerebras.",
+          "baseUrlHelp": "Потрібно лише для проксі або шлюзу; використовуйте HTTPS-хост, дозволений цим постачальником.",
+          "apiKeyHint": "Створіть ключ на cloud.cerebras.ai."
         },
         "azure": {
-          "tagline": "OpenAI models deployed in your Azure resource.",
-          "baseUrlHelp": "Your Azure resource endpoint, e.g. https://my-resource.openai.azure.com/openai/v1. The model field is your deployment name. Append ?api-version=… only if you use a dated API.",
-          "apiKeyHint": "Copy a key from your Azure OpenAI resource (Keys and Endpoint)."
+          "tagline": "Моделі OpenAI, розгорнуті у вашому ресурсі Azure.",
+          "baseUrlHelp": "Кінцева адреса вашого ресурсу Azure, наприклад https://my-resource.openai.azure.com/openai/v1. У полі моделі вкажіть назву розгортання. Додавайте ?api-version=… лише для версійованого API.",
+          "apiKeyHint": "Скопіюйте ключ зі свого ресурсу Azure OpenAI (Keys and Endpoint)."
         },
         "ollama": {
-          "tagline": "Models running locally with Ollama. No key needed.",
-          "baseUrlHelp": "Ollama listens on http://localhost:11434/v1. Local and LAN addresses need HARLY_ALLOW_LOCAL_LLM=1 on the server.",
-          "apiKeyHint": "No key needed. Install Ollama and pull a model."
+          "tagline": "Моделі, що працюють локально в Ollama. Ключ не потрібен.",
+          "baseUrlHelp": "Ollama використовує адресу http://localhost:11434/v1. Щоб дозволити локальні та LAN-адреси, задайте HARLY_ALLOW_LOCAL_LLM=1 на сервері.",
+          "apiKeyHint": "Ключ не потрібен. Установіть Ollama та завантажте модель."
         },
         "openai-compatible": {
-          "tagline": "Any OpenAI-compatible API: LiteLLM, vLLM, LM Studio, a gateway.",
-          "baseUrlHelp": "Base URL of the /v1 API. Public hosts must use https. Local and LAN addresses (LM Studio, vLLM) need HARLY_ALLOW_LOCAL_LLM=1 on the server.",
-          "apiKeyHint": "Optional. Leave blank if your server needs no key."
+          "tagline": "Будь-який API, сумісний з OpenAI: LiteLLM, vLLM, LM Studio або шлюз.",
+          "baseUrlHelp": "Базова адреса API /v1. Для публічних хостів використовуйте HTTPS. Для локальних і LAN-адрес (LM Studio, vLLM) задайте HARLY_ALLOW_LOCAL_LLM=1 на сервері.",
+          "apiKeyHint": "Необов’язково. Залиште поле порожнім, якщо сервер не потребує ключа."
         }
       }
     },
@@ -12242,534 +12242,534 @@
       "webhooks": {
         "groups": {
           "application": {
-            "label": "Applications",
-            "description": "Candidates applying and moving through the pipeline."
+            "label": "Відгуки",
+            "description": "Подання відгуків кандидатами та їхній рух воронкою найму."
           },
           "candidate": {
-            "label": "Candidates",
-            "description": "Candidate profiles and referrals."
+            "label": "Кандидати",
+            "description": "Профілі кандидатів і рекомендації."
           },
           "interview": {
-            "label": "Interviews",
-            "description": "Scheduling and outcomes."
+            "label": "Співбесіди",
+            "description": "Планування та результати."
           },
           "task": {
-            "label": "Tasks",
-            "description": "Follow-ups assigned to your team."
+            "label": "Завдання",
+            "description": "Подальші дії, призначені команді."
           },
           "document": {
-            "label": "Documents",
-            "description": "E-signature requests."
+            "label": "Документи",
+            "description": "Запити на електронний підпис."
           },
           "job": {
-            "label": "Jobs",
-            "description": "Publishing and closing jobs."
+            "label": "Вакансії",
+            "description": "Публікація та закриття вакансій."
           },
           "mail": {
-            "label": "Mail",
-            "description": "Inbound email linked to candidates."
+            "label": "Пошта",
+            "description": "Вхідні листи, пов’язані з кандидатами."
           },
           "evaluation": {
-            "label": "AI",
-            "description": "AI-generated evaluations."
+            "label": "ШІ",
+            "description": "Оцінювання, створені за допомогою ШІ."
           },
           "webhook": {
-            "label": "Integrations",
-            "description": "Payloads received from other tools."
+            "label": "Інтеграції",
+            "description": "Дані, отримані з інших інструментів."
           },
           "other": {
-            "label": "Other",
-            "description": "Additional events."
+            "label": "Інше",
+            "description": "Додаткові події."
           },
           "offer": {
-            "label": "Offers",
-            "description": "Offers from draft to decision."
+            "label": "Пропозиції",
+            "description": "Пропозиції від чернетки до рішення."
           },
           "scorecard": {
-            "label": "Feedback",
-            "description": "Interview scorecards."
+            "label": "Відгуки",
+            "description": "Оцінки співбесід."
           }
         },
         "eventDescriptions": {
-          "applicationCreated": "A candidate submits an application.",
-          "applicationStageChanged": "An application moves to another pipeline stage.",
-          "applicationStatusChanged": "An application is activated, put on hold or withdrawn.",
-          "applicationHired": "A candidate is marked as hired.",
-          "applicationRejected": "An application is rejected.",
-          "candidateCreated": "A candidate profile is created.",
-          "candidateUpdated": "A candidate profile changes.",
-          "candidateReferred": "Someone refers a candidate.",
-          "candidateReferralDeleted": "A referral is removed.",
-          "interviewScheduled": "An interview is booked.",
-          "interviewCanceled": "An interview is canceled.",
-          "interviewCompleted": "An interview is marked as completed.",
-          "interviewRescheduled": "An interview moves to a new time.",
-          "taskCreated": "A task is created.",
-          "taskUpdated": "A task changes.",
-          "taskCompleted": "A task is marked as done.",
-          "taskDeleted": "A task is deleted.",
-          "documentSignatureSent": "A document is sent out for signature.",
-          "documentSignatureChanged": "A signer views or signs a document.",
-          "documentSignatureVoided": "A signature request is voided.",
-          "jobPublished": "A job goes live on your careers page.",
-          "jobUpdated": "A job's details change.",
-          "jobClosed": "A job is closed.",
-          "mailReceived": "An email arrives in a candidate's thread.",
-          "evaluationCompleted": "An AI evaluation finishes.",
-          "webhookReceived": "Harly receives a payload on an inbound webhook.",
-          "applicationWithdrawn": "An application is withdrawn.",
-          "interviewNoShow": "A candidate does not show up to an interview.",
-          "offerCreated": "An offer is drafted.",
-          "offerSent": "An offer reaches the candidate.",
-          "offerAccepted": "A candidate accepts an offer.",
-          "offerDeclined": "A candidate declines an offer.",
-          "offerWithdrawn": "An offer is withdrawn.",
-          "offerExpired": "An offer passes its respond-by date unanswered.",
-          "scorecardSubmitted": "Someone submits or updates interview feedback."
+          "applicationCreated": "Кандидат подає відгук.",
+          "applicationStageChanged": "Відгук переміщується на інший етап воронки найму.",
+          "applicationStatusChanged": "Відгук активовано, призупинено або відкликано.",
+          "applicationHired": "Кандидата позначено як найнятого.",
+          "applicationRejected": "Відгук відхилено.",
+          "candidateCreated": "Профіль кандидата створено.",
+          "candidateUpdated": "Профіль кандидата змінено.",
+          "candidateReferred": "Хтось порекомендував кандидата.",
+          "candidateReferralDeleted": "Рекомендацію вилучено.",
+          "interviewScheduled": "Співбесіду заплановано.",
+          "interviewCanceled": "Співбесіду скасовано.",
+          "interviewCompleted": "Співбесіду позначено як завершену.",
+          "interviewRescheduled": "Співбесіду перенесено на інший час.",
+          "taskCreated": "Завдання створено.",
+          "taskUpdated": "Завдання змінено.",
+          "taskCompleted": "Завдання позначено як виконане.",
+          "taskDeleted": "Завдання видалено.",
+          "documentSignatureSent": "Документ надіслано на підпис.",
+          "documentSignatureChanged": "Підписант переглянув або підписав документ.",
+          "documentSignatureVoided": "Запит на підпис анульовано.",
+          "jobPublished": "Вакансію опубліковано на сторінці кар’єри.",
+          "jobUpdated": "Дані вакансії змінено.",
+          "jobClosed": "Вакансію закрито.",
+          "mailReceived": "У ланцюжок листування кандидата надійшов електронний лист.",
+          "evaluationCompleted": "Оцінювання за допомогою ШІ завершено.",
+          "webhookReceived": "Harly отримав дані через вхідний вебхук.",
+          "applicationWithdrawn": "Відгук відкликано.",
+          "interviewNoShow": "Кандидат не з’явився на співбесіду.",
+          "offerCreated": "Чернетку пропозиції створено.",
+          "offerSent": "Пропозицію надіслано кандидату.",
+          "offerAccepted": "Кандидат прийняв пропозицію.",
+          "offerDeclined": "Кандидат відхилив пропозицію.",
+          "offerWithdrawn": "Пропозицію відкликано.",
+          "offerExpired": "Термін відповіді минув, але рішення щодо пропозиції не надійшло.",
+          "scorecardSubmitted": "Оцінку співбесіди надіслано або оновлено."
         }
       }
     },
     "security": {
       "reauth": {
-        "registerPasskey": "Register a passkey before changing enterprise security settings.",
-        "failed": "Reauthentication failed."
+        "registerPasskey": "Перш ніж змінювати корпоративні налаштування безпеки, зареєструйте ключ доступу.",
+        "failed": "Не вдалося повторно підтвердити особу."
       }
     },
     "notifications": {
       "noteMentioned": {
-        "title": "{actor} mentioned you on {candidate}"
+        "title": "{actor} згадав/-ла вас у профілі кандидата {candidate}"
       },
       "taskAssigned": {
-        "title": "New task: {title}",
-        "body": "{actor} assigned you a task."
+        "title": "Нове завдання: {title}",
+        "body": "{actor} призначив/-ла вам завдання."
       },
       "taskReassigned": {
-        "title": "Task reassigned to you",
-        "body": "{actor} assigned you a task."
+        "title": "Завдання призначено вам",
+        "body": "{actor} призначив/-ла вам завдання."
       },
       "candidateReplied": {
-        "title": "{candidateName} replied"
+        "title": "{candidateName} відповів/-ла"
       },
       "candidateApplied": {
-        "title": "{candidateName} applied"
+        "title": "{candidateName} подав/-ла відгук"
       },
       "candidateHired": {
-        "title": "{candidateName} was hired"
+        "title": "{candidateName} найнято"
       },
       "candidateRejected": {
-        "title": "{candidateName} was rejected"
+        "title": "Кандидата {candidateName} відхилено"
       },
       "candidateMovedStageForJob": {
-        "title": "{candidateName} moved stage, {jobTitle}"
+        "title": "{candidateName} переміщено на інший етап · {jobTitle}"
       },
       "candidateMovedStage": {
-        "title": "{candidateName} moved stage"
+        "title": "{candidateName} переміщено на інший етап"
       },
       "candidateAdded": {
-        "title": "{candidateName} added as candidate"
+        "title": "{candidateName} додано як кандидата"
       },
       "interviewScheduledWith": {
-        "title": "Interview with {candidateName}"
+        "title": "Співбесіду з кандидатом {candidateName} заплановано"
       },
       "interviewCanceledWith": {
-        "title": "Interview with {candidateName} canceled"
+        "title": "Співбесіду з кандидатом {candidateName} скасовано"
       },
       "interviewCompletedWith": {
-        "title": "Interview with {candidateName} completed"
+        "title": "Співбесіду з кандидатом {candidateName} завершено"
       },
       "interviewRescheduledWith": {
-        "title": "Interview with {candidateName} rescheduled"
+        "title": "Співбесіду з кандидатом {candidateName} перенесено"
       },
       "jobPublishedNamed": {
-        "title": "{jobTitle} published"
+        "title": "Вакансію «{jobTitle}» опубліковано"
       },
       "candidateRepliedNoSubject": {
-        "title": "{candidateName} replied",
-        "body": "New candidate reply"
+        "title": "{candidateName} відповів/-ла",
+        "body": "Нова відповідь кандидата"
       },
       "documentExpired": {
-        "title": "Document expired",
-        "body": "\"{documentName}\" passed its expiration date and needs review."
+        "title": "Термін дії документа минув",
+        "body": "Строк дії документа «{documentName}» минув. Перегляньте його."
       },
       "documentSubmitted": {
-        "title": "Document submitted",
-        "body": "{candidateName} uploaded \"{documentTitle}\" for review."
+        "title": "Документ надіслано",
+        "body": "{candidateName} завантажив/-ла документ «{documentTitle}» на розгляд."
       },
       "possibleDuplicateCandidate": {
-        "title": "Possible duplicate candidate",
-        "body": "Harly AI found a possible match with {names}."
+        "title": "Можливий дублікат кандидата",
+        "body": "ШІ Harly виявив можливий збіг із профілем {names}."
       },
       "scheduledReportFailing": {
-        "title": "Scheduled report keeps failing: {name}",
-        "body": "The last {failures} runs failed. Harly keeps retrying; check the schedule in Reports."
+        "title": "Не вдається створити запланований звіт: {name}",
+        "body": "Останні {failures} запуски завершилися помилкою. Harly продовжує спроби; перевірте розклад у розділі «Звіти»."
       },
       "jobApprovalRequested": {
-        "title": "Approval requested: {jobTitle}",
-        "body": "Review this job before recruiting starts."
+        "title": "Запит на погодження: {jobTitle}",
+        "body": "Перегляньте вакансію, перш ніж почнеться набір."
       },
       "jobApprovalApproved": {
-        "title": "Job approved: {jobTitle}"
+        "title": "Вакансію погоджено: {jobTitle}"
       },
       "jobApprovalRejected": {
-        "title": "Job rejected: {jobTitle}"
+        "title": "Вакансію відхилено: {jobTitle}"
       },
       "offerAccepted": {
-        "title": "Offer accepted, {offerTitle}"
+        "title": "Пропозицію прийнято: {offerTitle}"
       },
       "offerDeclined": {
-        "title": "Offer declined, {offerTitle}"
+        "title": "Пропозицію відхилено: {offerTitle}"
       },
       "signatureDeclined": {
-        "title": "Signature declined",
-        "body": "{name} declined to sign \"{documentName}\"."
+        "title": "Підпис відхилено",
+        "body": "{name} відмовився/-лася підписувати документ «{documentName}»."
       },
       "signatureDeclinedWithReason": {
-        "title": "Signature declined",
-        "body": "{name} declined to sign \"{documentName}\". Reason: {reason}"
+        "title": "Підпис відхилено",
+        "body": "{name} відмовився/-лася підписувати документ «{documentName}». Причина: {reason}"
       },
       "eventApplicationCreated": {
-        "title": "Application submitted"
+        "title": "Відгук подано"
       },
       "eventApplicationStageChanged": {
-        "title": "Application moved stage"
+        "title": "Відгук переміщено на інший етап"
       },
       "eventApplicationStatusChanged": {
-        "title": "Application status changed"
+        "title": "Статус відгуку змінено"
       },
       "eventApplicationHired": {
-        "title": "Candidate hired"
+        "title": "Кандидата найнято"
       },
       "eventApplicationRejected": {
-        "title": "Application rejected"
+        "title": "Відгук відхилено"
       },
       "eventCandidateCreated": {
-        "title": "Candidate created"
+        "title": "Кандидата додано"
       },
       "eventCandidateUpdated": {
-        "title": "Candidate updated"
+        "title": "Дані кандидата оновлено"
       },
       "eventCandidateReferred": {
-        "title": "Candidate referred"
+        "title": "Кандидата рекомендовано"
       },
       "eventCandidateReferralDeleted": {
-        "title": "Candidate referral deleted"
+        "title": "Рекомендацію кандидата вилучено"
       },
       "eventInterviewScheduled": {
-        "title": "Interview scheduled"
+        "title": "Співбесіду заплановано"
       },
       "eventInterviewCanceled": {
-        "title": "Interview canceled"
+        "title": "Співбесіду скасовано"
       },
       "eventInterviewCompleted": {
-        "title": "Interview completed"
+        "title": "Співбесіду завершено"
       },
       "eventInterviewRescheduled": {
-        "title": "Interview rescheduled"
+        "title": "Співбесіду перенесено"
       },
       "eventTaskCreated": {
-        "title": "Task created"
+        "title": "Завдання створено"
       },
       "eventTaskUpdated": {
-        "title": "Task updated"
+        "title": "Завдання оновлено"
       },
       "eventTaskCompleted": {
-        "title": "Task completed"
+        "title": "Завдання виконано"
       },
       "eventTaskDeleted": {
-        "title": "Task deleted"
+        "title": "Завдання видалено"
       },
       "eventDocumentSignatureSent": {
-        "title": "Document sent for signature"
+        "title": "Документ надіслано на підпис"
       },
       "eventDocumentSignatureChanged": {
-        "title": "Document signature status changed"
+        "title": "Статус підпису документа змінено"
       },
       "eventDocumentSignatureVoided": {
-        "title": "Document signature voided"
+        "title": "Запит на підпис документа анульовано"
       },
       "eventJobPublished": {
-        "title": "Job published"
+        "title": "Вакансію опубліковано"
       },
       "eventJobUpdated": {
-        "title": "Job updated"
+        "title": "Вакансію оновлено"
       },
       "eventJobClosed": {
-        "title": "Job closed"
+        "title": "Вакансію закрито"
       },
       "eventMailReceived": {
-        "title": "Mail received"
+        "title": "Лист отримано"
       },
       "eventEvaluationCompleted": {
-        "title": "AI evaluation completed"
+        "title": "Оцінювання ШІ завершено"
       },
       "eventWebhookReceived": {
-        "title": "Inbound webhook received"
+        "title": "Вхідний вебхук отримано"
       },
       "documentRequested": {
-        "title": "{count, plural, one {A document was requested} other {# documents were requested}}",
-        "body": "{count, plural, one {Please upload: {title}.} other {You have {count} documents to upload for your application.}}"
+        "title": "{count, plural, one {Запитано документ} other {Запитано # документів}}",
+        "body": "{count, plural, one {Завантажте документ: {title}.} other {Завантажте документи для свого відгуку: {count}.}}"
       },
       "documentRequestExpired": {
-        "title": "Document request expired",
-        "body": "A document request passed its deadline. Contact the recruiting team if you need more time."
+        "title": "Термін запиту на документ минув",
+        "body": "Строк подання документа за запитом минув. Якщо потрібно більше часу, зверніться до команди найму."
       },
       "documentAccepted": {
-        "title": "Document accepted",
-        "body": "Your upload for \"{title}\" was accepted."
+        "title": "Документ прийнято",
+        "body": "Ваш завантажений документ «{title}» прийнято."
       },
       "documentDeclined": {
-        "title": "Document needs another upload",
-        "body": "Your upload for \"{title}\" was declined. Please upload it again."
+        "title": "Потрібно повторно завантажити документ",
+        "body": "Ваш завантажений документ «{title}» відхилено. Завантажте його ще раз."
       },
       "taskDueToday": {
-        "title": "Task due today: {title}",
-        "body": "This task is due today."
+        "title": "Термін виконання завдання сьогодні: {title}",
+        "body": "Термін виконання цього завдання — сьогодні."
       },
       "taskOverdue": {
-        "title": "Task overdue: {title}",
-        "body": "This task was due on {dueDate}."
+        "title": "Прострочене завдання: {title}",
+        "body": "Строк виконання цього завдання минув {dueDate}."
       },
       "documentCancelled": {
-        "title": "Document request withdrawn",
-        "body": "\"{title}\" is no longer needed."
+        "title": "Запит на документ відкликано",
+        "body": "Документ «{title}» більше не потрібен."
       },
       "documentRequestDueSoon": {
-        "title": "Document due soon",
-        "body": "Please upload \"{title}\" before the deadline."
+        "title": "Незабаром потрібно подати документ",
+        "body": "Завантажте документ «{title}» до кінцевого терміну."
       },
       "documentRequestOverdue": {
-        "title": "Document is overdue",
-        "body": "\"{title}\" is past its deadline. Please upload it as soon as you can."
+        "title": "Термін подання документа минув",
+        "body": "Строк подання документа «{title}» минув. Завантажте його якомога швидше."
       },
       "documentRequestOverdueStaff": {
-        "title": "Document request overdue",
-        "body": "{candidateName} has not uploaded \"{documentTitle}\" and it is past its due date."
+        "title": "Прострочений запит на документ",
+        "body": "{candidateName} не завантажив/-ла документ «{documentTitle}», а термін його подання вже минув."
       },
       "offerExpiringSoon": {
-        "title": "Offer expires within 48 hours, {offerTitle}"
+        "title": "Термін дії пропозиції спливає за 48 годин: {offerTitle}"
       },
       "offerExpired": {
-        "title": "Offer expired, {offerTitle}"
+        "title": "Термін дії пропозиції минув: {offerTitle}"
       },
       "offerApprovalRequested": {
-        "title": "Approval requested: {offerTitle}",
+        "title": "Запит на погодження: {offerTitle}",
         "body": "{comment}"
       },
       "offerApprovalApproved": {
-        "title": "Offer approved: {offerTitle}",
+        "title": "Пропозицію погоджено: {offerTitle}",
         "body": "{comment}"
       },
       "offerApprovalRejected": {
-        "title": "Offer rejected: {offerTitle}",
+        "title": "Пропозицію відхилено: {offerTitle}",
         "body": "{comment}"
       },
       "offerSignatureNotApplied": {
-        "title": "Signed offer couldn't be applied, {offerTitle}"
+        "title": "Не вдалося застосувати підписану пропозицію: {offerTitle}"
       },
       "emailDeliveryFailed": {
-        "title": "Email to {recipient} could not be delivered",
-        "body": "Harly tried several times over several hours and gave up. Check the delivery log."
+        "title": "Не вдалося доставити лист на адресу {recipient}",
+        "body": "Harly намагався надіслати лист кілька разів протягом кількох годин, але не зміг. Перевірте журнал доставки."
       },
       "emailBounced": {
-        "title": "Email to {recipient} bounced",
-        "body": "The address does not accept mail. Harly will not email it again until you remove it from the suppression list."
+        "title": "Лист на адресу {recipient} повернувся",
+        "body": "Ця адреса не приймає листи. Harly більше не надсилатиме на неї листи, доки ви не вилучите її зі списку блокування."
       },
       "emailComplained": {
-        "title": "{recipient} marked an email as spam",
-        "body": "Harly will not email this address again."
+        "title": "{recipient} позначив/-ла лист як спам",
+        "body": "Harly більше не надсилатиме листи на цю адресу."
       },
       "privacyRequestReceived": {
-        "title": "{candidateName} asked to erase their data",
-        "body": "Review the request on the candidate's profile."
+        "title": "{candidateName} попросив/-ла видалити свої дані",
+        "body": "Перегляньте запит у профілі кандидата."
       },
       "jobApprovalCancelled": {
-        "title": "Approval request withdrawn: {jobTitle}"
+        "title": "Запит на погодження відкликано: {jobTitle}"
       },
       "jobClosedFilled": {
-        "title": "{jobTitle} is filled and closed",
-        "body": "All openings have been hired."
+        "title": "Вакансію «{jobTitle}» закрито: посаду заповнено",
+        "body": "Усі місця заповнено найнятими кандидатами."
       },
       "jobExpired": {
-        "title": "{jobTitle} closed: apply-until date passed",
-        "body": "Extend the date and reopen the job if you are still hiring."
+        "title": "Вакансію «{jobTitle}» закрито: термін подання відгуків минув",
+        "body": "Якщо набір триває, продовжте термін і знову відкрийте вакансію."
       },
       "jobTeamAdded": {
-        "title": "You joined the hiring team: {jobTitle}"
+        "title": "Вас додано до команди найму: {jobTitle}"
       },
       "interviewFeedbackDue": {
-        "title": "Feedback needed: {candidateName}",
-        "body": "Your feedback on the {job} interview is overdue."
+        "title": "Потрібен відгук про кандидата {candidateName}",
+        "body": "Ви прострочили відгук про співбесіду на вакансію {job}."
       },
       "feedbackRequestDue": {
-        "title": "Feedback needed: {candidateName}",
-        "body": "The feedback you were asked for on the {job} application is overdue."
+        "title": "Потрібен відгук про кандидата {candidateName}",
+        "body": "Ви прострочили відгук, який вас просили надати щодо вакансії {job}."
       },
       "feedbackRequested": {
-        "title": "{actor} asked for your feedback on {candidateName}",
+        "title": "{actor} попросив/-ла вас надати відгук про кандидата {candidateName}",
         "body": "{job}"
       },
       "applicationAssigned": {
-        "title": "You now own {candidateName}",
+        "title": "Тепер ви відповідальні за кандидата {candidateName}",
         "body": "{job}"
       },
       "applicationsAssigned": {
-        "title": "{count, plural, one {You now own # candidate} other {You now own # candidates}}"
+        "title": "{count, plural, one {Тепер ви відповідальні за # кандидата} other {Тепер ви відповідальні за # кандидатів}}"
       },
       "interviewRescheduleRequested": {
-        "title": "{candidateName} asked to reschedule",
-        "body": "They can't make the {job} interview."
+        "title": "{candidateName} попросив/-ла перенести співбесіду",
+        "body": "Кандидат не зможе прийти на співбесіду щодо вакансії {job}."
       }
     },
     "onboarding": {
       "checklist": {
         "createJob": {
-          "title": "Create your first job",
-          "value": "Describe the job once, then share it from your careers page."
+          "title": "Створіть першу вакансію",
+          "value": "Опишіть вакансію один раз і поширте її на сторінці кар’єри."
         },
         "publishJob": {
-          "title": "Publish it",
-          "value": "A published job appears on your careers page and takes applications."
+          "title": "Опублікуйте вакансію",
+          "value": "Опублікована вакансія з’явиться на сторінці кар’єри й прийматиме відгуки."
         },
         "pipelineCandidates": {
-          "title": "Get candidates into the pipeline",
-          "value": "Load sample data to explore, share your job link, or import a CSV."
+          "title": "Додайте кандидатів у воронку найму",
+          "value": "Завантажте зразки даних, щоб ознайомитися з можливостями, поділіться посиланням на вакансію або імпортуйте CSV."
         },
         "inviteTeammate": {
-          "title": "Invite a teammate",
-          "value": "Hiring goes faster with a second pair of eyes on every candidate."
+          "title": "Запросіть колегу",
+          "value": "З другим поглядом легше оцінити кожного кандидата й швидше знайти потрібну людину."
         },
         "connectEmail": {
-          "title": "Connect email",
-          "value": "Send and track candidate emails from one inbox."
+          "title": "Під’єднайте електронну пошту",
+          "value": "Надсилайте листи кандидатам і відстежуйте їх в одній скриньці."
         },
         "connectCalendar": {
-          "title": "Connect a calendar",
-          "value": "Let candidates book interviews without the back-and-forth."
+          "title": "Під’єднайте календар",
+          "value": "Дозвольте кандидатам самостійно записуватися на співбесіди без тривалого листування."
         },
         "connectAi": {
-          "title": "Connect AI (optional)",
-          "value": "Bring your own provider to screen candidates and draft messages. Harly works fully without it."
+          "title": "Під’єднайте ШІ (необов’язково)",
+          "value": "Під’єднайте власного постачальника, щоб проводити попередній відбір і створювати чернетки листів. Harly повноцінно працює й без ШІ."
         },
         "automateWorkflow": {
-          "title": "Automate a workflow",
-          "value": "Start from one of ten recipes for tagging, alerts and stage moves."
+          "title": "Автоматизуйте робочий процес",
+          "value": "Виберіть один із десяти готових сценаріїв для позначок, сповіщень і переміщення між етапами."
         },
-        "open": "Open",
-        "start": "Start"
+        "open": "Відкрити",
+        "start": "Почати"
       }
     },
     "updates": {
       "status": {
-        "pending": "Waiting for the updater",
-        "claimed": "Starting",
-        "running": "Updating",
-        "succeeded": "Updated",
-        "failed": "Failed",
-        "rolled_back": "Rolled back",
-        "cancelled": "Cancelled"
+        "pending": "Очікує на оновлення",
+        "claimed": "Запуск",
+        "running": "Оновлення",
+        "succeeded": "Оновлено",
+        "failed": "Не вдалося",
+        "rolled_back": "Відновлено попередню версію",
+        "cancelled": "Скасовано"
       }
     },
     "storageValidation": {
-      "resumeType": "Upload a PDF, DOC, DOCX, TXT, or JSON Resume.",
-      "resumeTooLarge": "Resume must be 10MB or smaller.",
-      "resumeRequired": "Resume is required.",
-      "imageType": "Upload a PNG, JPG, SVG, or WEBP image.",
-      "imageTooLarge": "Image must be 5MB or smaller.",
-      "imageRequired": "Image is required."
+      "resumeType": "Завантажте резюме у форматі PDF, DOC, DOCX, TXT або JSON Resume.",
+      "resumeTooLarge": "Розмір резюме має бути не більше ніж 10 МБ.",
+      "resumeRequired": "Потрібно додати резюме.",
+      "imageType": "Завантажте зображення у форматі PNG, JPG, SVG або WEBP.",
+      "imageTooLarge": "Розмір зображення має бути не більше ніж 5 МБ.",
+      "imageRequired": "Потрібно додати зображення."
     },
     "portalNotifications": {
       "applicationReceived": {
-        "title": "We received your application for {jobTitle}",
-        "body": "We will let you know when there is an update."
+        "title": "Ми отримали ваш відгук на вакансію «{jobTitle}»",
+        "body": "Ми повідомимо вас, щойно з’явиться оновлення."
       },
       "applicationRejected": {
-        "title": "Application for {jobTitle} not selected",
-        "body": "We appreciate your interest and encourage you to apply for other roles."
+        "title": "Ваш відгук на вакансію «{jobTitle}» не обрано",
+        "body": "Дякуємо за ваш інтерес. Запрошуємо вас відгукуватися на інші вакансії."
       },
       "applicationHired": {
-        "title": "Congratulations! You've been hired for {jobTitle}",
-        "body": "We're excited to have you on the team!"
+        "title": "Вітаємо! Вас найнято на вакансію «{jobTitle}»",
+        "body": "Раді, що ви приєднаєтеся до нашої команди!"
       },
       "stageChanged": {
-        "title": "Your application for {jobTitle} moved to {stageName}"
+        "title": "Ваш відгук на вакансію «{jobTitle}» переміщено на етап «{stageName}»"
       },
       "interviewScheduled": {
-        "title": "Interview scheduled",
-        "body": "Your interview is scheduled for {when}."
+        "title": "Співбесіду заплановано",
+        "body": "Ваша співбесіда відбудеться {when}."
       },
       "interviewRescheduled": {
-        "title": "Interview rescheduled",
-        "body": "Your interview is now scheduled for {when}."
+        "title": "Співбесіду перенесено",
+        "body": "Вашу співбесіду перенесено на {when}."
       },
       "interviewCanceled": {
-        "title": "Interview canceled",
-        "body": "Your interview has been canceled."
+        "title": "Співбесіду скасовано",
+        "body": "Вашу співбесіду скасовано."
       },
       "offerSent": {
-        "title": "You have a new offer",
+        "title": "Ви отримали нову пропозицію",
         "body": "{offerTitle}"
       },
       "documentRequested": {
-        "title": "{count, plural, one {A document was requested} other {# documents were requested}}",
-        "body": "{count, plural, one {Please upload: {title}.} other {Please upload the requested documents.}}"
+        "title": "{count, plural, one {Запитано документ} other {Запитано # документів}}",
+        "body": "{count, plural, one {Завантажте документ: {title}.} other {Завантажте запитані документи.}}"
       },
       "documentAccepted": {
-        "title": "Document accepted",
-        "body": "Your upload for \"{title}\" was accepted."
+        "title": "Документ прийнято",
+        "body": "Ваш завантажений документ «{title}» прийнято."
       },
       "documentDeclined": {
-        "title": "Document needs another upload",
-        "body": "Your upload for \"{title}\" was declined. Please upload it again."
+        "title": "Потрібно повторно завантажити документ",
+        "body": "Ваш завантажений документ «{title}» відхилено. Завантажте його ще раз."
       },
       "documentExpired": {
-        "title": "Document request expired",
-        "body": "A document request passed its deadline. Contact the recruiting team if you need more time."
+        "title": "Термін запиту на документ минув",
+        "body": "Строк подання документа за запитом минув. Якщо потрібно більше часу, зверніться до команди найму."
       },
       "documentCancelled": {
-        "title": "Document request withdrawn",
-        "body": "\"{title}\" is no longer needed."
+        "title": "Запит на документ відкликано",
+        "body": "Документ «{title}» більше не потрібен."
       },
       "documentReminder": {
-        "title": "{kind, select, overdue {Document is overdue} other {Document due soon}}",
-        "body": "{kind, select, overdue {\"{title}\" is past its deadline. Please upload it as soon as you can.} other {Please upload \"{title}\" before the deadline.}}"
+        "title": "{kind, select, overdue {Термін подання документа минув} other {Незабаром потрібно подати документ}}",
+        "body": "{kind, select, overdue {Строк подання документа «{title}» минув. Завантажте його якомога швидше.} other {Завантажте документ «{title}» до кінцевого терміну.}}"
       },
       "offerReminder": {
-        "title": "Your offer is waiting for an answer",
+        "title": "Очікуємо на вашу відповідь щодо пропозиції",
         "body": "{offerTitle}"
       },
       "offerDeadlineExtended": {
-        "title": "Your offer deadline was extended",
+        "title": "Термін відповіді на пропозицію продовжено",
         "body": "{offerTitle}"
       }
     },
     "enums": {
       "employmentType": {
-        "full_time": "Full-time",
-        "part_time": "Part-time",
-        "contract": "Contract",
-        "internship": "Internship"
+        "full_time": "Повна зайнятість",
+        "part_time": "Неповна зайнятість",
+        "contract": "Контракт",
+        "internship": "Стажування"
       },
       "workplaceType": {
-        "remote": "Remote",
-        "hybrid": "Hybrid",
-        "onsite": "On-site"
+        "remote": "Дистанційно",
+        "hybrid": "Гібридний формат",
+        "onsite": "В офісі"
       },
       "applicationSource": {
-        "public_form": "Career page",
-        "career_page": "Career page",
-        "portal": "Candidate portal",
+        "public_form": "Сторінка кар’єри",
+        "career_page": "Сторінка кар’єри",
+        "portal": "Портал кандидата",
         "api": "API",
-        "sourced": "Sourced",
-        "csv_import": "CSV import",
-        "manual": "Added manually",
-        "referral": "Referral",
+        "sourced": "Знайдено рекрутером",
+        "csv_import": "Імпорт CSV",
+        "manual": "Додано вручну",
+        "referral": "Рекомендація",
         "linkedin": "LinkedIn",
         "indeed": "Indeed",
-        "agency": "Agency",
-        "direct_apply": "Direct apply",
-        "internal": "Internal",
-        "email": "Email",
-        "event": "Event"
+        "agency": "Агенція",
+        "direct_apply": "Прямий відгук",
+        "internal": "Внутрішнє",
+        "email": "Електронна пошта",
+        "event": "Подія"
       }
     }
   },
