@@ -1,6 +1,6 @@
 import { z } from "zod";
 import {
-  jobCreateSchema,
+  jobCreateRequestSchema,
   jobStageArchiveSchema,
   jobStageCreateSchema,
   jobStageKindSchema,
@@ -17,6 +17,7 @@ const jobSchema = z.object({
   title: z.string(),
   slug: z.string(),
   status: z.enum(["draft", "open", "closed"]),
+  visibility: z.enum(["public", "internal"]),
   department: z.string().nullable(),
   location: z.string().nullable(),
   employmentType: z.string(),
@@ -48,6 +49,9 @@ const jobSchema = z.object({
   updatedAt: z.string().optional(),
 });
 
+// The API create handler parses this input with jobCreateSchema after contract
+// validation, applying the legacy `public` default. Keep the contract's input
+// shape optional so generated OpenAPI describes omission correctly.
 const jobStageSchema = z.object({
   id: z.string().uuid(),
   jobId: z.string().uuid(),
@@ -111,7 +115,7 @@ export const createJobContract = defineContract({
   operation: "job.create",
   access: { records: "scoped" },
   idempotent: true,
-  requestBody: jobCreateSchema,
+  requestBody: jobCreateRequestSchema,
   responses: {
     201: successEnvelopeSchema(jobSchema),
     400: errorEnvelopeSchema,
@@ -151,7 +155,8 @@ export const updateJobContract = defineContract({
   path: "/api/v1/jobs/{id}",
   operationId: "updateJob",
   summary: "Update job",
-  description: "Update fields of an existing job.",
+  description:
+    "Update fields of an existing job. Changing visibility from internal to public also requires the jobs:publish scope and permission, even when the job status does not change. This does not publish a draft or closed job; use the publish operation separately.",
   tags: ["Jobs"],
   auth: { scopes: ["jobs:write"] },
   operation: "job.update",

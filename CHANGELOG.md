@@ -15,6 +15,7 @@ operators. How to cut a release is in [RELEASING.md](RELEASING.md). The
 
 ### Added
 
+- **Public and internal job visibility.** Choose a workspace default for the visibility toggle on new dashboard jobs and set each job's visibility independently of its draft/open/closed status. Making an internal job public requires the separate `jobs:publish` permission through the dashboard, REST API and MCP. Internal jobs stay available in the ATS under existing permissions and job scope, but are excluded from public job pages, links, APIs, embeds, search results and candidate job discovery in the portal. Candidates who applied before a job became internal retain access to their own application and its linked offer and signing flow. Changing a published job to internal removes it from public surfaces immediately; changing the workspace default affects only the initial value on the dashboard's new-job form. Existing jobs retain public visibility; drafts remain private until published.
 - Configure default request parameters for OpenAI-compatible providers, with `reasoning_effort: none` suggested by default and editable or removable by the user.
 
 ## [0.6.2] - 2026-12-10

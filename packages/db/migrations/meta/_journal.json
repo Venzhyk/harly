@@ -1212,6 +1212,13 @@
       "when": 1797595104338,
       "tag": "0172_unusual_triton",
       "breakpoints": true
+    },
+    {
+      "idx": 173,
+      "version": "7",
+      "when": 1797599455896,
+      "tag": "0173_massive_thunderbolt_ross",
+      "breakpoints": true
     }
   ]
 }

@@ -81,6 +81,7 @@ export const invitationSchema = z.object({
 const employmentType = z.enum(["full_time", "part_time", "contract", "internship"]);
 const workplaceType = z.enum(["remote", "hybrid", "onsite"]);
 const jobStatus = z.enum(["draft", "open", "closed"]);
+const jobVisibility = z.enum(["public", "internal"]);
 const nullableString = z.string().trim().max(20_000).nullish();
 const nullableUuid = z.uuid().nullish();
 const nullableIsoDateTime = z.iso.datetime().nullish();
@@ -164,6 +165,7 @@ const jobFields = z.object({
   employmentType,
   workplaceType,
   status: jobStatus.optional(),
+  visibility: jobVisibility.optional(),
   requirements: nullableString,
   benefits: nullableString,
   keywords: z.array(z.string().trim().min(1).max(120)).max(50).optional(),
@@ -191,22 +193,32 @@ export function isPublishableJobDescription(description?: string | null): boolea
 // A job needs only a title to exist. Description is optional while drafting;
 // employment/workplace type fall back to sensible defaults. Publishing
 // (status "open") needs readable content, mirroring the dashboard rule.
+const jobCreateDefaults = {
+  description: z.string().trim().max(50_000).default(""),
+  employmentType: employmentType.default("full_time"),
+  workplaceType: workplaceType.default("remote"),
+};
+
+function refineJobCreate(values: JobSalaryValues & { status?: string; description: string }, ctx: z.RefinementCtx) {
+  refineJobSalary(values, ctx);
+  if (values.status === "open" && !isPublishableJobDescription(values.description)) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["description"],
+      message: "Add a readable description before publishing a job.",
+    });
+  }
+}
+
+/** Input contract shape: omitted visibility remains absent until API defaulting. */
+export const jobCreateRequestSchema = jobFields
+  .extend({ ...jobCreateDefaults, visibility: jobVisibility.optional() })
+  .superRefine(refineJobCreate);
+
+/** Parsed create values: API callers that omit visibility retain legacy public behavior. */
 export const jobCreateSchema = jobFields
-  .extend({
-    description: z.string().trim().max(50_000).default(""),
-    employmentType: employmentType.default("full_time"),
-    workplaceType: workplaceType.default("remote"),
-  })
-  .superRefine(refineJobSalary)
-  .superRefine((values, ctx) => {
-    if (values.status === "open" && !isPublishableJobDescription(values.description)) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["description"],
-        message: "Add a readable description before publishing a job.",
-      });
-    }
-  });
+  .extend({ ...jobCreateDefaults, visibility: jobVisibility.default("public") })
+  .superRefine(refineJobCreate);
 export const jobUpdateSchema = jobFields.partial().superRefine(refineJobSalary);
 
 export const candidateCreateSchema = z.object({

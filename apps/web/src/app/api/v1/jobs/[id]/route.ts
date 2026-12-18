@@ -31,8 +31,15 @@ export const GET = withApi(
 export const PATCH = withApi(
   buildRouteHandler(updateJobContract, async ({ params, body, auth }) => {
     const values = jobUpdateSchema.parse(body);
+    // Making an internal job public is publication even when its lifecycle
+    // status remains open/draft/closed.
+    const makesInternalJobPublic =
+      values.visibility === "public" &&
+      values.status !== "open" &&
+      (await getJobForApi({ workspaceId: auth.workspaceId, jobId: params.id }))
+        .visibility === "internal";
     // Setting a job open is publishing it, whichever route does it.
-    if (values.status === "open") {
+    if (values.status === "open" || makesInternalJobPublic) {
       requireScope(auth, "jobs:publish");
       requireOperation(auth, "job.publish");
     }
