@@ -66,6 +66,7 @@ a check cannot run (no Docker, no database), say so; never report it as passed.
 
 ## Git
 
+- Pull requests only against `origin` (`Venzhyk/harly`); never against `upstream` (`Vytral/harly`).
 - Branch from `main` with a conventional prefix: `feat/`, `fix/`, `docs/`,
   `chore/`, `ci/`, `refactor/`.
 - Conventional commit subjects: `fix(auth): reject expired setup claims`.
