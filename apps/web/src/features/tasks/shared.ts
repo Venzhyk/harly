@@ -27,6 +27,17 @@ export type TaskItem = {
 /** Resolve a built-in status through `features.tasks.TaskBoard.statuses`. */
 export type TaskStatusTranslator = (key: TaskStatus) => string;
 
+/** Stable English fallback for non-UI consumers such as the MCP search tool. */
+export function taskStatusFallbackLabel(status: string): string {
+  const labels: Record<TaskStatus, string> = {
+    pending: "To do",
+    in_progress: "In progress",
+    completed: "Done",
+    canceled: "Canceled",
+  };
+  return status in labels ? labels[status as TaskStatus] : "Unknown status";
+}
+
 export function taskStatusLabel(
   status: TaskStatus,
   t: TaskStatusTranslator,

@@ -26,6 +26,7 @@ import {
 
 import { getRolePolicy } from "@/features/workspaces/permissions-server";
 import { getWorkspaceContext } from "@/features/workspaces/context";
+import { taskStatusFallbackLabel } from "@/features/tasks/shared";
 
 import { candidateFullName, lowerLike, tokensMatch } from "./match";
 import {
@@ -317,8 +318,7 @@ export async function searchWorkspaceForActor(
   const query = normalizeSearchQuery(rawQuery);
   if (!query) return emptyWorkspaceSearchResults("");
   const taskStatusLabel =
-    options.taskStatusLabel ??
-      ((status: string) => status);
+    options.taskStatusLabel ?? taskStatusFallbackLabel;
 
   const limit = clampSearchLimit(options.limitPerGroup);
   const fetchLimit = limit + 1;

@@ -1485,6 +1485,7 @@ function useWriteActionPreview(
   input: Record<string, unknown>,
 ): { title: string; details: WriteActionDetail[] } {
   const t = useTranslations("shell.harlyAI");
+  const tBuiltInReason = useTranslations("labels.rejectionReasons.builtIn");
   const locale = useLocale();
   const detail =(label: string, value: string | null): WriteActionDetail[] =>
     value ? [{ label, value }] : [];
@@ -1512,7 +1513,11 @@ function useWriteActionPreview(
         details: [
           ...detail(
             t("detailReason"),
-            rejectionReasonLabel(optionalText(input.reasonCode) ?? LEGACY_REJECTION_REASON_CODE),
+            rejectionReasonLabel(
+              optionalText(input.reasonCode) ?? LEGACY_REJECTION_REASON_CODE,
+              undefined,
+              (key) => tBuiltInReason(key),
+            ),
           ),
           ...detail(t("detailNote"), optionalText(input.note)),
           ...detail(

@@ -1897,6 +1897,7 @@ export async function getCandidateProfile(candidateId: string) {
           application.status === "rejected"
             ? {
                 reasonLabel: rejectionReasonLabel(rejectionReasonCode, reasonLabels),
+                reasonCode: rejectionReasonCode,
                 note: rejectionNote,
                 rejectedAt: rejectedAt?.toISOString() ?? null,
               }

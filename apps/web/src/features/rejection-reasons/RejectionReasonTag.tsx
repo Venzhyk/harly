@@ -8,9 +8,12 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
+import { rejectionReasonOptionLabel } from "@/features/rejection-reasons/shared";
 
 export type ApplicationRejectionSummary = {
   reasonLabel: string | null;
+  /** Stable code lets the UI localize an untouched built-in label. */
+  reasonCode?: string | null;
   /** Internal note: team-only, never shown to the candidate. */
   note: string | null;
   rejectedAt: string | null;
@@ -33,10 +36,15 @@ export function RejectionReasonTag({
   className?: string;
 }) {
   const t = useTranslations("features.rejectionReasons.rejectionReasonTag");
+  const tBuiltIn = useTranslations("labels.rejectionReasons.builtIn");
   if (!rejection?.reasonLabel) return null;
-  const text = showStatus
-    ? t("rejectedWithReason", { reason: rejection.reasonLabel })
+  const reason = rejection.reasonCode
+    ? rejectionReasonOptionLabel(
+        { code: rejection.reasonCode, label: rejection.reasonLabel },
+        (key) => tBuiltIn(key),
+      )
     : rejection.reasonLabel;
+  const text = showStatus ? t("rejectedWithReason", { reason }) : reason;
   const base = cn("text-[13px] leading-5 text-soft-ink", className);
   if (!rejection.note) return <span className={base}>{text}</span>;
   return (

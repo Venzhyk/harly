@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { currentTaskDateKey, taskDateKey, taskDueState, taskStatusLabel } from "./shared";
+import { currentTaskDateKey, taskDateKey, taskDueState, taskStatusFallbackLabel, taskStatusLabel } from "./shared";
 
 describe("task date helpers", () => {
   it("keeps date-only values on their intended calendar day", () => {
@@ -21,6 +21,14 @@ describe("task date helpers", () => {
 });
 
 describe("task status labels", () => {
+  it("uses human-readable stable labels when no UI locale translator is supplied", () => {
+    expect(taskStatusFallbackLabel("pending")).toBe("To do");
+    expect(taskStatusFallbackLabel("in_progress")).toBe("In progress");
+    expect(taskStatusFallbackLabel("completed")).toBe("Done");
+    expect(taskStatusFallbackLabel("canceled")).toBe("Canceled");
+    expect(taskStatusFallbackLabel("unexpected_status")).toBe("Unknown status");
+  });
+
   it("resolves built-in statuses through the active locale catalog", () => {
     const english = {
       pending: "To do",
