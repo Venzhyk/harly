@@ -942,11 +942,11 @@
       "careers": "Кар’єра",
       "portal": "Портал",
       "notifications": "Сповіщення",
-      "unreadNotifications": "{count, plural, one {Сповіщення, непрочитаних: #} other {Сповіщення, непрочитаних: #}}",
+      "unreadNotifications": "{count, plural, one {Сповіщення: # непрочитане} few {Сповіщення: # непрочитані} many {Сповіщення: # непрочитаних} other {Сповіщення: # непрочитаного}}",
       "account": "Обліковий запис",
       "candidateAt": "Кандидат у компанії {orgName}",
       "profilePrivacy": "Профіль і приватність",
-      "unreadSuffix": "{count, plural, one {, непрочитаних: #} other {, непрочитаних: #}}"
+      "unreadSuffix": "{count, plural, one {, # непрочитане} few {, # непрочитані} many {, # непрочитаних} other {, # непрочитаного}}"
     },
     "progress": {
       "current": "Крок {step} із {total}: {name}",
@@ -958,7 +958,7 @@
       "clearAll": "Очистити все",
       "emptyTitle": "Усі оновлення переглянуто",
       "emptyDescription": "Тут з’являтимуться оновлення про події, пов’язані з вашими відгуками.",
-      "unreadCount": "{count, plural, one {# непрочитане} other {# непрочитаних}}",
+      "unreadCount": "{count, plural, one {# непрочитане} few {# непрочитані} many {# непрочитаних} other {# непрочитаного}}",
       "noneUnread": "Немає непрочитаних оновлень",
       "markAllRead": "Позначити все як прочитане",
       "markUnread": "Позначити як непрочитане",
@@ -968,7 +968,7 @@
     "interview": {
       "with": "З {name}",
       "addToCalendar": "Додати до календаря",
-      "duration": "{count, plural, one {# хв} other {# хв}}",
+      "duration": "{count, plural, one {# хв} few {# хв} many {# хв} other {# хв}}",
       "phone": "Телефонна розмова",
       "onSite": "В офісі",
       "video": "Відеодзвінок",
