@@ -1491,7 +1491,12 @@
       "sectionBenefits": "Переваги",
       "saveError": "Не вдалося зберегти вакансію. Спробуйте ще раз.",
       "savedAsDraftNoPermission": "Чернетку збережено. У вас немає прав на публікацію — зверніться до когось, хто їх має.",
-      "backToJob": "Вакансія"
+      "backToJob": "Вакансія",
+      "visibilityLabel": "Видимість вакансії",
+      "visibilityPublic": "Публічна",
+      "visibilityInternal": "Внутрішня",
+      "visibilityPublicDescription": "Кандидати можуть знайти цю вакансію на сторінці кар’єри й перейти за її публічним посиланням.",
+      "visibilityInternalDescription": "Цю вакансію бачать лише користувачі робочого простору з відповідними правами. Вона прихована від кандидатів і не відображається на публічних сторінках вакансій."
     },
     "table": {
       "search": "Пошук вакансій…",
@@ -9485,7 +9490,13 @@
         "endpointProxyOnly": "Use this for a gateway or proxy (LiteLLM, Azure API Management) or a model server such as Ollama, LM Studio or vLLM.",
         "endpointProviderProxy": "Use this for your own proxy or gateway in front of {provider}. Hosts outside {provider}'s own domain are rejected; pick OpenAI-compatible for those.",
         "onWithModel": "On",
-        "onWithHeuristics": "On (heuristics)"
+        "onWithHeuristics": "On (heuristics)",
+        "requestParams": "Параметри запиту за замовчуванням",
+        "requestParamsHelp": "Додаються до кожного запиту до цього сумісного з OpenAI провайдера, якщо параметр ще не задано в самому запиті. Підтримка й допустимі значення залежать від провайдера та моделі. Вводьте рядки як текст; для чисел, булевих значень, масивів, об’єктів або рядків у лапках використовуйте синтаксис JSON.",
+        "requestParamName": "Назва параметра",
+        "requestParamValue": "Значення",
+        "addParameter": "Додати параметр",
+        "removeParameter": "Видалити"
       },
       "assistantBrandingCard": {
         "saved": "Assistant saved",
@@ -10744,6 +10755,13 @@
           "save_failed": "The OpenRouter key could not be saved. Please try again.",
           "encryption": "The server has no usable encryption key."
         }
+      },
+      "defaultJobVisibilityCard": {
+        "title": "Видимість нових вакансій за замовчуванням",
+        "publicDescription": "Нові вакансії за замовчуванням будуть публічними й після публікації можуть з’явитися на сторінці кар’єри. Увімкніть, щоб за замовчуванням створювати їх внутрішніми.",
+        "internalDescription": "Нові вакансії за замовчуванням будуть внутрішніми й доступними лише у вашому робочому просторі, доки ви не зміните видимість. Вимкніть, щоб за замовчуванням створювати їх публічними.",
+        "saved": "Видимість вакансій за замовчуванням збережено.",
+        "updateFailed": "Не вдалося оновити налаштування."
       }
     },
     "search": {
@@ -13554,6 +13572,9 @@
       },
       "blindFeedbackSettingsActions": {
         "invalidSetting": "This setting isn't valid."
+      },
+      "jobVisibilitySettingsActions": {
+        "invalidSetting": "Некоректне налаштування."
       }
     },
     "documents": {

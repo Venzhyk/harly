@@ -9359,7 +9359,13 @@
         "endpointProxyOnly": "Gebruik dit voor een gateway of proxy (LiteLLM, Azure API Management) of een modelserver zoals Ollama, LM Studio of vLLM.",
         "endpointProviderProxy": "Gebruik dit voor je eigen proxy of gateway vóór {provider}. Hosts buiten het eigen domein van {provider} worden geweigerd. Kies in dat geval OpenAI-compatibel.",
         "onWithModel": "Aan",
-        "onWithHeuristics": "Aan (heuristiek)"
+        "onWithHeuristics": "Aan (heuristiek)",
+        "requestParams": "Default request parameters",
+        "requestParamsHelp": "Sent with every request to this OpenAI-compatible provider when the request does not already set that parameter. Support and accepted values depend on the provider and model. Enter strings as text; use JSON syntax for numbers, booleans, arrays, objects, or quoted strings.",
+        "requestParamName": "Parameter name",
+        "requestParamValue": "Value",
+        "addParameter": "Add parameter",
+        "removeParameter": "Remove"
       },
       "assistantBrandingCard": {
         "saved": "Assistent opgeslagen",
