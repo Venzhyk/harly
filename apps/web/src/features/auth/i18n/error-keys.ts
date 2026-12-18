@@ -14,3 +14,25 @@ export function authErrorKey(code: string | undefined, fallback: string): string
     default: return fallback;
   }
 }
+
+/** A setup API response intentionally contains operator-facing English text.
+ * Only the HTTP status is used here, keeping that text out of the UI. */
+export function setupClaimErrorKey(status: number): "rateLimited" | "failed" {
+  return status === 429 ? "rateLimited" : "failed";
+}
+
+export type InvitationStatusKey =
+  | "statusAccepted"
+  | "statusRejected"
+  | "statusCanceled"
+  | "statusUnknown";
+
+/** Invitation status is an API enum; never show an unrecognized enum value. */
+export function invitationStatusKey(status: string): InvitationStatusKey {
+  switch (status) {
+    case "accepted": return "statusAccepted";
+    case "rejected": return "statusRejected";
+    case "canceled": return "statusCanceled";
+    default: return "statusUnknown";
+  }
+}

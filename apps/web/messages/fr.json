@@ -1134,7 +1134,8 @@
     "pointThreeBody": "Sans tarif par utilisateur ni dépendance à un fournisseur. Invitez votre équipe et commencez à recruter.",
     "brandHeading": "Configurons votre espace de recrutement.",
     "tagline": "Logiciel open source de suivi des candidatures",
-    "github": "Harly sur GitHub"
+    "github": "Harly sur GitHub",
+    "rateLimited": "Trop de tentatives. Patientez un instant, puis réessayez."
   },
   "accessDemo": {
     "title": "Accéder à la démo",
@@ -1198,7 +1199,8 @@
     "socialFailed": "Impossible de continuer avec {provider}. Utilisez le compte {email}.",
     "useInvitedEmail": "Utilisez le compte {email}.",
     "orPassword": "ou créez un mot de passe",
-    "signInFailed": "La connexion n’a pas abouti. Utilisez le compte {email} et réessayez."
+    "signInFailed": "La connexion n’a pas abouti. Utilisez le compte {email} et réessayez.",
+    "statusUnknown": "inconnu"
   },
   "accessOnboarding": {
     "back": "Retour",

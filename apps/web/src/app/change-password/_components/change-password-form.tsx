@@ -26,7 +26,7 @@ export function ChangePasswordForm() {
     startTransition(async () => {
       const res = await completeForcedPasswordChangeAction({ password });
       if (!res.ok) {
-        toast.error(res.error ?? t("failed"));
+        toast.error(t("failed"));
         return;
       }
       toast.success(t("updated"));

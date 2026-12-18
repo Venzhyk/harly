@@ -1134,7 +1134,8 @@
     "pointThreeBody": "No per-seat pricing, no lock-in. Invite your team and start hiring.",
     "brandHeading": "Let's get your hiring home set up.",
     "tagline": "Open-source applicant tracking system",
-    "github": "Harly on GitHub"
+    "github": "Harly on GitHub",
+    "rateLimited": "Too many attempts. Wait a little and try again."
   },
   "accessDemo": {
     "title": "Enter the demo",
@@ -1198,7 +1199,8 @@
     "socialFailed": "Unable to continue with {provider}. Use the account for {email}.",
     "useInvitedEmail": "Use the account for {email}.",
     "orPassword": "or create a password",
-    "signInFailed": "Sign-in did not complete. Use the account for {email} and try again."
+    "signInFailed": "Sign-in did not complete. Use the account for {email} and try again.",
+    "statusUnknown": "unknown"
   },
   "accessOnboarding": {
     "back": "Back",

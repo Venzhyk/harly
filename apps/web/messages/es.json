@@ -1134,7 +1134,8 @@
     "pointThreeBody": "Sin cobro por usuario ni dependencia de un proveedor. Invita a tu equipo y empieza a contratar.",
     "brandHeading": "Preparemos tu espacio de contratación.",
     "tagline": "Sistema de seguimiento de candidatos de código abierto",
-    "github": "Harly en GitHub"
+    "github": "Harly en GitHub",
+    "rateLimited": "Demasiados intentos. Espera un poco y vuelve a intentarlo."
   },
   "accessDemo": {
     "title": "Entrar a la demo",
@@ -1198,7 +1199,8 @@
     "socialFailed": "No se pudo continuar con {provider}. Usa la cuenta {email}.",
     "useInvitedEmail": "Usa la cuenta {email}.",
     "orPassword": "o crea una contraseña",
-    "signInFailed": "No se completó el inicio de sesión. Usa la cuenta {email} e inténtalo de nuevo."
+    "signInFailed": "No se completó el inicio de sesión. Usa la cuenta {email} e inténtalo de nuevo.",
+    "statusUnknown": "desconocido"
   },
   "accessOnboarding": {
     "back": "Atrás",

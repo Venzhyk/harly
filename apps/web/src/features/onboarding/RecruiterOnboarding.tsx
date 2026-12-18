@@ -72,11 +72,11 @@ export function RecruiterOnboarding({
         const trimmed = jobTitle.trim();
         if (trimmed) {
           const res = await saveUserRoleAction(trimmed);
-          if (!res.ok) return setError(res.error ?? t("roleFailed"));
+          if (!res.ok) return setError(t("roleFailed"));
         }
         const avatarRes = await saveOnboardingAvatarAction(avatar || null);
         if (!avatarRes.ok) {
-          return setError(avatarRes.error ?? t("photoFailed"));
+          return setError(t("photoFailed"));
         }
         setStep(1);
       });
@@ -90,7 +90,7 @@ export function RecruiterOnboarding({
   function finish() {
     startTransition(async () => {
       const res = await completeRecruiterOnboardingAction();
-      if (!res.ok) return setError(res.error ?? t("finishFailed"));
+      if (!res.ok) return setError(t("finishFailed"));
       setDone(true);
     });
   }

@@ -1134,7 +1134,8 @@
     "pointThreeBody": "Geen prijs per gebruiker en geen leveranciersafhankelijkheid. Nodig je team uit en begin met werven.",
     "brandHeading": "Laten we je werkomgeving voor recruitment instellen.",
     "tagline": "Open source systeem voor sollicitatiebeheer",
-    "github": "Harly op GitHub"
+    "github": "Harly op GitHub",
+    "rateLimited": "Te veel pogingen. Wacht even en probeer het opnieuw."
   },
   "accessDemo": {
     "title": "Demo openen",
@@ -1198,7 +1199,8 @@
     "socialFailed": "Doorgaan met {provider} is niet gelukt. Gebruik het account {email}.",
     "useInvitedEmail": "Gebruik het account {email}.",
     "orPassword": "of maak een wachtwoord aan",
-    "signInFailed": "Aanmelden is niet voltooid. Gebruik het account {email} en probeer het opnieuw."
+    "signInFailed": "Aanmelden is niet voltooid. Gebruik het account {email} en probeer het opnieuw.",
+    "statusUnknown": "onbekend"
   },
   "accessOnboarding": {
     "back": "Terug",

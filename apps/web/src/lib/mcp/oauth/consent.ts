@@ -91,14 +91,3 @@ export async function evaluateConsentGate(
   if (grantedScopes.length === 0) return { ok: false, block: { reason: "no_permission" } };
   return { ok: true, settings, grantedScopes, ip };
 }
-
-export const CONSENT_BLOCK_MESSAGE_KEYS: Record<ConsentBlock["reason"], { title: string; body: string }> = {
-  mcp_disabled: { title: "block.mcp_disabled.title", body: "block.mcp_disabled.body" },
-  no_permission: { title: "block.no_permission.title", body: "block.no_permission.body" },
-  client_not_allowed: { title: "block.client_not_allowed.title", body: "block.client_not_allowed.body" },
-  ip_blocked: { title: "block.ip_blocked.title", body: "block.ip_blocked.body" },
-  domain_blocked: { title: "block.domain_blocked.title", body: "block.domain_blocked.body" },
-  needs_2fa: { title: "block.needs_2fa.title", body: "block.needs_2fa.body" },
-  needs_passkey: { title: "block.needs_passkey.title", body: "block.needs_passkey.body" },
-  must_change_password: { title: "block.must_change_password.title", body: "block.must_change_password.body" },
-};

@@ -1134,7 +1134,8 @@
     "pointThreeBody": "Keine nutzerbasierte Preisgestaltung und keine Anbieterbindung. Lade dein Team ein und beginne mit der Personalsuche.",
     "brandHeading": "Richten wir deinen Recruiting-Arbeitsbereich ein.",
     "tagline": "Bewerbermanagement als Open Source",
-    "github": "Harly auf GitHub"
+    "github": "Harly auf GitHub",
+    "rateLimited": "Zu viele Versuche. Bitte warten Sie kurz und versuchen Sie es erneut."
   },
   "accessDemo": {
     "title": "Demo öffnen",
@@ -1198,7 +1199,8 @@
     "socialFailed": "Fortfahren mit {provider} nicht möglich. Verwende das Konto {email}.",
     "useInvitedEmail": "Verwende das Konto {email}.",
     "orPassword": "oder Passwort erstellen",
-    "signInFailed": "Die Anmeldung wurde nicht abgeschlossen. Verwende das Konto {email} und versuche es erneut."
+    "signInFailed": "Die Anmeldung wurde nicht abgeschlossen. Verwende das Konto {email} und versuche es erneut.",
+    "statusUnknown": "unbekannt"
   },
   "accessOnboarding": {
     "back": "Zurück",

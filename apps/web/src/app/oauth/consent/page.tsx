@@ -11,14 +11,50 @@ import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
 import { StatusPill } from "@/components/ui/status-pill";
 import { validateAuthorizeRequest, type ValidAuthorizeRequest } from "@/lib/mcp/oauth/authorize";
-import { CONSENT_BLOCK_MESSAGE_KEYS, evaluateConsentGate, type ConsentBlock } from "@/lib/mcp/oauth/consent";
+import { evaluateConsentGate, type ConsentBlock } from "@/lib/mcp/oauth/consent";
+import {
+  CONSENT_BLOCK_MESSAGE_KEYS,
+  requestErrorMessageKey,
+  requestReasonMessageKey,
+} from "@/lib/mcp/oauth/consent-message-keys";
 import { redirectDisplayHost } from "@/lib/mcp/oauth/redirect";
-import { describeScopes, needsUnverifiedWriteWarning } from "@/lib/mcp/oauth/scope-labels";
+import {
+  describeScopes,
+  needsUnverifiedWriteWarning,
+  type ScopeDescriptionKey,
+  type ScopeLabelKey,
+} from "@/lib/mcp/oauth/scope-labels";
+import type { RequestErrorMessageKey, RequestReasonMessageKey } from "@/lib/mcp/oauth/consent-message-keys";
 import type { McpScope } from "@/lib/mcp/types";
 
 export const dynamic = "force-dynamic";
 
 type SearchParams = Record<string, string | string[] | undefined>;
+type ConsentMessageKey =
+  | "request.title"
+  | "request.default"
+  | RequestReasonMessageKey
+  | RequestErrorMessageKey
+  | "app.known"
+  | "app.unverified"
+  | "app.returns"
+  | "app.allow"
+  | "app.signed_in"
+  | "app.unverified_warning"
+  | "app.unverified_write_warning"
+  | "scope.read"
+  | "scope.write"
+  | ScopeLabelKey
+  | ScopeDescriptionKey
+  | "data_warning"
+  | "action.deny"
+  | "action.allow"
+  | "action.security"
+  | "action.password"
+  | "action.back"
+  | (typeof CONSENT_BLOCK_MESSAGE_KEYS)[ConsentBlock["reason"]]["title"]
+  | (typeof CONSENT_BLOCK_MESSAGE_KEYS)[ConsentBlock["reason"]]["body"]
+  | "metadata.title";
 
 function toParams(raw: SearchParams): URLSearchParams {
   const params = new URLSearchParams();
@@ -29,21 +65,10 @@ function toParams(raw: SearchParams): URLSearchParams {
   return params;
 }
 
-// Query parameters are untrusted. Only recognized error and reason codes map to fixed localized copy.
-const REQUEST_REASON_KEYS: Record<string, string> = {
-  client_id_missing: "request.client_id_missing", client_unknown: "request.client_unknown",
-  client_expired: "request.client_expired", client_blocked: "request.client_blocked",
-  client_metadata_unverifiable: "request.client_metadata_unverifiable",
-  redirect_uri_missing: "request.redirect_uri_missing", redirect_uri_mismatch: "request.redirect_uri_mismatch",
-};
-const REQUEST_ERROR_KEYS: Record<string, string> = {
-  invalid_client: "request.invalid_client", invalid_request: "request.invalid_request",
-};
-
 export default async function ConsentPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const params = toParams(await searchParams);
   const [branding, t] = await Promise.all([getAuthBranding(), getTranslations("oauthConsent")]);
-  const msg = (key: string, values?: Record<string, string>) =>
+  const msg = (key: ConsentMessageKey, values?: Record<string, string>) =>
     values ? t(key as never, values as never) : t(key as never);
 
   let body: React.ReactNode;
@@ -54,10 +79,10 @@ export default async function ConsentPage({ searchParams }: { searchParams: Prom
       <MessageCard
         title={msg("request.title")}
         message={
-          reason && Object.hasOwn(REQUEST_REASON_KEYS, reason)
-            ? msg(REQUEST_REASON_KEYS[reason]!)
-            : Object.hasOwn(REQUEST_ERROR_KEYS, requestError)
-              ? msg(REQUEST_ERROR_KEYS[requestError]!)
+          reason && requestReasonMessageKey(reason)
+            ? msg(requestReasonMessageKey(reason)!)
+            : requestErrorMessageKey(requestError)
+              ? msg(requestErrorMessageKey(requestError)!)
               : msg("request.default")
         }
       />
@@ -65,9 +90,9 @@ export default async function ConsentPage({ searchParams }: { searchParams: Prom
   } else {
     const validation = await validateAuthorizeRequest(params);
     if (!validation.ok) {
-      const errorKey = Object.hasOwn(REQUEST_ERROR_KEYS, validation.error) ? REQUEST_ERROR_KEYS[validation.error]! : "request.default";
-      const reasonKey = validation.kind === "page" && Object.hasOwn(REQUEST_REASON_KEYS, validation.reason)
-        ? REQUEST_REASON_KEYS[validation.reason]!
+      const errorKey = requestErrorMessageKey(validation.error) ?? "request.default";
+      const reasonKey = validation.kind === "page" && requestReasonMessageKey(validation.reason)
+        ? requestReasonMessageKey(validation.reason)!
         : errorKey;
       body = <MessageCard title={msg("request.title")} message={msg(reasonKey)} />;
     } else {
@@ -147,7 +172,7 @@ function ConsentCard({
   workspaceName: string;
   workspaceId: string;
   userEmail: string;
-  msg: (key: string, values?: Record<string, string>) => string;
+  msg: (key: ConsentMessageKey, values?: Record<string, string>) => string;
 }) {
   const { client } = request;
   const described = describeScopes(scopes);
@@ -232,7 +257,7 @@ function ScopeGroup({
   icon: React.ReactNode;
   heading: string;
   items: ReturnType<typeof describeScopes>;
-  msg: (key: string, values?: Record<string, string>) => string;
+  msg: (key: ConsentMessageKey, values?: Record<string, string>) => string;
 }) {
   if (items.length === 0) return null;
   return (
@@ -263,7 +288,7 @@ function MessageCard({ title, message, action }: { title: string; message: strin
   );
 }
 
-function BlockedCard({ block, msg }: { block: ConsentBlock; msg: (key: string, values?: Record<string, string>) => string }) {
+function BlockedCard({ block, msg }: { block: ConsentBlock; msg: (key: ConsentMessageKey, values?: Record<string, string>) => string }) {
   const copy = CONSENT_BLOCK_MESSAGE_KEYS[block.reason];
   const action =
     block.reason === "needs_2fa" || block.reason === "needs_passkey" ? (

@@ -33,7 +33,7 @@ async function activateFirstOrganization(
   const organizationsResult = await authClient.organization.list();
 
   if (organizationsResult.error) {
-    return organizationsResult.error.message ?? t("organizationListFailed");
+    return t("organizationListFailed");
   }
 
   const organizationId = organizationsResult.data?.[0]?.id;
@@ -44,7 +44,7 @@ async function activateFirstOrganization(
   });
 
   if (activeResult.error) {
-    return activeResult.error.message ?? t("organizationActivateFailed");
+    return t("organizationActivateFailed");
   }
 
   return null;
@@ -290,8 +290,7 @@ export function LoginForm({
       });
 
       if (!verifyRes.ok) {
-        const data = await verifyRes.json();
-        setError(data.error ?? t("passkeyVerifyFailed"));
+        setError(t("passkeyVerifyFailed"));
         return;
       }
       window.location.href = callbackURL;

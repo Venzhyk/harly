@@ -17,6 +17,10 @@ operators. How to cut a release is in [RELEASING.md](RELEASING.md). The
 
 - Ukrainian (`uk`) is available as a locale with English fallback while its UI and email catalogs await translation and review. Email language remains an explicit recipient preference.
 
+### Changed
+
+- Ukrainian now covers sign-in, setup, workspace invitations, onboarding, and OAuth consent, with localized fallbacks for provider and server errors.
+
 ## [0.7.0] - 2026-12-18
 
 This feature release adds job visibility controls and configurable defaults for OpenAI-compatible providers. It includes two database migrations (`0172` and `0173`) that run automatically on startup; take a backup before upgrading.

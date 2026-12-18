@@ -33,7 +33,7 @@ export function AcceptInvitationButton({
       const result = await acceptWorkspaceInvitationAction(invitationId);
 
       if (!result.success || !result.organizationId) {
-        toast.error(result.error ?? t("acceptFailed"));
+        toast.error(t("acceptFailed"));
         return;
       }
 
