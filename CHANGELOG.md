@@ -13,6 +13,10 @@ operators. How to cut a release is in [RELEASING.md](RELEASING.md). The
 
 ## [Unreleased]
 
+### Fixed
+
+- OpenAI-compatible requests set `reasoning_effort` to `none` by default to avoid empty responses when reasoning consumes a short output limit.
+
 ## [0.6.2] - 2026-12-10
 
 This patch restores visual consistency across the recruiting dashboard and makes demo verification recoverable when it fails or stalls. Upgrading from 0.6.1 requires no new database migrations.

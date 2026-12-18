@@ -58,6 +58,32 @@ describe("provider registry", () => {
     expect(calls[0]).toBe("https://gateway.example.com/v1/chat/completions");
   });
 
+  it("sets reasoning effort to none for OpenAI-compatible requests", async () => {
+    let requestBody: Record<string, unknown> | undefined;
+    const ssrf = await import("@/lib/ssrf");
+    const spy = vi
+      .spyOn(ssrf, "safeFetchHttp")
+      .mockImplementation(async (_url: string, init?: RequestInit) => {
+        requestBody = JSON.parse(String(init?.body)) as Record<string, unknown>;
+        return new Response("{}", { status: 500 });
+      });
+    const model = getModel({
+      provider: "openai-compatible",
+      modelId: "test-model",
+      apiKey: "",
+      baseUrl: "https://compatible.example.com/v1",
+    });
+    await (
+      model as unknown as {
+        doGenerate: (options: unknown) => Promise<unknown>;
+      }
+    )
+      .doGenerate({ prompt: [{ role: "user", content: [{ type: "text", text: "hi" }] }] })
+      .catch(() => undefined);
+    spy.mockRestore();
+    expect(requestBody?.reasoning_effort).toBe("none");
+  });
+
   it("rejects an unsafe base URL when building the client", () => {
     expect(() =>
       getModel({ provider: "openai", modelId: "m", apiKey: "k", baseUrl: "https://evil.example.com" }),

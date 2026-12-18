@@ -22,6 +22,44 @@ type BuildArgs = { modelId: string; apiKey: string; baseUrl: string | undefined 
 type FetchFn = typeof fetch;
 
 /**
+ * OpenAI-compatible APIs can use reasoning_effort to control model reasoning.
+ * Default it to none unless a caller explicitly requests another level.
+ */
+function createReasoningEffortFetch(inner: FetchFn): FetchFn {
+  return (async (input, init) => {
+    const request = new Request(input, init);
+    if (
+      !request.headers.get("content-type")?.includes("application/json") ||
+      !request.body
+    ) {
+      return inner(request);
+    }
+
+    let body: unknown;
+    try {
+      body = await request.clone().json();
+    } catch {
+      return inner(request);
+    }
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return inner(request);
+    }
+
+    const payload = body as Record<string, unknown>;
+    if (payload.reasoning_effort !== undefined) return inner(request);
+
+    return inner(request.url, {
+      method: request.method,
+      headers: request.headers,
+      body: JSON.stringify({ ...payload, reasoning_effort: "none" }),
+      signal: request.signal,
+    });
+  }) as FetchFn;
+}
+
+const openAiCompatibleFetch = createReasoningEffortFetch(safeAiFetch);
+
+/**
  * Azure OpenAI authenticates with an `api-key` header, not a bearer token, and
  * dated APIs need `?api-version=`. The AI SDK joins paths onto the base URL, so
  * the query is lifted off the base URL and re-attached to every request.
@@ -68,7 +106,7 @@ const FACTORIES: Record<AiProviderKind, (args: BuildArgs) => LanguageModel> = {
   // Chat Completions is the lowest common denominator across gateways, so use
   // `.chat` rather than the Responses API that `createOpenAI()(id)` selects.
   "openai-compatible": ({ modelId, apiKey, baseUrl }) =>
-    createOpenAI({ apiKey, baseURL: baseUrl, fetch: safeAiFetch }).chat(modelId),
+    createOpenAI({ apiKey, baseURL: baseUrl, fetch: openAiCompatibleFetch }).chat(modelId),
   azure: ({ modelId, apiKey, baseUrl }) => {
     if (!baseUrl) throw new Error("Azure OpenAI needs your resource endpoint.");
     const { baseURL, apiVersion } = splitAzureEndpoint(baseUrl);
