@@ -24,17 +24,21 @@ describe("legal localization catalogs", () => {
       for (const page of pageKeys) {
         const source = english[jurisdiction][page];
         const decoded = decodeLegalTemplateTokens(source);
-        expect(decodeLegalTemplateTokens(ukrainian[jurisdiction][page])).toBe(decoded);
+        const translated = decodeLegalTemplateTokens(ukrainian[jurisdiction][page]);
+        expect(translated).not.toBe(decoded);
+        expect((translated.match(/[А-Яа-яІіЇїЄєҐґ]/g) ?? []).length).toBeGreaterThan(50);
         expect(decoded.match(/\{\{[^}]+\}\}/g)?.sort()).toEqual(
-          decodeLegalTemplateTokens(ukrainian[jurisdiction][page]).match(/\{\{[^}]+\}\}/g)?.sort(),
+          translated.match(/\{\{[^}]+\}\}/g)?.sort(),
         );
+        expect(markupSignature(translated)).toEqual(markupSignature(decoded));
       }
     }
   });
 
   it("includes localized public legal UI and an explicit template translation notice", () => {
     expect(uk.features.legal.legalIndexView.title).not.toBe(en.features.legal.legalIndexView.title);
-    expect(uk.features.workspaces.legalSettingsCard.templateTranslationNotice).toContain("юридичної перевірки");
+    expect(uk.features.workspaces.legalSettingsCard.templateTranslationNotice).toContain("не пройшов юридичної перевірки");
+    expect(uk.features.workspaces.legalSettingsCard.templateTranslationNotice).toContain("кваліфікований юрист");
     expect(uk.features.legal.demoContent.disclaimer).not.toBe(en.features.legal.demoContent.disclaimer);
   });
 
@@ -57,3 +61,16 @@ describe("legal localization catalogs", () => {
       .toBe("<em>Демо-зразок.</em><p>Fictional policy body.</p>");
   });
 });
+
+function markupSignature(markdown: string) {
+  return {
+    headings: [...markdown.matchAll(/^(#{1,6})\s/gm)].map((match) => match[1].length),
+    unorderedLists: (markdown.match(/^- /gm) ?? []).length,
+    orderedLists: (markdown.match(/^\d+\. /gm) ?? []).length,
+    blockquotes: (markdown.match(/^> /gm) ?? []).length,
+    tables: (markdown.match(/^\|/gm) ?? []).length,
+    horizontalRules: (markdown.match(/^---$/gm) ?? []).length,
+    links: [...markdown.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)].map((match) => match[1]),
+    strong: (markdown.match(/\*\*/g) ?? []).length,
+  };
+}
