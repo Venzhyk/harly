@@ -12374,7 +12374,7 @@
         "rejectMany": "{count, plural, one {Відхилити # відгук?} few {Відхилити # відгуки?} many {Відхилити # відгуків?} other {Відхилити # відгука?}}",
         "appliesTo": "Стосується вакансії {job}.",
         "allFor": "Усі — для вакансії {job}.",
-        "acrossJobs": "Для {count} вакансій.",
+        "acrossJobs": "{count, plural, one {Для # вакансії} few {Для # вакансій} many {Для # вакансій} other {Для # вакансій}}.",
         "confirmOne": "Відхилити кандидата",
         "confirmMany": "{count, plural, one {Відхилити # відгук} few {Відхилити # відгуки} many {Відхилити # відгуків} other {Відхилити # відгука}}",
         "successOne": "Кандидата {name} відхилено.",
