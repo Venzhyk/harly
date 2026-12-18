@@ -11,12 +11,26 @@ import { consumeDemoAiDailyBudget } from "./demo-budget";
 import { getDemoAiModelConfig } from "./demo";
 import { isAiProviderId, type AiModelConfig } from "./providers";
 
+function parseAiRequestParams(value: string | null | undefined): Record<string, unknown> | null {
+  if (!value) return null;
+  try {
+    const parsed: unknown = JSON.parse(value);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? (parsed as Record<string, unknown>)
+      : null;
+  } catch {
+    return null;
+  }
+}
+
 export type WorkspaceAiStatus = {
   enabled: boolean;
   provider: string | null;
   modelId: string | null;
   /** Optional custom API base URL. */
   baseUrl: string | null;
+  /** Optional default request fields sent to OpenAI-compatible chat APIs. */
+  requestParams: Record<string, unknown> | null;
   /** True only when a key is stored (never the key itself). */
   hasApiKey: boolean;
   /** False when AI_ENCRYPTION_KEY is missing/invalid , AI can't be used. */
@@ -54,6 +68,7 @@ export async function getWorkspaceAiStatus(
       aiProvider: workspaceSettings.aiProvider,
       aiModelId: workspaceSettings.aiModelId,
       aiBaseUrl: workspaceSettings.aiBaseUrl,
+      aiRequestParams: workspaceSettings.aiRequestParams,
       aiApiKeyCiphertext: workspaceSettings.aiApiKeyCiphertext,
       aiAutoScore: workspaceSettings.aiAutoScore,
       aiDuplicateCheck: workspaceSettings.aiDuplicateCheck,
@@ -70,6 +85,7 @@ export async function getWorkspaceAiStatus(
     provider: demoConfig ? demoConfig.provider : (row?.aiProvider ?? null),
     modelId: demoConfig ? demoConfig.modelId : (row?.aiModelId ?? null),
     baseUrl: demoConfig ? null : (row?.aiBaseUrl ?? null),
+    requestParams: demoConfig ? null : parseAiRequestParams(row?.aiRequestParams),
     hasApiKey: demoConfig ? true : Boolean(row?.aiApiKeyCiphertext),
     encryptionReady: demoConfig ? true : isEncryptionConfigured(),
     // Background automations (auto-score on apply, duplicate checks) stay as
@@ -144,6 +160,7 @@ export async function getWorkspaceAiConfig(
       aiProvider: workspaceSettings.aiProvider,
       aiModelId: workspaceSettings.aiModelId,
       aiBaseUrl: workspaceSettings.aiBaseUrl,
+      aiRequestParams: workspaceSettings.aiRequestParams,
       aiApiKeyCiphertext: workspaceSettings.aiApiKeyCiphertext,
       aiApiKeyIv: workspaceSettings.aiApiKeyIv,
       aiApiKeyTag: workspaceSettings.aiApiKeyTag,
@@ -178,6 +195,7 @@ export async function getWorkspaceAiConfig(
       modelId: row.aiModelId,
       apiKey,
       baseUrl: row.aiBaseUrl ?? undefined,
+      requestParams: parseAiRequestParams(row.aiRequestParams) ?? undefined,
       healthWorkspaceId: workspaceId,
       resumeAnonymization: Boolean(row.aiResumeAnonymization),
     };

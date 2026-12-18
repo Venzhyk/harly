@@ -700,6 +700,8 @@ export const workspaceSettings = pgTable("workspace_settings", {
   aiEnabled: boolean("ai_enabled").default(false).notNull(),
   aiProvider: text("ai_provider"),
   aiModelId: text("ai_model_id"),
+  // Default request fields merged into OpenAI-compatible chat requests.
+  aiRequestParams: text("ai_request_params"),
   // Optional custom API base URL for self-hosted / proxy endpoints.
   aiBaseUrl: text("ai_base_url"),
   aiApiKeyCiphertext: text("ai_api_key_ciphertext"),

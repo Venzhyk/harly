@@ -1,5 +1,5 @@
 {
-  "id": "4c669780-f97a-4a9b-af15-9553ca0f882c",
+  "id": "225a1bb6-bc33-4180-bd37-14e7361a3fba",
   "prevId": "67a95027-fa2f-4547-9e8d-e2158dba64cd",
   "version": "7",
   "dialect": "postgresql",
@@ -13538,14 +13538,6 @@
           "notNull": true,
           "default": "'draft'"
         },
-        "visibility": {
-          "name": "visibility",
-          "type": "job_visibility",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'public'"
-        },
         "published_at": {
           "name": "published_at",
           "type": "timestamp with time zone",
@@ -26362,14 +26354,6 @@
           "notNull": true,
           "default": "'hero'"
         },
-        "default_job_visibility": {
-          "name": "default_job_visibility",
-          "type": "job_visibility",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'public'"
-        },
         "logo_style": {
           "name": "logo_style",
           "type": "logo_style",
@@ -26447,6 +26431,12 @@
         },
         "ai_model_id": {
           "name": "ai_model_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ai_request_params": {
+          "name": "ai_request_params",
           "type": "text",
           "primaryKey": false,
           "notNull": false
@@ -27965,14 +27955,6 @@
         "draft",
         "open",
         "closed"
-      ]
-    },
-    "public.job_visibility": {
-      "name": "job_visibility",
-      "schema": "public",
-      "values": [
-        "public",
-        "internal"
       ]
     },
     "public.logo_style": {

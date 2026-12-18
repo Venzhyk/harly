@@ -38,10 +38,26 @@ export type AiSettingsActionResult = { ok: boolean; error?: string };
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
 
+const requestParamsSchema = z.record(z.string().trim().min(1).max(100), z.unknown()).optional();
+
+function validRequestParams(params: Record<string, unknown> | undefined): boolean {
+  if (!params) return true;
+  const entries = Object.entries(params);
+  if (entries.length > 32 || entries.some(([key]) => ["__proto__", "prototype", "constructor"].includes(key))) {
+    return false;
+  }
+  try {
+    return JSON.stringify(params).length <= 8_000;
+  } catch {
+    return false;
+  }
+}
+
 function buildSaveSchema(t: Translate) {
   return z.object({
     provider: z.string().min(1),
     modelId: z.string().trim().min(1, t("chooseModel")).max(200),
+    requestParams: requestParamsSchema,
     apiKey: z.string().trim().max(500).optional(),
     baseUrl: z.string().trim().max(500).optional(),
     enabled: z.boolean(),
@@ -52,6 +68,7 @@ function buildSaveSchema(t: Translate) {
 export async function saveAiSettingsAction(input: {
   provider: string;
   modelId: string;
+  requestParams?: Record<string, unknown>;
   apiKey?: string;
   baseUrl?: string;
   enabled: boolean;
@@ -76,9 +93,12 @@ export async function saveAiSettingsAction(input: {
     };
   }
 
-  const { provider, modelId, apiKey, baseUrl, enabled, autoScore } = parsed.data;
+  const { provider, modelId, requestParams, apiKey, baseUrl, enabled, autoScore } = parsed.data;
   if (!isAiProviderId(provider)) {
     return { ok: false, error: t("unknownProvider") };
+  }
+  if (!validRequestParams(requestParams)) {
+    return { ok: false, error: t("invalidSettings") };
   }
 
   try {
@@ -123,6 +143,7 @@ export async function saveAiSettingsAction(input: {
       aiEnabled: enabled,
       aiProvider: provider,
       aiModelId: modelId,
+      aiRequestParams: getProvider(provider)?.kind === "openai-compatible" ? JSON.stringify(requestParams ?? {}) : null,
       aiBaseUrl: baseUrl || null,
       aiAutoScore: autoScore ?? false,
       ...keyColumns,
@@ -133,6 +154,7 @@ export async function saveAiSettingsAction(input: {
         aiEnabled: enabled,
         aiProvider: provider,
         aiModelId: modelId,
+        aiRequestParams: getProvider(provider)?.kind === "openai-compatible" ? JSON.stringify(requestParams ?? {}) : null,
         aiBaseUrl: baseUrl || null,
         aiAutoScore: autoScore ?? false,
         ...keyColumns,
@@ -162,6 +184,7 @@ export async function disableAiAction(): Promise<AiSettingsActionResult> {
 export async function testAiConnectionAction(input: {
   provider: string;
   modelId: string;
+  requestParams?: Record<string, unknown>;
   apiKey?: string;
   baseUrl?: string;
 }): Promise<AiSettingsActionResult> {
@@ -175,6 +198,11 @@ export async function testAiConnectionAction(input: {
   if (!isAiProviderId(input.provider)) {
     return { ok: false, error: t("unknownProvider") };
   }
+  const parsedRequestParams = requestParamsSchema.safeParse(input.requestParams);
+  if (!parsedRequestParams.success || !validRequestParams(parsedRequestParams.data)) {
+    return { ok: false, error: t("invalidSettings") };
+  }
+  const requestParams = parsedRequestParams.data;
   if (!input.modelId.trim()) {
     return { ok: false, error: t("chooseModelFirst") };
   }
@@ -205,6 +233,7 @@ export async function testAiConnectionAction(input: {
     const model = getModel({
       provider: input.provider,
       modelId: input.modelId.trim(),
+      requestParams,
       apiKey,
       baseUrl: input.baseUrl?.trim() || undefined,
     });
@@ -229,6 +258,7 @@ export async function testAiConnectionAction(input: {
     const model = getModel({
       provider: input.provider,
       modelId: input.modelId.trim(),
+      requestParams,
       apiKey,
       baseUrl: input.baseUrl?.trim() || undefined,
     });
