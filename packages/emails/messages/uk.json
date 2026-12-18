@@ -53,10 +53,10 @@
     "button": "Відкрити панель"
   },
   "invitation": {
-    "subject": "{inviter} запросив(-ла) вас до простору {workspace}",
-    "preview": "{inviter} додав(-ла) вас до простору {workspace} у Harly.",
+    "subject": "Запрошення від {inviter} до простору {workspace}",
+    "preview": "Запрошення від {inviter}: приєднайтеся до простору {workspace} у Harly.",
     "heading": "Вас запрошено до простору {workspace}",
-    "body": "<strong>{inviter}</strong> додав(-ла) вас до простору <strong>{workspace}</strong> з роллю <strong>{role}</strong>. Натисніть нижче, щоб прийняти запрошення та налаштувати обліковий запис.",
+    "body": "Запрошення від <strong>{inviter}</strong> надає доступ до простору <strong>{workspace}</strong> з роллю <strong>{role}</strong>. Натисніть нижче, щоб прийняти його та налаштувати обліковий запис.",
     "button": "Прийняти запрошення",
     "notice": "Запрошення дійсне 7 днів. Не очікували на нього? Можете просто проігнорувати цей лист.",
     "roles": {
@@ -171,7 +171,7 @@
     "body": "Компанія {company} просить вас переглянути та підписати документ.",
     "reminderBody": "Нагадуємо: компанія {company} досі очікує на ваш підпис.",
     "document": "Документ",
-    "requestedBy": "Запит надіслав(-ла)",
+    "requestedBy": "Хто надіслав запит",
     "yourTurn": "Ваша черга",
     "signerPosition": "Підписант: {order} із {total}",
     "expires": "Посилання дійсне до",
