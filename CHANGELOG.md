@@ -13,6 +13,10 @@ operators. How to cut a release is in [RELEASING.md](RELEASING.md). The
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-18
+
+This feature release adds job visibility controls and configurable defaults for OpenAI-compatible providers. It includes two database migrations (`0172` and `0173`) that run automatically on startup; take a backup before upgrading.
+
 ### Added
 
 - **Public and internal job visibility.** Choose a workspace default for the visibility toggle on new dashboard jobs and set each job's visibility independently of its draft/open/closed status. Making an internal job public requires the separate `jobs:publish` permission through the dashboard, REST API and MCP. Internal jobs stay available in the ATS under existing permissions and job scope, but are excluded from public job pages, links, APIs, embeds, search results and candidate job discovery in the portal. Candidates who applied before a job became internal retain access to their own application and its linked offer and signing flow. Changing a published job to internal removes it from public surfaces immediately; changing the workspace default affects only the initial value on the dashboard's new-job form. Existing jobs retain public visibility; drafts remain private until published.
@@ -1166,7 +1170,8 @@ upgrade holds locks until it commits. On managed Postgres, check that
 `statement_timeout` and `idle_in_transaction_session_timeout` are high enough to
 let it finish.
 
-[Unreleased]: https://github.com/Vytral/harly/compare/v0.6.2...HEAD
+[Unreleased]: https://github.com/Vytral/harly/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/Vytral/harly/compare/v0.6.2...v0.7.0
 [0.6.2]: https://github.com/Vytral/harly/releases/tag/v0.6.2
 [0.6.1]: https://github.com/Vytral/harly/releases/tag/v0.6.1
 [0.6.0]: https://github.com/Vytral/harly/releases/tag/v0.6.0
