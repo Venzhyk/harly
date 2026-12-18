@@ -166,7 +166,12 @@ export function getModel(config: AiModelConfig): LanguageModel {
     modelId: config.modelId,
     apiKey: config.apiKey,
     baseUrl,
-    requestParams: info.kind === "openai-compatible" ? config.requestParams : undefined,
+    // Keep the historical default for existing workspaces that have not yet
+    // saved the new setting. An explicitly saved empty object disables it.
+    requestParams:
+      info.kind === "openai-compatible"
+        ? (config.requestParams ?? { reasoning_effort: "none" })
+        : undefined,
   });
   return withAiHealth(model, config.healthWorkspaceId);
 }
