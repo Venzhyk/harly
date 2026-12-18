@@ -78,6 +78,8 @@ export type AiModelConfig = {
   apiKey: string;
   /** Optional custom API base URL. */
   baseUrl?: string;
+  /** Optional default request fields sent to OpenAI-compatible chat APIs. */
+  requestParams?: Record<string, unknown>;
   /**
    * Workspace whose AI integration health records the outcome of each call.
    * Set by `getWorkspaceAiConfig`; absent for one-off calls such as tests.

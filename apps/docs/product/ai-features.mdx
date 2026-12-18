@@ -22,6 +22,14 @@ suggestion a human reviews and owns.
     Anthropic, Google Gemini, xAI, and OpenRouter (as well as custom OpenAI-compatible
     endpoints). You bring your own API key — Harly does not proxy through a shared key.
   </Step>
+  <Step title="Set optional request parameters">
+    For OpenAI-compatible providers, you can configure default API request
+    parameters such as `reasoning_effort: none`. Harly sends these values with
+    requests through that provider unless a request already sets the same
+    parameter. Provider and model support varies; edit or remove the suggested
+    values to match your endpoint. Enter plain text for string values, or JSON
+    syntax for numbers, booleans, arrays, objects, and explicitly quoted strings.
+  </Step>
   <Step title="Add the API key">
     Paste the API key from your provider. It is stored encrypted and never
     returned to the browser.
