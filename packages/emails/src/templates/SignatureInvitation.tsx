@@ -9,7 +9,7 @@ import { emailTranslator } from "../i18n";
 export type SignatureInvitationProps = {
   /** Language of the recipient. */
   locale?: string | null;
-  recipientName: string;
+  recipientName?: string | null;
   companyName: string;
   companyLogoUrl?: string;
   accentColor?: string;
@@ -77,7 +77,9 @@ export function SignatureInvitation({
       <Text className="text-[40px] leading-[1.05] tracking-[-1px] font-inter text-fg m-0 mb-3.5 font-medium">
         {t(reminder ? "signatureInvitation.reminderHeading" : "signatureInvitation.heading")}
       </Text>
-      <Text className="text-[14px] leading-[1.5] font-inter text-fg-2 m-0 mb-4">{t("common.greeting", { name: recipientName })}</Text>
+      <Text className="text-[14px] leading-[1.5] font-inter text-fg-2 m-0 mb-4">
+        {recipientName?.trim() ? t("common.greeting", { name: recipientName }) : t("common.greetingWithoutName")}
+      </Text>
       <Text className="text-[14px] leading-[1.5] font-inter text-fg-2 m-0 mb-4">
         {reminder
           ? t("signatureInvitation.reminderBody", { company: companyName })

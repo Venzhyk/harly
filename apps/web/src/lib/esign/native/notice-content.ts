@@ -29,7 +29,7 @@ export type NativeNoticeContent = {
 };
 
 /** Freeze a recipient-owned locale into a durable payload; never replace an existing retry snapshot. */
-export function snapshotRecipientLocale<T extends { recipientLocale?: string | null }>(payload: T, storedPreference?: string | null): T & { recipientLocale: string } {
+export function snapshotRecipientLocale<T extends { recipientLocale?: string | null }>(payload: T, storedPreference?: string | null): Omit<T, "recipientLocale"> & { recipientLocale: string } {
   return { ...payload, recipientLocale: resolveEmailLocale(payload.recipientLocale ?? storedPreference) };
 }
 

@@ -4,6 +4,7 @@
     "sentBy": "Gesendet von {name}",
     "poweredBy": "Bereitgestellt von",
     "greeting": "Hallo {name},",
+    "greetingWithoutName": "Guten Tag,",
     "ignore": "Du hast diesen Link nicht angefordert? Dann kannst du diese E-Mail ignorieren.",
     "signIn": "Anmelden",
     "logo": "Logo von {name}",
@@ -175,6 +176,7 @@
     "yourTurn": "Du bist an der Reihe",
     "signerPosition": "Unterzeichner {order} von {total}",
     "expires": "Link gültig bis",
+    "expiryNotProvided": "Die Frist finden Sie auf der Signaturseite.",
     "button": "Prüfen und unterschreiben",
     "notice": "Dieser Link ist nur für dich bestimmt. Bitte leite ihn nicht weiter. Wenn du diese Anfrage nicht erwartet hast, kannst du diese E-Mail ignorieren oder der absendenden Person antworten."
   },

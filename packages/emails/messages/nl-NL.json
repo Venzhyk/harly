@@ -4,6 +4,7 @@
     "sentBy": "Verzonden door {name}",
     "poweredBy": "Mogelijk gemaakt door",
     "greeting": "Hallo {name},",
+    "greetingWithoutName": "Hallo,",
     "ignore": "Heb je deze link niet aangevraagd? Dan kun je deze e-mail negeren.",
     "signIn": "Inloggen",
     "logo": "Logo van {name}",
@@ -175,6 +176,7 @@
     "yourTurn": "Jij bent aan de beurt",
     "signerPosition": "Ondertekenaar {order} van {total}",
     "expires": "Link geldig tot",
+    "expiryNotProvided": "Bekijk de ondertekenpagina voor de deadline.",
     "button": "Bekijken en ondertekenen",
     "notice": "Deze link is persoonlijk. Stuur hem niet door. Verwachtte je dit verzoek niet? Dan kun je deze e-mail negeren of de afzender antwoorden."
   },

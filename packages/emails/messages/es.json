@@ -4,6 +4,7 @@
     "sentBy": "Enviado por {name}",
     "poweredBy": "Con tecnología de",
     "greeting": "Hola, {name}:",
+    "greetingWithoutName": "Hola:",
     "ignore": "¿No solicitaste este enlace? Puedes ignorar este correo.",
     "signIn": "Iniciar sesión",
     "logo": "Logotipo de {name}",
@@ -175,6 +176,7 @@
     "yourTurn": "Tu turno",
     "signerPosition": "Firmante {order} de {total}",
     "expires": "Enlace válido hasta",
+    "expiryNotProvided": "Consulta la página de firma para ver el plazo.",
     "button": "Revisar y firmar",
     "notice": "Este enlace es personal. No lo reenvíes. Si no esperabas esta solicitud, puedes ignorar este correo o responder para consultar con quien lo envió."
   },

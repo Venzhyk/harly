@@ -4,6 +4,7 @@
     "sentBy": "Sent by {name}",
     "poweredBy": "Powered by",
     "greeting": "Hi {name},",
+    "greetingWithoutName": "Hello,",
     "ignore": "Didn't request this? You can safely ignore it.",
     "signIn": "Sign in",
     "logo": "{name} logo",
@@ -175,6 +176,7 @@
     "yourTurn": "Your turn",
     "signerPosition": "Signer {order} of {total}",
     "expires": "Link works until",
+    "expiryNotProvided": "See the signing page for the deadline.",
     "button": "Review and sign",
     "notice": "This link is personal to you. Do not forward it. If you were not expecting this request, you can ignore this email or reply to ask the sender."
   },

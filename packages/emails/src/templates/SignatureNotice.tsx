@@ -8,7 +8,7 @@ import { emailTranslator } from "../i18n";
 
 export type SignatureNoticeProps = {
   locale?: string | null;
-  recipientName: string;
+  recipientName?: string | null;
   companyName: string;
   companyLogoUrl?: string;
   accentColor?: string;
@@ -50,7 +50,9 @@ export function SignatureNotice({
       <Text className="text-[40px] leading-[1.05] tracking-[-1px] font-inter text-fg m-0 mb-3.5 font-medium">
         {heading}
       </Text>
-      <Text className="text-[14px] leading-[1.5] font-inter text-fg-2 m-0 mb-4">{t("common.greeting", { name: recipientName })}</Text>
+      <Text className="text-[14px] leading-[1.5] font-inter text-fg-2 m-0 mb-4">
+        {recipientName?.trim() ? t("common.greeting", { name: recipientName }) : t("common.greetingWithoutName")}
+      </Text>
       {paragraphs.map((paragraph, index) => (
         <Text key={index} className="text-[14px] leading-[1.5] font-inter text-fg-2 m-0 mb-4" style={{ whiteSpace: "pre-wrap" }}>
           {paragraph}

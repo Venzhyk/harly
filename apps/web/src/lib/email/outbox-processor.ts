@@ -50,6 +50,7 @@ import {
   SignatureInvitation,
   signatureInvitationSubject,
   SignatureNotice,
+  emailTranslator,
   resolveEmailLocale as resolveTemplateEmailLocale,
 } from "@harly/emails";
 import { buildNativeNotice, formatNoticeDate, type NativeNoticePayload } from "@/lib/esign/native/notice-content";
@@ -978,6 +979,7 @@ async function deliverNativeSignatureInvitation(row: OutboxRow, database: typeof
   const brand = nativeBrandingProps(branding);
   const reminder = payload.reminder === true;
   const recipientLocale = resolveTemplateEmailLocale(payload.recipientLocale);
+  const tEmail = emailTranslator(recipientLocale);
   const delivered = await sendRecorded(
     row,
     database,
@@ -989,11 +991,13 @@ async function deliverNativeSignatureInvitation(row: OutboxRow, database: typeof
       react: createElement(SignatureInvitation, {
         ...brand,
         locale: recipientLocale,
-        recipientName: payload.recipientName ?? "there",
+        recipientName: payload.recipientName,
         documentName: payload.documentName,
         requestedBy: payload.senderName,
         message: reminder ? undefined : payload.message,
-        expiresOn: payload.expiresAt ? formatNoticeDate(payload.expiresAt, recipientLocale) || payload.expiresAt : "the date shown on the signing page",
+        expiresOn: payload.expiresAt
+          ? formatNoticeDate(payload.expiresAt, recipientLocale) || tEmail("signatureInvitation.expiryNotProvided")
+          : tEmail("signatureInvitation.expiryNotProvided"),
         signerPosition: payload.signerOrder && payload.signerCount ? { order: payload.signerOrder, total: payload.signerCount } : undefined,
         signUrl: link,
         reminder,
@@ -1039,7 +1043,7 @@ async function deliverNativeSignatureNotice(row: OutboxRow, database: typeof db 
       react: createElement(SignatureNotice, {
         ...brand,
         locale: payload.recipientLocale,
-        recipientName: payload.recipientName ?? "there",
+        recipientName: payload.recipientName,
         heading: content.heading,
         paragraphs: content.paragraphs,
         rows: content.rows,

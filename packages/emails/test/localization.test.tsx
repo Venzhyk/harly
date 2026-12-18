@@ -34,6 +34,17 @@ test("recipient locale uses a supported exact tag or English", () => {
   assert.equal(getVerifyEmailSubject(), verifyEmailSubject);
 });
 
+test("Ukrainian signature emails keep missing-name and deadline fallbacks localized", async () => {
+  const invitation = await render(<SignatureInvitation locale="uk" companyName="Acme" documentName="Agreement" expiresOn={emailTranslator("uk")("signatureInvitation.expiryNotProvided")} signUrl="https://example.test/sign" />);
+  const notice = await render(<SignatureNotice locale="uk" companyName="Acme" heading="Оновлення" paragraphs={["Повідомлення"]} />);
+
+  assert.ok(invitation.includes("Вітаємо!"));
+  assert.ok(invitation.includes("Строк дії зазначено на сторінці підписання."));
+  assert.ok(notice.includes("Вітаємо!"));
+  assert.ok(!invitation.includes("Hi there"));
+  assert.ok(!notice.includes("Hi there"));
+});
+
 for (const locale of emailLocales) {
   test(`localized email templates render in ${locale}`, async () => {
     const resetUrl = "https://example.com/reset?token=abc";

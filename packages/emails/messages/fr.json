@@ -4,6 +4,7 @@
     "sentBy": "Envoyé par {name}",
     "poweredBy": "Propulsé par",
     "greeting": "Bonjour {name},",
+    "greetingWithoutName": "Bonjour,",
     "ignore": "Vous n’avez pas demandé ce lien ? Vous pouvez ignorer cet e-mail.",
     "signIn": "Se connecter",
     "logo": "Logo de {name}",
@@ -175,6 +176,7 @@
     "yourTurn": "À votre tour",
     "signerPosition": "Signataire {order} sur {total}",
     "expires": "Lien valable jusqu’au",
+    "expiryNotProvided": "Consultez la page de signature pour connaître la date limite.",
     "button": "Vérifier et signer",
     "notice": "Ce lien vous est personnel. Ne le transférez pas. Si vous n’attendiez pas cette demande, vous pouvez ignorer cet e-mail ou répondre à la personne qui l’a envoyé."
   },

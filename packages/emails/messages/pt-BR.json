@@ -4,6 +4,7 @@
     "sentBy": "Enviado por {name}",
     "poweredBy": "Tecnologia",
     "greeting": "Olá, {name}!",
+    "greetingWithoutName": "Olá!",
     "ignore": "Não solicitou este link? Você pode ignorar este e-mail.",
     "signIn": "Entrar",
     "logo": "Logotipo de {name}",
@@ -175,6 +176,7 @@
     "yourTurn": "Sua vez",
     "signerPosition": "Signatário {order} de {total}",
     "expires": "Link válido até",
+    "expiryNotProvided": "Consulte a página de assinatura para ver o prazo.",
     "button": "Revisar e assinar",
     "notice": "Este link é pessoal. Não o encaminhe. Se você não esperava esta solicitação, pode ignorar este e-mail ou responder para perguntar a quem o enviou."
   },
