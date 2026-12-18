@@ -18,15 +18,21 @@ import { withAiHealth } from "./health";
 import { xaiCompatibleFetch } from "./provider-tools";
 import { safeAiFetch } from "./safe-fetch";
 
-type BuildArgs = { modelId: string; apiKey: string; baseUrl: string | undefined };
+type BuildArgs = {
+  modelId: string;
+  apiKey: string;
+  baseUrl: string | undefined;
+  requestParams: Record<string, unknown> | undefined;
+};
 type FetchFn = typeof fetch;
 
-/**
- * OpenAI-compatible APIs can use reasoning_effort to control model reasoning.
- * Default it to none unless a caller explicitly requests another level.
- */
-function createReasoningEffortFetch(inner: FetchFn): FetchFn {
+/** Apply configured request defaults without overriding per-call options. */
+function createDefaultParamsFetch(
+  inner: FetchFn,
+  defaults: Record<string, unknown> | undefined,
+): FetchFn {
   return (async (input, init) => {
+    if (!defaults || Object.keys(defaults).length === 0) return inner(input, init);
     const request = new Request(input, init);
     if (
       !request.headers.get("content-type")?.includes("application/json") ||
@@ -46,18 +52,28 @@ function createReasoningEffortFetch(inner: FetchFn): FetchFn {
     }
 
     const payload = body as Record<string, unknown>;
-    if (payload.reasoning_effort !== undefined) return inner(request);
+    let changed = false;
+    for (const [key, value] of Object.entries(defaults)) {
+      if (payload[key] === undefined) {
+        Object.defineProperty(payload, key, {
+          value,
+          enumerable: true,
+          configurable: true,
+          writable: true,
+        });
+        changed = true;
+      }
+    }
+    if (!changed) return inner(request);
 
     return inner(request.url, {
       method: request.method,
       headers: request.headers,
-      body: JSON.stringify({ ...payload, reasoning_effort: "none" }),
+      body: JSON.stringify(payload),
       signal: request.signal,
     });
   }) as FetchFn;
 }
-
-const openAiCompatibleFetch = createReasoningEffortFetch(safeAiFetch);
 
 /**
  * Azure OpenAI authenticates with an `api-key` header, not a bearer token, and
@@ -105,8 +121,12 @@ const FACTORIES: Record<AiProviderKind, (args: BuildArgs) => LanguageModel> = {
     createOpenRouter({ apiKey, baseURL: baseUrl, fetch: safeAiFetch })(modelId),
   // Chat Completions is the lowest common denominator across gateways, so use
   // `.chat` rather than the Responses API that `createOpenAI()(id)` selects.
-  "openai-compatible": ({ modelId, apiKey, baseUrl }) =>
-    createOpenAI({ apiKey, baseURL: baseUrl, fetch: openAiCompatibleFetch }).chat(modelId),
+  "openai-compatible": ({ modelId, apiKey, baseUrl, requestParams }) =>
+    createOpenAI({
+      apiKey,
+      baseURL: baseUrl,
+      fetch: createDefaultParamsFetch(safeAiFetch, requestParams),
+    }).chat(modelId),
   azure: ({ modelId, apiKey, baseUrl }) => {
     if (!baseUrl) throw new Error("Azure OpenAI needs your resource endpoint.");
     const { baseURL, apiVersion } = splitAzureEndpoint(baseUrl);
@@ -146,6 +166,7 @@ export function getModel(config: AiModelConfig): LanguageModel {
     modelId: config.modelId,
     apiKey: config.apiKey,
     baseUrl,
+    requestParams: info.kind === "openai-compatible" ? config.requestParams : undefined,
   });
   return withAiHealth(model, config.healthWorkspaceId);
 }

@@ -13,9 +13,9 @@ operators. How to cut a release is in [RELEASING.md](RELEASING.md). The
 
 ## [Unreleased]
 
-### Fixed
+### Added
 
-- OpenAI-compatible requests set `reasoning_effort` to `none` by default to avoid empty responses when reasoning consumes a short output limit.
+- Configure default request parameters for OpenAI-compatible providers, with `reasoning_effort: none` suggested by default and editable or removable by the user.
 
 ## [0.6.2] - 2026-12-10
 

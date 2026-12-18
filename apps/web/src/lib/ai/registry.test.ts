@@ -58,7 +58,7 @@ describe("provider registry", () => {
     expect(calls[0]).toBe("https://gateway.example.com/v1/chat/completions");
   });
 
-  it("sets reasoning effort to none for OpenAI-compatible requests", async () => {
+  it("sends configured default parameters with OpenAI-compatible requests", async () => {
     let requestBody: Record<string, unknown> | undefined;
     const ssrf = await import("@/lib/ssrf");
     const spy = vi
@@ -72,6 +72,7 @@ describe("provider registry", () => {
       modelId: "test-model",
       apiKey: "",
       baseUrl: "https://compatible.example.com/v1",
+      requestParams: { reasoning_effort: "none" },
     });
     await (
       model as unknown as {

@@ -69,6 +69,47 @@ function providerLabel(id: string | null) {
   return id ? (getProvider(id)?.label ?? id) : null;
 }
 
+type RequestParamRow = { id: string; key: string; value: string };
+
+function defaultRequestParams(provider: string): Record<string, unknown> {
+  return getProvider(provider)?.kind === "openai-compatible"
+    ? { reasoning_effort: "none" }
+    : {};
+}
+
+function requestParamsToRows(params: Record<string, unknown>): RequestParamRow[] {
+  return Object.entries(params).map(([key, value], index) => ({
+    id: `${index}-${key}`,
+    key,
+    value: typeof value === "string" ? value : (JSON.stringify(value) ?? String(value)),
+  }));
+}
+
+function requestParamsFromRows(rows: RequestParamRow[]): Record<string, unknown> {
+  const params: Record<string, unknown> = {};
+  for (const row of rows) {
+    const key = row.key.trim();
+    const rawValue = row.value.trim();
+    if (!key || !rawValue) continue;
+    try {
+      Object.defineProperty(params, key, {
+        value: JSON.parse(rawValue) as unknown,
+        enumerable: true,
+        configurable: true,
+        writable: true,
+      });
+    } catch {
+      Object.defineProperty(params, key, {
+        value: rawValue,
+        enumerable: true,
+        configurable: true,
+        writable: true,
+      });
+    }
+  }
+  return params;
+}
+
 export function AiSettingsCard({
   status,
   canEdit,
@@ -90,6 +131,7 @@ export function AiSettingsCard({
         ? await saveAiSettingsAction({
             provider: status.provider ?? "openai",
             modelId: status.modelId ?? "",
+            requestParams: status.requestParams ?? undefined,
             enabled: true,
           })
         : await disableAiAction();
@@ -474,6 +516,13 @@ export function AiSettingsForm({
     : "openai";
   const [provider, setProvider] = useState<AiProviderId>(initialProvider);
   const [modelId, setModelId] = useState<string>(status.modelId ?? "");
+  const [requestParamRows, setRequestParamRows] = useState<RequestParamRow[]>(() =>
+    requestParamsToRows(
+      status.provider === initialProvider
+        ? status.requestParams ?? defaultRequestParams(initialProvider)
+        : defaultRequestParams(initialProvider),
+    ),
+  );
   const [apiKey, setApiKey] = useState("");
   const [enabled, setEnabled] = useState(status.enabled || !status.hasApiKey);
 
@@ -535,6 +584,7 @@ export function AiSettingsForm({
     const nextInfo = getProvider(id);
     setProvider(id);
     setModelId(nextInfo?.models[0]?.id ?? "");
+    setRequestParamRows(requestParamsToRows(defaultRequestParams(id)));
     setCatalog(null);
     setTestResult(null);
     setSaveError(null);
@@ -549,6 +599,7 @@ export function AiSettingsForm({
       const result = await testAiConnectionAction({
         provider,
         modelId,
+        requestParams: requestParamsFromRows(requestParamRows),
         apiKey: apiKey || undefined,
         baseUrl: endpointValue,
       });
@@ -567,6 +618,7 @@ export function AiSettingsForm({
       const result = await saveAiSettingsAction({
         provider,
         modelId,
+        requestParams: requestParamsFromRows(requestParamRows),
         apiKey: apiKey || undefined,
         baseUrl: endpointValue,
         enabled,
@@ -623,6 +675,74 @@ export function AiSettingsForm({
           </Select>
           {info ? <p className="text-xs text-muted-foreground">{tProviders(`${info.id}.tagline`)}</p> : null}
         </div>
+
+        {info?.kind === "openai-compatible" ? (
+          <div className="space-y-2">
+            <p className="text-sm font-medium text-foreground">{t("requestParams")}</p>
+            <p className="text-xs text-muted-foreground">{t("requestParamsHelp")}</p>
+            <datalist id="ai-request-param-keys">
+              {["reasoning_effort", "temperature", "top_p", "seed", "frequency_penalty", "presence_penalty", "stop"].map((key) => (
+                <option key={key} value={key} />
+              ))}
+            </datalist>
+            <datalist id="ai-reasoning-effort-values">
+              {["none", "minimal", "low", "medium", "high", "xhigh", "max"].map((effort) => (
+                <option key={effort} value={effort} />
+              ))}
+            </datalist>
+            <div className="space-y-2">
+              {requestParamRows.map((row) => (
+                <div key={row.id} className="flex items-center gap-2">
+                  <Input
+                    aria-label={t("requestParamName")}
+                    list="ai-request-param-keys"
+                    value={row.key}
+                    onChange={(event) => {
+                      setRequestParamRows((current) => current.map((item) => item.id === row.id ? { ...item, key: event.target.value } : item));
+                      setTestResult(null);
+                    }}
+                    placeholder={t("requestParamName")}
+                    autoComplete="off"
+                    maxLength={100}
+                    className="font-mono text-sm"
+                  />
+                  <Input
+                    aria-label={t("requestParamValue")}
+                    list={row.key === "reasoning_effort" ? "ai-reasoning-effort-values" : undefined}
+                    value={row.value}
+                    onChange={(event) => {
+                      setRequestParamRows((current) => current.map((item) => item.id === row.id ? { ...item, value: event.target.value } : item));
+                      setTestResult(null);
+                    }}
+                    placeholder={t("requestParamValue")}
+                    autoComplete="off"
+                    maxLength={2000}
+                    className="font-mono text-sm"
+                  />
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      setRequestParamRows((current) => current.filter((item) => item.id !== row.id));
+                      setTestResult(null);
+                    }}
+                  >
+                    {t("removeParameter")}
+                  </Button>
+                </div>
+              ))}
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setRequestParamRows((current) => [...current, { id: crypto.randomUUID(), key: "", value: "" }])}
+            >
+              {t("addParameter")}
+            </Button>
+          </div>
+        ) : null}
 
         <div className="space-y-2">
           <Label htmlFor="ai-model">{provider === "azure" ? t("deploymentName") : t("model")}</Label>
