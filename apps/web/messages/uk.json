@@ -10726,825 +10726,825 @@
       "catalog": {
         "triggers": {
           "applicationCreated": {
-            "label": "Candidate applies",
-            "blurb": "A new application is submitted to a job.",
-            "phrase": "a candidate applies"
+            "label": "Кандидат подає заявку",
+            "blurb": "Подано нову заявку на вакансію.",
+            "phrase": "кандидат подає заявку"
           },
           "applicationStageChanged": {
-            "label": "Stage changes",
-            "blurb": "An application moves between pipeline stages.",
-            "phrase": "an application changes stage"
+            "label": "Етап змінюється",
+            "blurb": "Заявка переходить між етапами воронки найму.",
+            "phrase": "заявка переходить на інший етап"
           },
           "applicationStatusChanged": {
-            "label": "Status changes",
-            "blurb": "An application status changes, such as active or withdrawn.",
-            "phrase": "an application status changes"
+            "label": "Статус змінюється",
+            "blurb": "Змінюється статус заявки, наприклад на активну або відкликану.",
+            "phrase": "змінюється статус заявки"
           },
           "applicationHired": {
-            "label": "Candidate hired",
-            "blurb": "An application is marked hired.",
-            "phrase": "a candidate is hired"
+            "label": "Кандидата найнято",
+            "blurb": "Заявку позначено як найняту.",
+            "phrase": "кандидата найнято"
           },
           "applicationRejected": {
-            "label": "Candidate rejected",
-            "blurb": "An application is rejected.",
-            "phrase": "a candidate is rejected"
+            "label": "Кандидату відмовлено",
+            "blurb": "Заявку відхилено.",
+            "phrase": "кандидату відмовлено"
           },
           "candidateCreated": {
-            "label": "Candidate added",
-            "blurb": "A new candidate record is created.",
-            "phrase": "a candidate is added"
+            "label": "Кандидата додано",
+            "blurb": "Створено запис нового кандидата.",
+            "phrase": "додається кандидат"
           },
           "candidateUpdated": {
-            "label": "Candidate updated",
-            "blurb": "A candidate's profile fields change.",
-            "phrase": "a candidate is updated"
+            "label": "Дані кандидата оновлено",
+            "blurb": "Змінюються поля профілю кандидата.",
+            "phrase": "дані кандидата оновлено"
           },
           "interviewScheduled": {
-            "label": "Interview scheduled",
-            "blurb": "An interview is booked with a candidate.",
-            "phrase": "an interview is scheduled"
+            "label": "Співбесіду заплановано",
+            "blurb": "Для кандидата заплановано співбесіду.",
+            "phrase": "заплановано співбесіду"
           },
           "interviewRescheduled": {
-            "label": "Interview rescheduled",
-            "blurb": "An interview time or meeting details change.",
-            "phrase": "an interview is rescheduled"
+            "label": "Співбесіду перенесено",
+            "blurb": "Змінюється час співбесіди або дані зустрічі.",
+            "phrase": "співбесіду перенесено"
           },
           "interviewCompleted": {
-            "label": "Interview completed",
-            "blurb": "An interview is marked complete.",
-            "phrase": "an interview is completed"
+            "label": "Співбесіду завершено",
+            "blurb": "Співбесіду позначено як завершену.",
+            "phrase": "співбесіду завершено"
           },
           "interviewCanceled": {
-            "label": "Interview canceled",
-            "blurb": "An interview is canceled.",
-            "phrase": "an interview is canceled"
+            "label": "Співбесіду скасовано",
+            "blurb": "Співбесіду скасовано.",
+            "phrase": "співбесіду скасовано"
           },
           "taskCompleted": {
-            "label": "Task completed",
-            "blurb": "A task linked to a candidate or application is completed.",
-            "phrase": "a task is completed"
+            "label": "Завдання виконано",
+            "blurb": "Виконано завдання, пов’язане з кандидатом або заявкою.",
+            "phrase": "завдання виконано"
           },
           "jobPublished": {
-            "label": "Job published",
-            "blurb": "A job goes live on the career page.",
-            "phrase": "a job is published"
+            "label": "Вакансію опубліковано",
+            "blurb": "Вакансія з’являється на сторінці кар’єри.",
+            "phrase": "вакансію опубліковано"
           },
           "documentSignatureSent": {
-            "label": "Document sent for signature",
-            "blurb": "A document is sent to one or more signers.",
-            "phrase": "a document is sent for signature"
+            "label": "Документ надіслано на підпис",
+            "blurb": "Документ надіслано одному або кільком підписантам.",
+            "phrase": "документ надіслано на підпис"
           },
           "documentSignatureChanged": {
-            "label": "Signature status changes",
-            "blurb": "A signer completes, declines, or otherwise updates a document request.",
-            "phrase": "a signature status changes"
+            "label": "Статус підпису змінюється",
+            "blurb": "Підписант завершує, відхиляє або іншим чином оновлює запит на підписання документа.",
+            "phrase": "статус підпису змінюється"
           },
           "documentSignatureVoided": {
-            "label": "Signature request voided",
-            "blurb": "An in-progress signature request is canceled.",
-            "phrase": "a signature request is voided"
+            "label": "Запит на підписання анульовано",
+            "blurb": "Запит на підписання, що перебуває в роботі, скасовано.",
+            "phrase": "запит на підписання анульовано"
           },
           "evaluationCompleted": {
-            "label": "AI evaluation completed",
-            "blurb": "Harly finishes scoring a candidate's application.",
-            "phrase": "an AI evaluation is completed"
+            "label": "Оцінювання ШІ завершено",
+            "blurb": "Harly завершує оцінювання заявки кандидата.",
+            "phrase": "оцінювання ШІ завершено"
           },
           "webhookReceived": {
-            "label": "Webhook received",
-            "blurb": "An external system sends an authenticated event to Harly.",
-            "phrase": "a webhook is received"
+            "label": "Вебхук отримано",
+            "blurb": "Зовнішня система надсилає до Harly автентифіковану подію.",
+            "phrase": "вебхук отримано"
           },
           "applicationWithdrawn": {
-            "label": "Application withdrawn",
-            "blurb": "An application is withdrawn.",
-            "phrase": "an application is withdrawn"
+            "label": "Заявку відкликано",
+            "blurb": "Заявку відкликано.",
+            "phrase": "заявку відкликано"
           },
           "offerAccepted": {
-            "label": "Offer accepted",
-            "blurb": "A candidate accepts an offer.",
-            "phrase": "an offer is accepted"
+            "label": "Пропозицію прийнято",
+            "blurb": "Кандидат приймає пропозицію роботи.",
+            "phrase": "пропозицію прийнято"
           },
           "offerDeclined": {
-            "label": "Offer declined",
-            "blurb": "A candidate declines an offer.",
-            "phrase": "an offer is declined"
+            "label": "Від пропозиції відмовилися",
+            "blurb": "Кандидат відмовляється від пропозиції роботи.",
+            "phrase": "від пропозиції відмовилися"
           },
           "scorecardSubmitted": {
-            "label": "Feedback submitted",
-            "blurb": "Someone submits or updates interview feedback.",
-            "phrase": "interview feedback is submitted"
+            "label": "Відгук надіслано",
+            "blurb": "Хтось надсилає або оновлює відгук про співбесіду.",
+            "phrase": "відгук про співбесіду надіслано"
           }
         },
         "operators": {
-          "eq": "equals",
-          "ne": "does not equal",
-          "gt": "is greater than",
-          "gte": "is at least",
-          "lt": "is less than",
-          "lte": "is at most",
-          "in": "is any of",
-          "notIn": "is none of",
-          "includes": "includes",
-          "startsWith": "starts with",
-          "endsWith": "ends with",
-          "contains": "contains",
-          "isSet": "is set",
-          "isEmpty": "is empty",
-          "matchAny": "matches any of",
-          "regex": "matches regex"
+          "eq": "дорівнює",
+          "ne": "не дорівнює",
+          "gt": "більше ніж",
+          "gte": "не менше ніж",
+          "lt": "менше ніж",
+          "lte": "не більше ніж",
+          "in": "будь-яке зі значень",
+          "notIn": "жодне зі значень",
+          "includes": "містить",
+          "startsWith": "починається з",
+          "endsWith": "закінчується на",
+          "contains": "містить",
+          "isSet": "встановлено",
+          "isEmpty": "порожнє",
+          "matchAny": "відповідає будь-якому зі значень",
+          "regex": "відповідає регулярному виразу"
         },
         "fieldKinds": {
           "candidate": {
-            "label": "Candidate",
-            "blurb": "Profile fields on the candidate."
+            "label": "Кандидат",
+            "blurb": "Поля профілю кандидата."
           },
           "application": {
-            "label": "Application",
-            "blurb": "Fields on the application record."
+            "label": "Заявка",
+            "blurb": "Поля запису заявки."
           },
           "job": {
-            "label": "Job",
-            "blurb": "Fields on the job the application is for."
+            "label": "Вакансія",
+            "blurb": "Поля вакансії, на яку подано заявку."
           },
           "ai": {
-            "label": "AI insight",
-            "blurb": "The latest automatic evaluation score and summary for the candidate."
+            "label": "Висновок ШІ",
+            "blurb": "Останній бал автоматичного оцінювання та підсумок щодо кандидата."
           },
           "trigger": {
-            "label": "Trigger payload",
-            "blurb": "A raw field from the event payload itself."
+            "label": "Дані події",
+            "blurb": "Необроблене поле безпосередньо з даних події."
           },
           "literal": {
-            "label": "Literal value",
-            "blurb": "A constant to compare against (rarely needed)."
+            "label": "Фіксоване значення",
+            "blurb": "Константа для порівняння (потрібна рідко)."
           }
         },
         "groups": {
-          "pipeline": "Pipeline",
-          "candidate": "Candidate",
-          "communication": "Communication",
-          "task": "Task",
-          "meetings": "Meetings",
-          "documents": "Documents",
-          "external": "External"
+          "pipeline": "Воронка найму",
+          "candidate": "Кандидат",
+          "communication": "Комунікація",
+          "task": "Завдання",
+          "meetings": "Зустрічі",
+          "documents": "Документи",
+          "external": "Зовнішні"
         },
         "actions": {
           "moveStage": {
-            "label": "Move to stage",
-            "blurb": "Advance the application to a pipeline stage.",
+            "label": "Перемістити на етап",
+            "blurb": "Перемістити заявку на етап воронки найму.",
             "fields": {
-              "toStageName": "Target stage name",
-              "toStageKind": "Target stage kind (survives renames)",
-              "rejectionReasonCode": "Rejection reason code",
-              "rejectionNote": "Rejection note (internal)",
-              "sendEmail": "Email the candidate the rejection",
-              "withoutOfferReason": "Reason to hire without an accepted offer"
+              "toStageName": "Назва цільового етапу",
+              "toStageKind": "Тип цільового етапу (не змінюється після перейменування)",
+              "rejectionReasonCode": "Код причини відмови",
+              "rejectionNote": "Примітка про відмову (внутрішня)",
+              "sendEmail": "Повідомити кандидата про відмову електронною поштою",
+              "withoutOfferReason": "Причина найму без прийнятої пропозиції"
             },
             "options": {
               "toStageKind": {
-                "applied": "Applied",
-                "screening": "Screening",
-                "interview": "Interview",
-                "offer": "Offer",
-                "hired": "Hired (hires the candidate)",
-                "rejected": "Rejected (rejects the candidate)",
-                "withdrawn": "Withdrawn",
-                "custom": "Custom"
+                "applied": "Подано заявку",
+                "screening": "Попередній відбір",
+                "interview": "Співбесіда",
+                "offer": "Пропозиція роботи",
+                "hired": "Найнято (кандидата буде найнято)",
+                "rejected": "Відхилено (кандидату буде відмовлено)",
+                "withdrawn": "Відкликано",
+                "custom": "Власний"
               }
             },
             "placeholders": {
-              "rejectionNote": "Why the candidate was rejected",
-              "withoutOfferReason": "Only needed when the application has no accepted offer"
+              "rejectionNote": "Причина відмови кандидату",
+              "withoutOfferReason": "Потрібно лише тоді, коли пропозицію роботи не прийнято"
             }
           },
           "setStatus": {
-            "label": "Set status",
-            "blurb": "Set the application status (hired, rejected, …).",
+            "label": "Задати статус",
+            "blurb": "Задати статус заявки (найнято, відхилено тощо).",
             "fields": {
-              "status": "Status",
-              "rejectionReasonCode": "Rejection reason code",
-              "rejectionNote": "Rejection note (internal)",
-              "sendEmail": "Email the candidate",
-              "withoutOfferReason": "Reason to hire without an accepted offer"
+              "status": "Статус",
+              "rejectionReasonCode": "Код причини відмови",
+              "rejectionNote": "Примітка про відмову (внутрішня)",
+              "sendEmail": "Написати кандидату електронного листа",
+              "withoutOfferReason": "Причина найму без прийнятої пропозиції"
             },
             "options": {
               "status": {
-                "active": "Active",
-                "hired": "Hired",
-                "rejected": "Rejected",
-                "withdrawn": "Withdrawn"
+                "active": "Активна",
+                "hired": "Найнято",
+                "rejected": "Відхилено",
+                "withdrawn": "Відкликано"
               }
             },
             "placeholders": {
-              "rejectionNote": "Why the candidate was rejected",
-              "withoutOfferReason": "Only needed when the application has no accepted offer"
+              "rejectionNote": "Причина відмови кандидату",
+              "withoutOfferReason": "Потрібно лише тоді, коли пропозицію роботи не прийнято"
             }
           },
           "addNote": {
-            "label": "Add note",
-            "blurb": "Leave a note on the candidate, written by the workflow.",
+            "label": "Додати примітку",
+            "blurb": "Додати до профілю кандидата примітку від імені автоматизації.",
             "fields": {
-              "body": "Note"
+              "body": "Примітка"
             },
             "placeholders": {
-              "body": "What should the note say?"
+              "body": "Текст примітки"
             }
           },
           "addTag": {
-            "label": "Add tag",
-            "blurb": "Tag the candidate.",
+            "label": "Додати мітку",
+            "blurb": "Додати мітку до кандидата.",
             "fields": {
-              "label": "Tag"
+              "label": "Мітка"
             },
             "placeholders": {
-              "label": "e.g. vip"
+              "label": "наприклад, vip"
             }
           },
           "removeTag": {
-            "label": "Remove tag",
-            "blurb": "Remove a tag from the candidate.",
+            "label": "Видалити мітку",
+            "blurb": "Видалити мітку кандидата.",
             "fields": {
-              "label": "Tag"
+              "label": "Мітка"
             },
             "placeholders": {
-              "label": "e.g. vip"
+              "label": "наприклад, vip"
             }
           },
           "createTask": {
-            "label": "Create task",
-            "blurb": "Assign a follow-up task to a teammate.",
+            "label": "Створити завдання",
+            "blurb": "Призначити колезі завдання для подальших дій.",
             "fields": {
-              "title": "Task title",
-              "description": "Task details",
-              "ownerId": "Assignee",
-              "priority": "Priority",
-              "dueOffsetDays": "Due date"
+              "title": "Назва завдання",
+              "description": "Опис завдання",
+              "ownerId": "Виконавець",
+              "priority": "Пріоритет",
+              "dueOffsetDays": "Термін виконання"
             },
             "placeholders": {
-              "title": "e.g. Phone screen the candidate",
-              "description": "Add context for the assignee"
+              "title": "наприклад, провести телефонну співбесіду з кандидатом",
+              "description": "Додайте контекст для виконавця"
             },
             "options": {
               "priority": {
-                "low": "Low",
-                "medium": "Medium",
-                "high": "High",
-                "urgent": "Urgent"
+                "low": "Низький",
+                "medium": "Середній",
+                "high": "Високий",
+                "urgent": "Терміновий"
               }
             }
           },
           "sendSlack": {
-            "label": "Send chat message",
-            "blurb": "Post a message to your Slack or Discord channel.",
+            "label": "Надіслати повідомлення в чат",
+            "blurb": "Надіслати повідомлення у ваш канал Slack або Discord.",
             "fields": {
-              "message": "Message"
+              "message": "Повідомлення"
             },
             "placeholders": {
-              "message": "New application received for '{{job_title}}'"
+              "message": "Надійшла нова заявка на вакансію '{{job_title}}'"
             }
           },
           "sendEmail": {
-            "label": "Send email",
-            "blurb": "Email the candidate with a template or a custom message.",
+            "label": "Надіслати листа",
+            "blurb": "Надіслати кандидату листа за шаблоном або з власним повідомленням.",
             "fields": {
-              "templateId": "Email template",
-              "toEmail": "Recipient email",
-              "subject": "Subject",
-              "body": "Body"
+              "templateId": "Шаблон листа",
+              "toEmail": "Електронна адреса одержувача",
+              "subject": "Тема",
+              "body": "Текст"
             },
             "placeholders": {
-              "toEmail": "Leave blank for the candidate",
-              "subject": "Leave blank to use the template subject",
-              "body": "Leave blank to use the template body"
+              "toEmail": "Залиште порожнім, щоб надіслати кандидату",
+              "subject": "Залиште порожнім, щоб використати тему із шаблону",
+              "body": "Залиште порожнім, щоб використати текст із шаблону"
             }
           },
           "sendBookingLink": {
-            "label": "Send booking link",
-            "blurb": "Let the candidate choose an available interview time.",
+            "label": "Надіслати посилання для запису",
+            "blurb": "Дозволити кандидату вибрати доступний час співбесіди.",
             "fields": {
-              "toEmail": "Recipient email",
-              "subject": "Email subject",
-              "body": "Message"
+              "toEmail": "Електронна адреса одержувача",
+              "subject": "Тема листа",
+              "body": "Повідомлення"
             },
             "placeholders": {
-              "toEmail": "Leave blank for the candidate",
-              "subject": "Choose a time to meet with '{{company_name}}'",
-              "body": "Pick a time that works for you: '{{booking_link}}'"
+              "toEmail": "Залиште порожнім, щоб надіслати кандидату",
+              "subject": "Виберіть час зустрічі з '{{company_name}}'",
+              "body": "Виберіть зручний для вас час: '{{booking_link}}'"
             }
           },
           "requestDocuments": {
-            "label": "Request documents",
-            "blurb": "Ask the candidate to upload documents in the portal.",
+            "label": "Запросити документи",
+            "blurb": "Попросити кандидата завантажити документи на портал.",
             "fields": {
-              "items": "Documents to request",
-              "dueAt": "Candidate deadline"
+              "items": "Документи для запиту",
+              "dueAt": "Термін для кандидата"
             }
           },
           "generateDocument": {
-            "label": "Generate document",
-            "blurb": "Create a deterministic PDF from text and workflow variables.",
+            "label": "Створити документ",
+            "blurb": "Створити відтворюваний PDF із тексту та змінних автоматизації.",
             "fields": {
-              "templateId": "Reusable document template",
-              "title": "Document title",
-              "body": "Document content",
-              "attachments": "PDF attachments"
+              "templateId": "Шаблон документа для повторного використання",
+              "title": "Назва документа",
+              "body": "Вміст документа",
+              "attachments": "Долучені PDF-файли"
             },
             "placeholders": {
-              "title": "Confidentiality agreement",
-              "body": "Dear '{{candidate_full_name}}',\n\nThis document is for '{{job_title}}' at '{{company_name}}'."
+              "title": "Угода про конфіденційність",
+              "body": "Шановний/шановна '{{candidate_full_name}}',\n\nЦей документ стосується вакансії '{{job_title}}' у компанії '{{company_name}}'."
             }
           },
           "sendDocumentForSignature": {
-            "label": "Send for signature",
-            "blurb": "Invite the candidate to sign a PDF in the Harly portal.",
+            "label": "Надіслати на підпис",
+            "blurb": "Запросити кандидата підписати PDF на порталі Harly.",
             "fields": {
-              "documentId": "Existing document to sign",
-              "documentRequestId": "Uploaded request from a previous step",
-              "recipients": "Signing order",
-              "subject": "Email subject",
-              "message": "Message"
+              "documentId": "Наявний документ для підписання",
+              "documentRequestId": "Завантажений запит із попереднього кроку",
+              "recipients": "Порядок підписання",
+              "subject": "Тема листа",
+              "message": "Повідомлення"
             }
           },
           "scheduleInterview": {
-            "label": "Schedule interview",
-            "blurb": "Book an interview after checking for conflicts, then notify the candidate.",
+            "label": "Запланувати співбесіду",
+            "blurb": "Запланувати співбесіду після перевірки конфліктів у календарі, а потім повідомити кандидата.",
             "fields": {
-              "type": "Interview type",
-              "mode": "Format",
-              "meetingProvider": "Meeting provider",
-              "scheduledAt": "Starts at",
-              "durationMins": "Duration (minutes)",
-              "interviewerId": "Interviewer",
-              "title": "Interview title",
-              "location": "Location or room",
-              "notes": "Notes"
+              "type": "Тип співбесіди",
+              "mode": "Формат",
+              "meetingProvider": "Сервіс для зустрічі",
+              "scheduledAt": "Початок",
+              "durationMins": "Тривалість (хвилини)",
+              "interviewerId": "Інтерв’юер",
+              "title": "Назва співбесіди",
+              "location": "Місце або кімната",
+              "notes": "Примітки"
             },
             "placeholders": {
-              "title": "e.g. Technical interview",
-              "location": "Optional room or meeting location"
+              "title": "наприклад, технічна співбесіда",
+              "location": "Кімната або місце зустрічі (необов’язково)"
             },
             "options": {
               "type": {
-                "screening": "Screening",
-                "culture_fit": "Culture fit",
-                "technical": "Technical",
-                "onsite": "On-site",
-                "final": "Final"
+                "screening": "Попередній відбір",
+                "culture_fit": "Відповідність культурі команди",
+                "technical": "Технічна",
+                "onsite": "В офісі",
+                "final": "Фінальна"
               },
               "mode": {
-                "video": "Video",
-                "phone": "Phone",
-                "onsite": "On-site"
+                "video": "Відеозв’язок",
+                "phone": "Телефон",
+                "onsite": "В офісі"
               },
               "meetingProvider": {
-                "auto": "Automatically choose connected provider",
-                "google_meet": "Google Meet (Google Calendar required)",
-                "zoom": "Zoom (Zoom connection required)",
-                "teams": "Microsoft Teams (Outlook connection required)",
-                "jitsi": "Jitsi Meet (Jitsi connection required)",
-                "external": "External meeting URL"
+                "auto": "Автоматично вибрати підключений сервіс",
+                "google_meet": "Google Meet (потрібен Google Calendar)",
+                "zoom": "Zoom (потрібне підключення Zoom)",
+                "teams": "Microsoft Teams (потрібне підключення Outlook)",
+                "jitsi": "Jitsi Meet (потрібне підключення Jitsi)",
+                "external": "Зовнішнє посилання на зустріч"
               }
             }
           },
           "rescheduleInterview": {
-            "label": "Reschedule interview",
-            "blurb": "Move an existing interview and sync its meeting providers.",
+            "label": "Перенести співбесіду",
+            "blurb": "Перенести наявну співбесіду та синхронізувати сервіси зустрічей.",
             "fields": {
-              "interviewId": "Interview",
-              "scheduledAt": "New start time",
-              "durationMins": "Duration (minutes)",
-              "location": "Location or room"
+              "interviewId": "Співбесіда",
+              "scheduledAt": "Новий час початку",
+              "durationMins": "Тривалість (хвилини)",
+              "location": "Місце або кімната"
             },
             "placeholders": {
-              "interviewId": "Choose an interview or use the trigger",
-              "location": "Optional room or meeting location"
+              "interviewId": "Виберіть співбесіду або використайте тригер",
+              "location": "Кімната або місце зустрічі (необов’язково)"
             }
           },
           "cancelInterview": {
-            "label": "Cancel interview",
-            "blurb": "Cancel an interview and clean up connected meeting providers.",
+            "label": "Скасувати співбесіду",
+            "blurb": "Скасувати співбесіду та очистити пов’язані сервіси зустрічей.",
             "fields": {
-              "interviewId": "Interview"
+              "interviewId": "Співбесіда"
             },
             "placeholders": {
-              "interviewId": "Choose an interview or use the trigger"
+              "interviewId": "Виберіть співбесіду або використайте тригер"
             }
           },
           "httpRequest": {
-            "label": "HTTP request",
-            "blurb": "Call an external URL. Reference secrets as {secretExample}.",
+            "label": "HTTP-запит",
+            "blurb": "Звернутися до зовнішньої URL-адреси. Посилайтеся на секрети як {secretExample}.",
             "fields": {
-              "url": "URL",
-              "method": "Method",
-              "headers": "Headers (one per line, Key: Value)",
-              "body": "Body",
-              "secretRefs": "Secret names referenced"
+              "url": "URL-адреса",
+              "method": "Метод",
+              "headers": "Заголовки (по одному в рядку, Ключ: Значення)",
+              "body": "Текст",
+              "secretRefs": "Назви секретів, на які є посилання"
             }
           },
           "sendTelegram": {
-            "label": "Send Telegram",
-            "blurb": "Post a message to the configured Telegram chat.",
+            "label": "Надіслати в Telegram",
+            "blurb": "Надіслати повідомлення в налаштований чат Telegram.",
             "fields": {
-              "message": "Message"
+              "message": "Повідомлення"
             },
             "placeholders": {
-              "message": "New candidate received: '{{candidate_name}}'"
+              "message": "Надійшов новий кандидат: '{{candidate_name}}'"
             }
           },
           "sendDiscord": {
-            "label": "Send Discord",
-            "blurb": "Post a message to the configured Discord channel.",
+            "label": "Надіслати в Discord",
+            "blurb": "Надіслати повідомлення в налаштований канал Discord.",
             "fields": {
-              "message": "Message"
+              "message": "Повідомлення"
             },
             "placeholders": {
-              "message": "New candidate received: '{{candidate_name}}'"
+              "message": "Надійшов новий кандидат: '{{candidate_name}}'"
             }
           },
           "sendInAppAlert": {
-            "label": "Create in-app alert",
-            "blurb": "Notify a teammate inside Harly with a durable, deduplicated alert.",
+            "label": "Створити сповіщення в застосунку",
+            "blurb": "Надіслати колезі в Harly надійне сповіщення без дублікатів.",
             "fields": {
-              "recipientUserId": "Recipient",
-              "title": "Alert title",
-              "body": "Message",
-              "href": "Harly path"
+              "recipientUserId": "Одержувач",
+              "title": "Заголовок сповіщення",
+              "body": "Повідомлення",
+              "href": "Шлях у Harly"
             },
             "placeholders": {
-              "title": "Review this candidate",
-              "body": "A workflow needs your attention."
+              "title": "Перегляньте цього кандидата",
+              "body": "Автоматизація потребує вашої уваги."
             }
           },
           "createOffer": {
-            "label": "Create offer",
-            "blurb": "Prepare a compensation offer for the candidate.",
+            "label": "Створити пропозицію роботи",
+            "blurb": "Підготувати для кандидата пропозицію щодо винагороди.",
             "fields": {
-              "title": "Offer title",
-              "salaryAmount": "Salary amount",
-              "currency": "Currency",
-              "salaryPeriod": "Salary period",
-              "equity": "Equity",
-              "startDate": "Start date",
-              "expiresAt": "Expires at",
-              "notes": "Notes"
+              "title": "Назва пропозиції",
+              "salaryAmount": "Розмір зарплати",
+              "currency": "Валюта",
+              "salaryPeriod": "Період оплати",
+              "equity": "Частка в капіталі",
+              "startDate": "Дата початку",
+              "expiresAt": "Діє до",
+              "notes": "Примітки"
             },
             "placeholders": {
-              "title": "Senior Engineer offer",
-              "equity": "e.g. 0.25% options"
+              "title": "Пропозиція для старшого інженера",
+              "equity": "наприклад, опціони на 0,25%"
             },
             "options": {
               "salaryPeriod": {
-                "annual": "Annual",
-                "monthly": "Monthly"
+                "annual": "Щороку",
+                "monthly": "Щомісяця"
               }
             }
           },
           "sendOffer": {
-            "label": "Send offer",
-            "blurb": "Queue the offer email or portal signature request.",
+            "label": "Надіслати пропозицію",
+            "blurb": "Поставити лист із пропозицією або запит на підписання через портал у чергу.",
             "fields": {
-              "offerId": "Offer ID"
+              "offerId": "ID пропозиції"
             },
             "placeholders": {
-              "offerId": "Use the offer ID from Create offer"
+              "offerId": "Використайте ID пропозиції з кроку «Створити пропозицію роботи»"
             }
           },
           "aiScore": {
-            "label": "AI evaluation",
-            "blurb": "Generate a candidate match score and fit evaluation with AI."
+            "label": "Оцінювання ШІ",
+            "blurb": "За допомогою ШІ сформувати оцінку відповідності кандидата та висновок."
           },
           "eraseCandidateData": {
-            "label": "Erase candidate data",
-            "blurb": "Remove the candidate from normal views and queue durable erasure of related data. Requires candidate deletion permission."
+            "label": "Стерти дані кандидата",
+            "blurb": "Прибрати кандидата зі звичайних переглядів і поставити повне видалення пов’язаних даних у чергу. Потрібен дозвіл на видалення кандидатів."
           },
           "aiSummarize": {
-            "label": "AI: summarize",
-            "blurb": "Not available in automations until its output retention and privacy contract is complete."
+            "label": "ШІ: підсумувати",
+            "blurb": "Недоступно в автоматизаціях, доки не буде визначено правила зберігання результатів і конфіденційності."
           },
           "aiDecide": {
-            "label": "AI: decide",
-            "blurb": "Not available. Hiring decisions require an explicit human decision."
+            "label": "ШІ: ухвалити рішення",
+            "blurb": "Недоступно. Рішення про найм має явно ухвалити людина."
           }
         }
       },
       "preview": {
         "listComma": "{left}, {right}",
-        "listAnd": "{left} and {right}",
-        "listOr": "{left} or {right}",
-        "nothing": "nothing",
-        "always": "always",
-        "never": "never",
-        "not": "not {condition}",
+        "listAnd": "{left} і {right}",
+        "listOr": "{left} або {right}",
+        "nothing": "нічого",
+        "always": "завжди",
+        "never": "ніколи",
+        "not": "не {condition}",
         "leafWithValue": "{field} {operator} {value}",
         "leafWithoutValue": "{field} {operator}",
-        "filterIs": "{key} is {value}",
-        "triggerWhere": "{trigger} where {filters}",
-        "moveTo": "move to {stage}",
-        "stageFallback": "a stage",
-        "setStatus": "set status to {status}",
-        "addNote": "add a note {body}",
-        "addTag": "add the {tag} tag",
-        "removeTag": "remove the {tag} tag",
-        "createTask": "create a task",
-        "createTaskTitled": "create a task {title}",
-        "createTaskAssigned": "create a task and assign it",
-        "createTaskTitledAssigned": "create a task {title} and assign it",
-        "sendChatMessage": "send a chat message {message}",
-        "emailRecipient": "email {recipient}",
-        "emailRecipientSubject": "email {recipient} re: {subject}",
-        "emailCandidate": "email the candidate",
-        "emailCandidateSubject": "email the candidate re: {subject}",
-        "bookingLinkCandidate": "send a self-scheduling link to the candidate",
-        "bookingLinkRecipient": "send a self-scheduling link to {recipient}",
-        "requestDocuments": "request {count, plural, =0 {some documents} one {# document} other {# documents}} from the candidate",
-        "generateTitled": "generate {title}",
-        "generateDefault": "generate a document",
-        "sendForSignature": "send {document} for signature",
-        "uploadedDocument": "the uploaded document",
-        "newDocument": "a document",
-        "eraseCandidateData": "queue complete erasure of candidate data",
-        "externalUrl": "an external URL",
+        "filterIs": "{key}: {value}",
+        "triggerWhere": "{trigger}, якщо {filters}",
+        "moveTo": "перемістити на етап «{stage}»",
+        "stageFallback": "етап",
+        "setStatus": "встановити статус «{status}»",
+        "addNote": "додати примітку: {body}",
+        "addTag": "додати мітку «{tag}»",
+        "removeTag": "видалити мітку «{tag}»",
+        "createTask": "створити завдання",
+        "createTaskTitled": "створити завдання «{title}»",
+        "createTaskAssigned": "створити завдання та призначити виконавця",
+        "createTaskTitledAssigned": "створити завдання «{title}» і призначити виконавця",
+        "sendChatMessage": "надіслати повідомлення в чат: {message}",
+        "emailRecipient": "надіслати листа: {recipient}",
+        "emailRecipientSubject": "надіслати листа: {recipient}; тема: {subject}",
+        "emailCandidate": "надіслати листа кандидату",
+        "emailCandidateSubject": "надіслати листа кандидату; тема: {subject}",
+        "bookingLinkCandidate": "надіслати кандидату посилання для самостійного запису",
+        "bookingLinkRecipient": "надіслати посилання для самостійного запису: {recipient}",
+        "requestDocuments": "запросити в кандидата {count, plural, =0 {документи} one {# документ} few {# документи} many {# документів} other {# документа}}",
+        "generateTitled": "створити «{title}»",
+        "generateDefault": "створити документ",
+        "sendForSignature": "надіслати {document} на підпис",
+        "uploadedDocument": "завантажений документ",
+        "newDocument": "документ",
+        "eraseCandidateData": "поставити повне видалення даних кандидата в чергу",
+        "externalUrl": "зовнішню URL-адресу",
         "httpRequest": "{method} {url}",
-        "workflow": "When {trigger}, if {conditions}, then {actions}.",
-        "workflowNoCondition": "When {trigger}, then {actions}.",
-        "doNothing": "do nothing",
-        "graphWorkflow": "When {trigger}, then {plan}.",
-        "actionCount": "{count, plural, one {# action} other {# actions}}",
-        "branching": "branching",
-        "delayStep": "a delay",
-        "approvalStep": "an approval",
-        "eventWaitStep": "an event wait",
-        "noConfiguredSteps": "no configured steps"
+        "workflow": "Коли {trigger}, якщо {conditions}, тоді {actions}.",
+        "workflowNoCondition": "Коли {trigger}, тоді {actions}.",
+        "doNothing": "нічого не робити",
+        "graphWorkflow": "Коли {trigger}, тоді {plan}.",
+        "actionCount": "{count, plural, one {# дія} few {# дії} many {# дій} other {# дії}}",
+        "branching": "розгалуження",
+        "delayStep": "затримка",
+        "approvalStep": "погодження",
+        "eventWaitStep": "очікування події",
+        "noConfiguredSteps": "немає налаштованих кроків"
       },
       "nodes": {
         "kind": {
-          "trigger": "Trigger",
-          "condition": "Condition",
-          "action": "Action",
-          "wait": "Wait",
-          "waitFor": "Wait for",
-          "approval": "Approval",
-          "end": "End"
+          "trigger": "Тригер",
+          "condition": "Умова",
+          "action": "Дія",
+          "wait": "Очікування",
+          "waitFor": "Очікувати на",
+          "approval": "Погодження",
+          "end": "Завершення"
         },
         "title": {
-          "condition": "Condition rule",
-          "wait": "Wait for event",
-          "delay": "Wait",
-          "approval": "Approval",
-          "end": "End automation"
+          "condition": "Правило умови",
+          "wait": "Очікувати на подію",
+          "delay": "Очікування",
+          "approval": "Погодження",
+          "end": "Завершити автоматизацію"
         },
         "caption": {
-          "allIncomingEvents": "All incoming events",
-          "triggerFiltered": "{trigger} · Filtered",
-          "addRules": "Add rules to split paths",
-          "alwaysPasses": "Always passes",
-          "ifCondition": "If {condition}",
-          "usingTemplate": "Using an email template",
-          "subjectLine": "Subject: \"{subject}\"",
-          "chooseTemplateOrSubject": "Choose a template or write a subject",
-          "toStage": "To: {stage}",
-          "chooseStage": "Choose target stage",
-          "noteLine": "Note: \"{body}\"",
-          "emptyNote": "Empty note",
-          "tagLine": "Tag: \"{tag}\"",
-          "chooseTag": "Choose tag",
-          "configuredAction": "Configured action",
-          "waitDays": "{days, plural, one {Wait # day} other {Wait # days}}",
-          "waitHours": "{hours, plural, one {Wait # hour} other {Wait # hours}}",
-          "waitUntilLocalBusinessTime": "Wait until local business time",
-          "pauseAutomation": "Pause automation",
-          "everyoneMustApprove": "Everyone must approve",
-          "anyoneCanApprove": "Anyone can approve",
-          "waitForDocumentUpload": "Wait for document upload",
-          "waitForEvent": "Wait for event",
-          "stopAutomation": "Stop automation",
-          "completeAutomation": "Complete automation"
+          "allIncomingEvents": "Усі вхідні події",
+          "triggerFiltered": "{trigger} · з фільтром",
+          "addRules": "Додайте правила, щоб розділити гілки",
+          "alwaysPasses": "Завжди виконується",
+          "ifCondition": "Якщо {condition}",
+          "usingTemplate": "Використовується шаблон листа",
+          "subjectLine": "Тема: «{subject}»",
+          "chooseTemplateOrSubject": "Виберіть шаблон або введіть тему",
+          "toStage": "До: {stage}",
+          "chooseStage": "Виберіть цільовий етап",
+          "noteLine": "Примітка: «{body}»",
+          "emptyNote": "Порожня примітка",
+          "tagLine": "Мітка: «{tag}»",
+          "chooseTag": "Виберіть мітку",
+          "configuredAction": "Налаштована дія",
+          "waitDays": "{days, plural, one {Зачекайте # день} few {Зачекайте # дні} many {Зачекайте # днів} other {Зачекайте # дня}}",
+          "waitHours": "{hours, plural, one {Зачекайте # годину} few {Зачекайте # години} many {Зачекайте # годин} other {Зачекайте # години}}",
+          "waitUntilLocalBusinessTime": "Очікувати до місцевого робочого часу",
+          "pauseAutomation": "Призупинити автоматизацію",
+          "everyoneMustApprove": "Усі мають погодити",
+          "anyoneCanApprove": "Може погодити будь-хто",
+          "waitForDocumentUpload": "Очікувати на завантаження документа",
+          "waitForEvent": "Очікувати на подію",
+          "stopAutomation": "Зупинити автоматизацію",
+          "completeAutomation": "Завершити автоматизацію"
         }
       },
       "bindings": {
         "groups": {
-          "event": "Event",
-          "application": "Application",
-          "candidate": "Candidate",
-          "job": "Job",
-          "earlierStep": "Earlier step"
+          "event": "Подія",
+          "application": "Заявка",
+          "candidate": "Кандидат",
+          "job": "Вакансія",
+          "earlierStep": "Попередній крок"
         },
         "outputs": {
-          "result": "Result",
-          "stageId": "Stage ID",
-          "status": "Status",
-          "noteId": "Note ID",
-          "tag": "Tag",
-          "removedTag": "Removed tag",
-          "taskId": "Task ID",
-          "queuedEmailId": "Queued email ID",
-          "httpStatus": "HTTP status",
-          "responseBody": "Response body",
-          "bookingUrl": "Booking URL",
-          "chatProvider": "Chat provider",
-          "queued": "Queued",
-          "recipientUserId": "Recipient user ID",
-          "notified": "Notified",
-          "uploadedRequestId": "Uploaded request ID",
-          "documentPackageId": "Document package ID",
-          "generatedDocumentId": "Generated document ID",
-          "documentVersionId": "Document version ID",
-          "signedDocumentId": "Signed document ID",
-          "signatureEnvelopeId": "Signature envelope ID",
-          "interviewId": "Interview ID",
-          "meetingLink": "Meeting link",
-          "canceledInterviewId": "Canceled interview ID",
-          "offerId": "Offer ID",
-          "sentOfferId": "Sent offer ID"
+          "result": "Результат",
+          "stageId": "ID етапу",
+          "status": "Статус",
+          "noteId": "ID примітки",
+          "tag": "Мітка",
+          "removedTag": "Видалена мітка",
+          "taskId": "ID завдання",
+          "queuedEmailId": "ID листа в черзі",
+          "httpStatus": "Статус HTTP",
+          "responseBody": "Тіло відповіді",
+          "bookingUrl": "URL для запису",
+          "chatProvider": "Провайдер чату",
+          "queued": "У черзі",
+          "recipientUserId": "ID користувача-одержувача",
+          "notified": "Сповіщено",
+          "uploadedRequestId": "ID завантаженого запиту",
+          "documentPackageId": "ID пакета документів",
+          "generatedDocumentId": "ID створеного документа",
+          "documentVersionId": "ID версії документа",
+          "signedDocumentId": "ID підписаного документа",
+          "signatureEnvelopeId": "ID конверта підпису",
+          "interviewId": "ID співбесіди",
+          "meetingLink": "Посилання на зустріч",
+          "canceledInterviewId": "ID скасованої співбесіди",
+          "offerId": "ID пропозиції",
+          "sentOfferId": "ID надісланої пропозиції"
         },
         "outputLabel": "{step} · {output}",
-        "onAnotherBranch": "This step is on another branch, so it may not have run.",
-        "notSet": "Not set",
-        "empty": "Empty",
-        "eventPath": "Event · {path}",
+        "onAnotherBranch": "Цей крок розташовано в іншій гілці, тому він міг не виконатися.",
+        "notSet": "Не задано",
+        "empty": "Порожньо",
+        "eventPath": "Подія · {path}",
         "stepPath": "{step} · {path}",
-        "valueSet": "Value set",
-        "earlierStep": "Earlier step"
+        "valueSet": "Значення задано",
+        "earlierStep": "Попередній крок"
       },
       "connect": {
-        "self": "A step cannot connect to itself.",
-        "missingStep": "That step is missing.",
-        "triggerTarget": "Nothing can connect back to the trigger.",
-        "invalidPort": "Port “{port}” is not valid on this step.",
-        "alreadyConnected": "This output is already connected.",
-        "cycle": "That connection would create a cycle.",
-        "connectionGone": "That connection is gone.",
-        "noOutput": "This block has no output to continue the flow."
+        "self": "Крок не може бути з’єднаний сам із собою.",
+        "missingStep": "Цей крок відсутній.",
+        "triggerTarget": "Не можна з’єднати жоден елемент назад із тригером.",
+        "invalidPort": "Порт «{port}» недійсний для цього кроку.",
+        "alreadyConnected": "Цей вихід уже з’єднано.",
+        "cycle": "Це з’єднання створить цикл.",
+        "connectionGone": "Це з’єднання більше не існує.",
+        "noOutput": "У цього блока немає виходу для продовження процесу."
       },
       "validation": {
-        "chooseEmailTemplate": "Choose an email template or write a subject and body.",
-        "fillIn": "Fill in {field}.",
-        "automation": "Automation"
+        "chooseEmailTemplate": "Виберіть шаблон листа або введіть тему й текст.",
+        "fillIn": "Заповніть поле {field}.",
+        "automation": "Автоматизація"
       },
       "graphDiff": {
-        "onlyOnYourCopy": "Your copy has “{title}”; the server copy does not.",
-        "titleChanged": "“{local}” on your copy is “{server}” on the server.",
-        "onlyOnServer": "The server copy has “{title}”; yours does not.",
-        "same": "The steps look the same. Someone else may have saved the layout or a field we do not list here."
+        "onlyOnYourCopy": "У вашій копії є «{title}», а в копії на сервері — ні.",
+        "titleChanged": "У вашій копії — «{local}», а на сервері — «{server}».",
+        "onlyOnServer": "У копії на сервері є «{title}», а у вашій — ні.",
+        "same": "Кроки виглядають однаково. Хтось міг зберегти розташування або поле, якого немає в цьому списку."
       },
       "save": {
-        "unsaved": "Unsaved",
-        "notSavedYet": "Not saved yet",
-        "saving": "Saving…",
-        "saved": "Saved",
-        "savedAt": "Saved at {time}",
-        "offline": "Offline",
-        "conflict": "Conflict",
-        "error": "Error saving",
-        "interrupted": "The save was interrupted. Checking the server before retrying.",
-        "retry": "Retry saving",
-        "saveDraft": "Save draft"
+        "unsaved": "Не збережено",
+        "notSavedYet": "Ще не збережено",
+        "saving": "Збереження…",
+        "saved": "Збережено",
+        "savedAt": "Збережено о {time}",
+        "offline": "Немає зв’язку",
+        "conflict": "Конфлікт",
+        "error": "Помилка збереження",
+        "interrupted": "Збереження перервано. Перевіряємо сервер перед повторною спробою.",
+        "retry": "Повторити збереження",
+        "saveDraft": "Зберегти чернетку"
       },
       "library": {
         "groups": {
-          "start": "Start",
-          "control": "Control"
+          "start": "Початок",
+          "control": "Керування"
         },
         "trigger": {
-          "label": "When",
-          "blurb": "The event that starts this automation."
+          "label": "Коли",
+          "blurb": "Подія, яка запускає цю автоматизацію."
         },
         "blocks": {
           "condition": {
-            "label": "Condition",
-            "blurb": "Split the path into if and if-not branches."
+            "label": "Умова",
+            "blurb": "Розділити шлях на гілки «якщо» та «якщо ні»."
           },
           "delay": {
-            "label": "Wait",
-            "blurb": "Pause until a time or for a duration."
+            "label": "Очікування",
+            "blurb": "Призупинити до певного часу або на задану тривалість."
           },
           "approval": {
-            "label": "Approval",
-            "blurb": "Ask a person before continuing."
+            "label": "Погодження",
+            "blurb": "Запросити підтвердження людини перед продовженням."
           },
           "wait": {
-            "label": "Wait for event",
-            "blurb": "Resume when something happens."
+            "label": "Очікувати на подію",
+            "blurb": "Продовжити, коли щось станеться."
           },
           "end": {
-            "label": "End",
-            "blurb": "Finish this path."
+            "label": "Завершення",
+            "blurb": "Завершити цю гілку."
           }
         }
       },
       "templates": {
         "categories": {
-          "pipeline": "Pipeline",
-          "notification": "Notification",
-          "triage": "Triage",
-          "onboarding": "Onboarding"
+          "pipeline": "Воронка найму",
+          "notification": "Сповіщення",
+          "triage": "Первинний відбір",
+          "onboarding": "Адаптація"
         },
         "items": {
           "notifySlackOnApply": {
-            "name": "Notify chat on new application",
-            "description": "Post to your Slack or Discord channel every time a candidate applies."
+            "name": "Сповістити в чаті про нову заявку",
+            "description": "Надсилати повідомлення у ваш канал Slack або Discord щоразу, коли кандидат подає заявку."
           },
           "autoRejectJuniors": {
-            "name": "Auto-reject under-qualified applicants",
-            "description": "When a candidate applies for a junior job with a low AI score, reject them."
+            "name": "Автоматично відхиляти недостатньо кваліфікованих кандидатів",
+            "description": "Відхиляти кандидатів на вакансії початкового рівня, якщо вони мають низький бал оцінювання ШІ."
           },
           "screeningTaskOnStage": {
-            "name": "Create screening task on stage change",
-            "description": "When an application moves to Phone screen, assign a screening task to the owner."
+            "name": "Створити завдання для відбору під час зміни етапу",
+            "description": "Коли заявка переходить на етап телефонної співбесіди, призначити відповідальному завдання для відбору."
           },
           "tagVipCandidates": {
-            "name": "Tag high-fit candidates",
-            "description": "When a candidate applies with an AI score above 80, tag them as vip."
+            "name": "Позначати кандидатів із високою відповідністю",
+            "description": "Якщо кандидат подає заявку з балом ШІ понад 80, додати йому мітку vip."
           },
           "noteOnReject": {
-            "name": "Log a note on rejection",
-            "description": "When a candidate is rejected, add an internal note for the team."
+            "name": "Додати примітку в разі відмови",
+            "description": "У разі відмови кандидату додати внутрішню примітку для команди."
           },
           "interviewPrepTask": {
-            "name": "Prep task on interview scheduled",
-            "description": "When an interview is scheduled, create a prep task for the interviewer."
+            "name": "Створити завдання для підготовки до співбесіди",
+            "description": "Коли заплановано співбесіду, створити для інтерв’юера завдання з підготовки."
           },
           "notifyHire": {
-            "name": "Celebrate hires in chat",
-            "description": "When a candidate is hired, post a message to the team channel."
+            "name": "Вітати з наймом у чаті",
+            "description": "Після найму кандидата надіслати повідомлення в канал команди."
           },
           "tagNewCandidate": {
-            "name": "Tag new candidates by source",
-            "description": "When a candidate is created, tag them with their source for later filtering."
+            "name": "Позначати нових кандидатів за джерелом",
+            "description": "Після створення запису кандидата додати мітку з його джерелом для подальшого фільтрування."
           }
         }
       },
       "graphValidation": {
-        "graphNotSerializable": "Graph must be serializable JSON.",
-        "graphTooLarge": "Graph exceeds the 1 MiB payload limit.",
-        "maxNodes": "A workflow can have at most {max} steps.",
-        "maxEdges": "A workflow can have at most {max} connections.",
-        "duplicateStepId": "Duplicate step id.",
-        "conditionTooManyClauses": "This condition has too many clauses.",
-        "conditionTooDeep": "This condition nests too deeply.",
-        "exactlyOneTrigger": "A workflow must have exactly one trigger.",
-        "entryMissing": "The entry step does not exist.",
-        "entryNotTrigger": "The entry step must be the trigger.",
-        "selfConnection": "A step cannot connect to itself.",
-        "outputAlreadyConnected": "This output is already connected.",
-        "connectionSourceMissing": "Connection source is missing.",
-        "connectionTargetMissing": "Connection target is missing.",
-        "connectBackToTrigger": "Nothing can connect back to the trigger.",
-        "portInvalid": "Port “{port}” is not valid on this step.",
-        "portRequired": "Connect the “{port}” output.",
-        "cycle": "Cycles are not allowed.",
-        "unreachable": "This step is not reachable from the trigger.",
-        "mustEndWithEnd": "Every path must end at an explicit End step.",
-        "durationRequired": "Set how long this step should wait.",
-        "localTimeInvalid": "Set a valid local time in HH:MM format.",
-        "timeZoneRequired": "Choose the time zone used by this delay.",
-        "timeZoneInvalid": "Choose a valid IANA time zone, such as America/Santiago.",
-        "eventRequired": "Choose the event that should resume this step.",
-        "eventUnsupported": "Choose an event supported by the workflow dispatcher.",
-        "resourceRequired": "Choose the application or document to monitor.",
-        "approverRequired": "Choose at least one person who can approve.",
-        "bindingMissingStep": "This binding points at a missing step.",
-        "bindingNotGuaranteed": "This value comes from a branch that is not guaranteed to run.",
-        "triggerActionMismatch": "This trigger does not guarantee the {requirements} required by {action}. Choose a compatible trigger or bind the missing record id.",
-        "nameRequired": "Name this recipe before publishing.",
-        "actionRequired": "Add at least one action before publishing.",
-        "toolUnavailable": "{action} tool version {version} is not available to run.",
-        "eraseApprovalRequired": "Erasing candidate data needs an approval step on every path to this action, or executionMode set to automatic when workspace data retention is enabled.",
-        "eraseAutomaticLiteral": "Automatic erasure requires executionMode set to automatic.",
-        "actionUnavailable": "{action} is not available to run.",
-        "actionIssue": "Action {index}: {message}",
-        "graphInvalid": "The workflow graph is not valid: {detail}"
+        "graphNotSerializable": "Граф має бути серіалізованим JSON.",
+        "graphTooLarge": "Розмір графа перевищує ліміт даних у 1 МіБ.",
+        "maxNodes": "Автоматизація може містити не більше ніж {max} кроків.",
+        "maxEdges": "Автоматизація може містити не більше ніж {max} з’єднань.",
+        "duplicateStepId": "ID кроку повторюється.",
+        "conditionTooManyClauses": "Ця умова містить забагато частин.",
+        "conditionTooDeep": "Ця умова має забагато рівнів вкладеності.",
+        "exactlyOneTrigger": "Автоматизація має містити рівно один тригер.",
+        "entryMissing": "Початковий крок не існує.",
+        "entryNotTrigger": "Початковим кроком має бути тригер.",
+        "selfConnection": "Крок не може бути з’єднаний сам із собою.",
+        "outputAlreadyConnected": "Цей вихід уже з’єднано.",
+        "connectionSourceMissing": "Не вказано джерело з’єднання.",
+        "connectionTargetMissing": "Не вказано ціль з’єднання.",
+        "connectBackToTrigger": "Не можна з’єднати жоден елемент назад із тригером.",
+        "portInvalid": "Порт «{port}» недійсний для цього кроку.",
+        "portRequired": "З’єднайте вихід «{port}».",
+        "cycle": "Цикли не дозволені.",
+        "unreachable": "Цей крок недосяжний від тригера.",
+        "mustEndWithEnd": "Кожна гілка має завершуватися явним кроком «Завершення».",
+        "durationRequired": "Укажіть тривалість очікування на цьому кроці.",
+        "localTimeInvalid": "Укажіть правильний місцевий час у форматі HH:MM.",
+        "timeZoneRequired": "Виберіть часовий пояс для цієї затримки.",
+        "timeZoneInvalid": "Виберіть правильний часовий пояс IANA, наприклад America/Santiago.",
+        "eventRequired": "Виберіть подію, після якої цей крок має продовжитися.",
+        "eventUnsupported": "Виберіть подію, яку підтримує диспетчер автоматизацій.",
+        "resourceRequired": "Виберіть заявку або документ для відстеження.",
+        "approverRequired": "Виберіть принаймні одну особу, яка може погодити.",
+        "bindingMissingStep": "Це прив’язування посилається на відсутній крок.",
+        "bindingNotGuaranteed": "Це значення походить із гілки, виконання якої не гарантовано.",
+        "triggerActionMismatch": "Цей тригер не гарантує наявність {requirements}, потрібних для {action}. Виберіть сумісний тригер або прив’яжіть відсутній ID запису.",
+        "nameRequired": "Перш ніж публікувати, задайте назву цій автоматизації.",
+        "actionRequired": "Перш ніж публікувати, додайте принаймні одну дію.",
+        "toolUnavailable": "Інструмент {action} версії {version} недоступний для виконання.",
+        "eraseApprovalRequired": "Для стирання даних кандидата кожна гілка до цієї дії має містити крок погодження; або встановіть executionMode в automatic, якщо в робочому просторі ввімкнено зберігання даних.",
+        "eraseAutomaticLiteral": "Для автоматичного стирання потрібно встановити executionMode в automatic.",
+        "actionUnavailable": "Дія {action} недоступна для виконання.",
+        "actionIssue": "Дія {index}: {message}",
+        "graphInvalid": "Граф автоматизації недійсний: {detail}"
       },
       "lifecycle": {
         "stages": {
           "suggested": {
-            "label": "Suggested",
-            "description": "An AI suggestion exists but is not yet usable."
+            "label": "Запропоновано",
+            "description": "Є пропозиція ШІ, але її ще не можна використовувати."
           },
           "validated": {
-            "label": "Validated",
-            "description": "The graph passes validation. No simulation evidence yet."
+            "label": "Перевірено",
+            "description": "Граф пройшов перевірку. Даних симуляції поки немає."
           },
           "simulated": {
-            "label": "Simulated",
-            "description": "Fixture-only branch coverage passed for the current graph. Providers were not called."
+            "label": "Симульовано",
+            "description": "Поточний граф пройшов перевірку всіх гілок лише на тестових даних. Провайдери не викликалися."
           },
           "queued": {
-            "label": "Queued",
-            "description": "Accepted and pending. An apply, publish, job, or run is in progress."
+            "label": "У черзі",
+            "description": "Прийнято й очікує виконання. Триває застосування, публікація, завдання або запуск."
           },
           "executed": {
-            "label": "Executed",
-            "description": "Reached a final state. See the run status for the outcome."
+            "label": "Виконано",
+            "description": "Досягнуто кінцевого стану. Результат див. у статусі запуску."
           },
           "delivered": {
-            "label": "Delivered",
-            "description": "At least one external effect completed with provider evidence."
+            "label": "Доставлено",
+            "description": "Щонайменше одну зовнішню дію завершено й підтверджено провайдером."
           },
           "uncertain": {
-            "label": "Uncertain",
-            "description": "Needs human review. Effects are unconfirmed or verification failed."
+            "label": "Не визначено",
+            "description": "Потрібна перевірка людиною. Результати не підтверджено або перевірка не вдалася."
           }
         }
       }
